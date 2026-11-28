@@ -11,14 +11,19 @@ export default function PlatformCard({ p, compact = false }: { p: Platform; comp
       className={`pl-card ${p.featured ? 'pl-card--featured' : ''}`}
       aria-label={`${p.name} — opens the official LoveWorld platform in a new tab`}
     >
-      <div className="pl-card__top">
+      {/* Big image zone — the artwork is the beauty of these cards */}
+      <div className="pl-card__media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt="" width={38} height={38} loading="lazy" className="pl-card__img" />
-        <span className="pl-card__name">{p.name}</span>
-        {p.badge && <span className={badgeClass}>{p.badge}</span>}
+        <img src={p.image} alt="" width={240} height={240} loading="lazy" className="pl-card__img" />
       </div>
-      {!compact && <p className="pl-card__blurb">{p.blurb}</p>}
-      <span className="pl-card__cta">{p.cta || 'Open official'} ↗</span>
+      <div className="pl-card__body">
+        <div className="pl-card__top">
+          <span className="pl-card__name">{p.name}</span>
+          {p.badge && <span className={badgeClass}>{p.badge}</span>}
+        </div>
+        {!compact && <p className="pl-card__blurb">{p.blurb}</p>}
+        <span className="pl-card__cta">{p.cta || 'Open official'} ↗</span>
+      </div>
     </a>
   )
 }
