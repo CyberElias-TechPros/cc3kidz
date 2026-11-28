@@ -24,6 +24,7 @@ export default function Page() {
                 <a href="https://rhapsodyofrealities.org" target="_blank" rel="noreferrer" className="btn bg-gold text-navy !py-2">Open Official →</a>
                 <a href="https://rhapsodyofrealities.org" target="_blank" rel="noreferrer" className="btn bg-white/10 border border-white/20 text-white !py-2">📱 Rhapsody Bible App</a>
                 <Link href="/youth/word" className="btn bg-white/10 border border-white/20 text-white !py-2">Word & Spirit</Link>
+                <Link href="/youth/rhapsody/archive" className="btn bg-white/10 border border-white/20 text-white !py-2">Browse archive →</Link>
               </div>
             </div>
           </div>

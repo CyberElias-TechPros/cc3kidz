@@ -17,8 +17,19 @@ export default async function EventDetail({ params }: { params: Promise<{ slug: 
   const e: any = events.find((x: any) => x.slug === slug)
   if (!e) return notFound()
   const target = new Date(e.date).toISOString()
+  const eventJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: e.title,
+    description: e.excerpt,
+    startDate: target,
+    eventStatus: 'https://schema.org/EventScheduled',
+    image: [`https://cecentralchurch3.org${e.image}`],
+    location: { '@type': 'Place', name: 'Christ Embassy Central Church 3', address: e.venue },
+  }
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
       <section className="bg-navy text-white">
         <div className="container-cc py-10">
           <div className="flex flex-wrap gap-2 text-xs font-bold tracking-widest uppercase">

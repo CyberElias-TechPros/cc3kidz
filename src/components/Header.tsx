@@ -19,6 +19,7 @@ const teensNav = [
   { href: '/teens/word', label: 'Word Centre' },
   { href: '/teens/activities', label: 'Ministry' },
   { href: '/teens/events', label: 'Events' },
+  { href: '/teens/gallery', label: 'Gallery' },
   { href: '/teens/resources', label: 'Media' },
   { href: '/teens/parents', label: 'Parents' },
   { href: '/teens/connect', label: 'Contact' },

@@ -53,7 +53,7 @@ export default function Page(){
 
     <section className="section" id="quiz"><div className="container">
       <div className="game-panel">
-        <div className="game-panel__head"><div className="game-panel__icon accent-yellow">🎯</div><div><h2>Bible Quiz</h2><p>Test your Bible knowledge — a fresh set of {ROUND_SIZE} questions every time you play, from over {POOL.length}!</p></div></div>
+        <div className="game-panel__head"><div className="game-panel__icon accent-yellow">🎯</div><div><h2>Bible Quiz</h2><p>Test your Bible knowledge — a fresh set of {ROUND_SIZE} questions every time you play, from over {POOL.length}! Want more? Open the <Link href="/kids/quiz" className="underline font-semibold">Quiz Arena</Link> with {POOL.length} questions in {POOL.length >= 100 ? 'category mode' : 'modes'}.</p></div></div>
         {!showResult ? <>
           <div className="quiz-progress"><div className="quiz-progress__bar" style={{width:`${((qi+1)/qs.length)*100}%`}}/></div>
           <div className="quiz-meta"><span>Question {qi+1} of {qs.length}</span><span>{q.reference}</span></div>

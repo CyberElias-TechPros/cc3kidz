@@ -10,6 +10,7 @@ const NAV = [
   { label: 'Bible Lessons', href: '/kids/lessons', page: '/kids/lessons' },
   { label: 'Events', href: '/kids/events', page: '/kids/events' },
   { label: 'Gallery', href: '/kids/gallery', page: '/kids/gallery' },
+  { label: 'Quiz Arena', href: '/kids/quiz', page: '/kids/quiz' },
   { label: 'Kids Corner', href: '/kids/kids-corner', page: '/kids/kids-corner' },
   { label: 'Contact', href: '/kids/contact', page: '/kids/contact' },
 ]
