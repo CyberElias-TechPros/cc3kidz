@@ -52,6 +52,16 @@ export default function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [me, setMe] = useState<{ name: string; role: string } | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    fetch('/api/auth/me')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (alive && j?.ok && j?.user) setMe({ name: j.user.name, role: j.user.role }) })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -180,6 +190,25 @@ export default function Header() {
               <Link href="/new-here" className="btn btn--navy !py-2">Plan Your Visit</Link>
             </>
           )}
+          {me ? (
+            <Link
+              href={me.role === 'admin' || me.role === 'superadmin' ? '/admin' : '/member'}
+              className="btn btn--gold !py-2 !px-4 text-sm"
+              title={`Signed in as ${me.name}`}
+            >
+              {me.role === 'admin' || me.role === 'superadmin' ? 'Admin' : 'My CC3'} ↗
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 px-4 py-2 text-sm font-bold text-navy hover:border-gold hover:bg-gold-faint transition-colors"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+              </svg>
+              Sign in
+            </Link>
+          )}
         </div>
 
         <button
@@ -238,6 +267,18 @@ export default function Header() {
               <Link href={isTeens ? '/teens/connect' : isYouth ? '/youth/connect' : '/prayer'} className="btn btn--navy col-span-2 justify-center">
                 {isContextual ? 'Contact' : 'Prayer Request'}
               </Link>
+              {me ? (
+                <Link
+                  href={me.role === 'admin' || me.role === 'superadmin' ? '/admin' : '/member'}
+                  className="btn btn--gold col-span-2 justify-center"
+                >
+                  {me.role === 'admin' || me.role === 'superadmin' ? 'Admin dashboard' : 'My CC3 dashboard'}
+                </Link>
+              ) : (
+                <Link href="/login" className="btn btn--ghost col-span-2 justify-center">
+                  Member sign in
+                </Link>
+              )}
             </div>
             <div className="pt-3 text-xs text-muted border-t mt-3">
               <div>{site.addressShort}</div>

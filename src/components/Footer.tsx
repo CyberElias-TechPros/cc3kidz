@@ -177,7 +177,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
               {(links.church as any[]).map(l => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white">
+                  <Link href={l.href} className="hover:text-white inline-flex items-center min-h-[26px] py-0.5">
                     {l.label}
                   </Link>
                 </li>
@@ -189,7 +189,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
               {(links.connect as any[]).map(l => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white">
+                  <Link href={l.href} className="hover:text-white inline-flex items-center min-h-[26px] py-0.5">
                     {l.label}
                   </Link>
                 </li>
@@ -201,7 +201,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
               {(links.ministry as any[]).map(l => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white">
+                  <Link href={l.href} className="hover:text-white inline-flex items-center min-h-[26px] py-0.5">
                     {l.label}
                   </Link>
                 </li>
@@ -262,6 +262,9 @@ export default function Footer() {
           <div className="flex gap-4">
             <Link href="/search" className="hover:text-white">
               Search
+            </Link>
+            <Link href="/login" className="hover:text-white font-semibold">
+              Member Login
             </Link>
             <Link href="/privacy" className="hover:text-white">
               Privacy
