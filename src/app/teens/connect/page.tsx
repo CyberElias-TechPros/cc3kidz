@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import WhatsAppCta from '@/components/WhatsAppCta'
 export const metadata = { title: 'Connect — CC3 Teens | Join, Find a Club & Parent Info' }
 export default function TeensConnectPage(){
   return (<>
@@ -31,7 +32,8 @@ export default function TeensConnectPage(){
         <div className="card p-6"><h3 className="font-display font-extrabold text-navy">Parent Information</h3><ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600"><li>• <b>What we teach:</b> New Creation realities, faith, Holy Spirit, character, purpose — via TeeVo & Bible.</li><li>• <b>Who leads:</b> CC3 Group-appointed coordinators under Zonal oversight.</li><li>• <b>When/where:</b> Sundays 8AM during Main Service; midweek as announced.</li><li>• <b>Media/events:</b> Photos/videos of minors used only with consent; events require parental awareness.</li><li>• <b>Safeguarding:</b> Supervised rooms, vetted volunteers, no private DM, concerns → Group Pastor / Zonal office.</li></ul><Link href="/safeguarding" className="mt-3 inline-flex text-xs font-bold text-gold">Safeguarding →</Link></div>
       </div>
       <div className="space-y-4">
-        <div className="card p-5 bg-navy text-white"><h3 className="font-display font-extrabold">Quick contacts</h3><p className="text-sm text-white/80 mt-1">Main church lines (demo) — routed, not published personal numbers.</p><div className="mt-3 flex flex-col gap-2 text-xs"><a href="tel:+2349058628386" className="rounded-xl bg-white text-navy px-4 py-3 text-center font-bold">+234 905 862 8386</a><Link href="/contact" className="btn bg-white/10 border border-white/20 text-white w-full justify-center !py-2 text-xs">Contact Form →</Link></div></div>
+        <div className="card p-5 bg-navy text-white"><h3 className="font-display font-extrabold">Quick contacts</h3><p className="text-sm text-white/80 mt-1">Main church lines (demo) — routed, not published personal numbers.</p><div className="mt-3 flex flex-col gap-2 text-xs"><a href="tel:+2349058628386" className="rounded-xl bg-white text-navy px-4 py-3 text-center font-bold">+234 905 862 8386</a><WhatsAppCta message="Hello CC3 Teens — I would like to connect with the teens church." className="w-full !py-2 text-xs" />
+<Link href="/contact" className="btn bg-white/10 border border-white/20 text-white w-full justify-center !py-2 text-xs">Contact Form →</Link></div></div>
         <div className="card p-5"><h3 className="font-display font-extrabold text-navy">Also explore</h3><div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <Link href="/youth" className="rounded-xl border border-black/10 p-3 hover:border-gold/30 text-center">Youth 20–35 →</Link>
           <Link href="/kids" className="rounded-xl border border-black/10 p-3 hover:border-gold/30 text-center">Kids 4–12 →</Link>

@@ -1,6 +1,7 @@
 import Countdown from '@/components/Countdown'
 import { nextServiceDate } from '@/lib/dates'
 import { LiveSchedule } from '@/components/group/LiveSchedule'
+import LiveStreamPanel from '@/components/LiveStreamPanel'
 
 export const metadata = { title: 'Online Church — LoveWorld Networks Live' }
 
@@ -27,17 +28,9 @@ export default function OnlinePage() {
               <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /> We are preparing — next live in:</span>
               <Countdown target={next.toISOString()} />
             </div>
-            <div className="aspect-video relative bg-[#0b1226] grid place-items-center text-white">
-              <div className="text-center p-8">
-                <div className="font-display font-extrabold text-xl">Live stream will appear here when online</div>
-                <p className="text-sm text-white/70 mt-2">Embed YouTube / LoveWorld authorized player. When offline, see next service + schedule. Your LoveWorld Specials 68% funded · Global Communion 91% · Healing Streams 68% — sponsor airtime keeps it on air.</p>
-                <div className="mt-3 h-2 rounded-full bg-white/15 overflow-hidden max-w-md mx-auto"><div className="h-full bg-gold" style={{ width: '68%' }} /></div>
-                <div className="text-xs text-white/60 mt-1">68% funded — sponsor 30 / 15 / 5 mins on <a href="/give#loveWorld-tv" className="underline">LoveWorld TV arm</a></div>
-                <div className="mt-4 flex justify-center gap-2">
-                  <a href="https://pastorchrisonline.org" target="_blank" rel="noreferrer" className="btn btn--ghost !bg-white/10 !border-white/15 !text-white">PastorChrisOnline</a>
-                  <a href="https://loveworldtelevisionministry.org" target="_blank" rel="noreferrer" className="btn btn--gold">Open LoveWorld TV</a>
-                </div>
-              </div>
+            <LiveStreamPanel nextIso={next.toISOString()} />
+            <div className="px-5 py-3 bg-navy text-white text-xs">
+              Your LoveWorld Specials 68% funded · Global Communion 91% · Healing Streams 68% — sponsor airtime keeps it on air: <a href="/give#loveWorld-tv" className="underline text-gold">LoveWorld TV arm</a>
             </div>
             <div className="p-5 bg-white flex flex-wrap gap-2">
               <a href="/give#loveWorld-tv" className="btn btn--navy">Join Next Live Service</a>

@@ -1,5 +1,6 @@
 import { site } from '@/lib/site'
 import ContactForm from '@/components/forms/ContactForm'
+import WhatsAppCta from '@/components/WhatsAppCta'
 
 export const metadata = { title: 'Contact & Location' }
 
@@ -31,6 +32,7 @@ export default function ContactPage() {
                 <a href={`https://maps.google.com/?q=${site.lat},${site.lng}`} target="_blank" className="btn btn--navy text-xs">
                   Get Directions
                 </a>
+                <WhatsAppCta message="Hello CC3 — I have a question." className="!py-1.5 text-xs" />
                 {((site as any).phones || [site.phone]).map((ph:string)=> (
                   <a key={ph} href={`tel:${ph}`} className="btn btn--ghost text-xs">
                     {ph}

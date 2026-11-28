@@ -19,8 +19,10 @@ function LoginForm() {
       const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) })
       const j = await r.json()
       if (!j.ok) throw new Error(j.error)
-      router.push(next)
-      router.refresh()
+      const role = j.user?.role
+      const fallback = role === 'admin' || role === 'superadmin' ? '/admin' : '/member'
+      // Full navigation: guarantees the fresh session cookie is on the request
+      window.location.assign(sp.get('next') || fallback)
     } catch (e: any) {
       setErr(e.message)
     } finally {

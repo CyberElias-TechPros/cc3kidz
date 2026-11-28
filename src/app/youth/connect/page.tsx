@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import WhatsAppCta from '@/components/WhatsAppCta'
 export const metadata = { title: 'Connect — CC3 Youth | Join, Serve, Contact Leaders' }
 export default function YouthConnectPage(){
   return (<>
@@ -21,7 +22,8 @@ export default function YouthConnectPage(){
         <div className="card p-6"><h3 className="font-display font-extrabold text-navy">Serve & Volunteer</h3><p className="text-sm leading-6 text-slate-600 mt-2">Choir, media, ushering, outreach, creative, tech — we place you by gifting & availability, with mentoring.</p><Link href="/new-here#volunteer" className="mt-3 inline-flex btn btn--ghost !py-2 text-xs">Volunteer Form →</Link></div>
       </div>
       <div className="space-y-4">
-        <div className="card p-5 bg-navy text-white"><h3 className="font-display font-extrabold">Contact Leaders</h3><p className="text-sm text-white/80 mt-1">Adult-supervised leadership. No public personal numbers.</p><div className="mt-3 flex flex-col gap-2 text-xs"><a href="tel:+2349058628386" className="rounded-xl bg-white text-navy px-4 py-3 text-center font-bold">+234 905 862 8386</a><Link href="/contact" className="btn bg-white/10 border border-white/20 text-white w-full justify-center !py-2 text-xs">Contact Form →</Link></div></div>
+        <div className="card p-5 bg-navy text-white"><h3 className="font-display font-extrabold">Contact Leaders</h3><p className="text-sm text-white/80 mt-1">Adult-supervised leadership. No public personal numbers.</p><div className="mt-3 flex flex-col gap-2 text-xs"><a href="tel:+2349058628386" className="rounded-xl bg-white text-navy px-4 py-3 text-center font-bold">+234 905 862 8386</a><WhatsAppCta message="Hello CC3 Youth — I would like to connect with the youth church." className="w-full !py-2 text-xs" />
+<Link href="/contact" className="btn bg-white/10 border border-white/20 text-white w-full justify-center !py-2 text-xs">Contact Form →</Link></div></div>
         <div className="card p-5"><h3 className="font-display font-extrabold text-navy">Also explore</h3><div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <Link href="/teens" className="rounded-xl border border-black/10 p-3 hover:border-gold/30 text-center">Teens 13–19 →</Link>
           <Link href="/kids" className="rounded-xl border border-black/10 p-3 hover:border-gold/30 text-center">Kids 4–12 →</Link>

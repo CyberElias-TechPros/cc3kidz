@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import SiteShell from '@/components/SiteShell'
 import { site } from '@/lib/site'
+import PwaRegister from '@/components/PwaRegister'
 import { ChurchJsonLd } from '@/components/JsonLd'
 
 function safeBase(): string {
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
+      <PwaRegister />
         <ChurchJsonLd />
         <SiteShell>{children}</SiteShell>
       </body>
