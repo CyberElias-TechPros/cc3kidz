@@ -59,7 +59,7 @@ export default function Header() {
     let alive = true
     fetch('/api/auth/me')
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (alive && j?.ok && j?.user) setMe({ name: j.user.name, role: j.user.role }) })
+      .then((j) => { if (alive && j?.user) setMe({ name: j.user.name, role: j.user.role }) })
       .catch(() => {})
     return () => { alive = false }
   }, [])
