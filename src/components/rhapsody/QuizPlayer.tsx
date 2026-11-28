@@ -3,15 +3,41 @@ import { useState, useEffect } from 'react'
 import type { QuizSet } from '@/lib/rhapsody/types'
 import { recordQuiz } from '@/lib/gamification/engine'
 
+/** Fisher-Yates shuffle — fresh order every attempt. */
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/** Shuffle question order AND option order (the correct letter moves every attempt). */
+function prepare(questions: QuizSet['questions']): QuizSet['questions'] {
+  return shuffle(questions).map((q) => {
+    const correct = q.options[q.answer]
+    const options = shuffle(q.options)
+    return { ...q, options, answer: options.indexOf(correct) }
+  })
+}
+
 export function QuizPlayer({ quiz }: { quiz: QuizSet }) {
   const [idx, setIdx] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [showExplain, setShowExplain] = useState(false)
   const [done, setDone] = useState(false)
+  // null until mounted → SSR/hydration render the original order, then each
+  // visit shuffles so no two attempts see the same layout
+  const [prepared, setPrepared] = useState<QuizSet['questions'] | null>(null)
+  useEffect(() => {
+    setPrepared(prepare(quiz.questions))
+  }, [quiz.id])
 
-  const q = quiz.questions[idx]
-  const total = quiz.questions.length
+  const questions = prepared ?? quiz.questions
+  const q = questions[idx]
+  const total = questions.length
   const progress = ((idx + 1) / total) * 100
 
   const handlePick = (i: number) => {
@@ -54,7 +80,7 @@ export function QuizPlayer({ quiz }: { quiz: QuizSet }) {
         <p className="text-sm text-slate-600 mt-1">{percent}% · +{xp} XP earned</p>
         {isPerfect && <div className="mt-2 text-xs font-bold text-gold">Perfect Score badge unlocked!</div>}
         <div className="mt-4 flex justify-center gap-2">
-          <button onClick={() => { setIdx(0); setScore(0); setPicked(null); setShowExplain(false); setDone(false) }} className="btn btn--navy !py-2 text-xs">Retake Quiz</button>
+          <button onClick={() => { setPrepared(prepare(quiz.questions)); setIdx(0); setScore(0); setPicked(null); setShowExplain(false); setDone(false) }} className="btn btn--navy !py-2 text-xs">Retake Quiz (reshuffled)</button>
           <a href={`/${quiz.audience === 'teens' ? 'teens' : quiz.audience === 'early-readers' ? 'kids' : quiz.audience === 'adults' ? 'rhapsody' : 'rhapsody'}`} className="btn btn--ghost !py-2 text-xs">Back to devotionals</a>
         </div>
       </div>

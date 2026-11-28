@@ -1,16 +1,41 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import quizzes from '../../../../kids/data/quizzes.json'
 import verses from '../../../../kids/data/verses.json'
 import characters from '../../../../kids/data/characters.json'
 
+type QuizQ = { question: string; options: string[]; answer: number; reference: string; fact: string }
+const POOL = (quizzes as any).questions as QuizQ[]
+const ROUND_SIZE = 10
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/** A fresh round every play: random questions, and the correct letter moves. */
+function makeRound(): QuizQ[] {
+  return shuffle(POOL).slice(0, ROUND_SIZE).map((q) => {
+    const correct = q.options[q.answer]
+    const options = shuffle(q.options)
+    return { ...q, options, answer: options.indexOf(correct) }
+  })
+}
+
 export default function Page(){
+  const [round,setRound]=useState<QuizQ[]|null>(null)
   const [qi,setQi]=useState(0)
   const [score,setScore]=useState(0)
   const [picked,setPicked]=useState<number|null>(null)
   const [showResult,setShowResult]=useState(false)
-  const qs=(quizzes as any).questions
+  useEffect(()=>{ setRound(makeRound()) },[])
+  if(!round) return <section className="section" id="quiz"><div className="container"><div className="game-panel"><div className="game-panel__head"><div className="game-panel__icon accent-yellow">🎯</div><div><h2>Bible Quiz</h2><p>Shuffling your questions…</p></div></div></div></div></section>
+  const qs=round
   const q=qs[qi]
 
   const handlePick=(idx:number)=>{
@@ -28,16 +53,16 @@ export default function Page(){
 
     <section className="section" id="quiz"><div className="container">
       <div className="game-panel">
-        <div className="game-panel__head"><div className="game-panel__icon accent-yellow">🎯</div><div><h2>Bible Quiz</h2><p>Test your Bible knowledge — 10 questions, one champion!</p></div></div>
+        <div className="game-panel__head"><div className="game-panel__icon accent-yellow">🎯</div><div><h2>Bible Quiz</h2><p>Test your Bible knowledge — a fresh set of {ROUND_SIZE} questions every time you play, from over {POOL.length}!</p></div></div>
         {!showResult ? <>
           <div className="quiz-progress"><div className="quiz-progress__bar" style={{width:`${((qi+1)/qs.length)*100}%`}}/></div>
           <div className="quiz-meta"><span>Question {qi+1} of {qs.length}</span><span>{q.reference}</span></div>
           <div className="quiz-question">{q.question}</div>
-          <div className="quiz-options">{q.options.map((opt:string,i:number)=><button key={opt} disabled={picked!==null} onClick={()=>handlePick(i)} className={`quiz-option ${picked===i ? (i===q.answer?'is-correct':'is-wrong') : ''} ${picked!==null && i===q.answer ? 'is-correct':''}`}><span className="quiz-option__letter">{String.fromCharCode(65+i)}</span>{opt}</button>)}</div>
+          <div className="quiz-options">{q.options.map((opt:string,i:number)=><button key={i} disabled={picked!==null} onClick={()=>handlePick(i)} className={`quiz-option ${picked===i ? (i===q.answer?'is-correct':'is-wrong') : ''} ${picked!==null && i===q.answer ? 'is-correct':''}`}><span className="quiz-option__letter">{String.fromCharCode(65+i)}</span>{opt}</button>)}</div>
           {picked!==null && <div className={`quiz-feedback is-show ${picked===q.answer?'quiz-feedback--correct':'quiz-feedback--wrong'}`}>{picked===q.answer?'Well done! ':'Not quite — '}{q.fact}</div>}
           <div className="quiz-actions"><span className="quiz-score">Score: {score}/{qs.length}</span>{picked!==null && <button className="btn btn--primary" onClick={next}>{qi+1===qs.length?'See result':'Next question'}</button>}</div>
         </>:<>
-          <div className="quiz-result"><div className="result-ring" style={{['--score' as any]: `${Math.round(score/qs.length*100)}`}}><div className="result-ring__inner">{score}/{qs.length}<small>Score</small></div></div><h3>{score===qs.length?'Perfect! Champion!': score>6?'Great job!':'Nice try!'}</h3><p>You scored {score} out of {qs.length}. Keep learning God&apos;s Word!</p><button className="btn btn--primary" onClick={()=>{setQi(0);setScore(0);setPicked(null);setShowResult(false)}}>Play again</button></div>
+          <div className="quiz-result"><div className="result-ring" style={{['--score' as any]: `${Math.round(score/qs.length*100)}`}}><div className="result-ring__inner">{score}/{qs.length}<small>Score</small></div></div><h3>{score===qs.length?'Perfect! Champion!': score>6?'Great job!':'Nice try!'}</h3><p>You scored {score} out of {qs.length}. Keep learning God&apos;s Word!</p><button className="btn btn--primary" onClick={()=>{setRound(makeRound());setQi(0);setScore(0);setPicked(null);setShowResult(false)}}>Play again (new questions)</button></div>
         </>}
       </div>
     </div></section>
