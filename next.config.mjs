@@ -51,6 +51,11 @@ const nextConfig = {
     ].join('; ')
     return [
       {
+        // Pages must always revalidate — prevents stale HTML in preview proxies/browsers
+        source: '/((?!_next/|assets/|api/).*)',
+        headers: [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }],
+      },
+      {
         source: '/:path*',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
