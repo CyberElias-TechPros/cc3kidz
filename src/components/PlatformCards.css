@@ -49,11 +49,15 @@
   place-items: center;
   padding: 14px 18px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .pl-card__img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 0; /* grid items otherwise refuse to shrink below intrinsic size */
+  min-width: 0;
   object-fit: contain;
   background: transparent;
   border: none;
