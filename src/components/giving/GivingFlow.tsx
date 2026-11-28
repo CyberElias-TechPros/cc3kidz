@@ -16,8 +16,8 @@ export default function GivingFlow(){
   const [err, setErr] = useState<string|null>(null)
   const [mine, setMine] = useState<any[]>([])
 
-  const refreshMine = ()=> fetch('/api/giving/submit?mine=1').then(r=>r.json()).then(j=> setMine(j.giving||[])).catch(()=>{})
-  useEffect(()=>{ refreshMine() }, [])
+  const refreshMine = ()=> fetch('/api/giving/submit?mine=1').then(r=>{ if(!r.ok) throw new Error('anon'); return r.json() }).then(j=> setMine(j.giving||[])).catch(()=>{})
+  useEffect(()=>{ fetch('/api/auth/me').then(r=> r.ok ? r.json() : null).then(j=>{ if(j?.ok && j?.user) refreshMine() }).catch(()=>{}) }, [])
 
   const submit = async (e: React.FormEvent)=>{
     e.preventDefault()
