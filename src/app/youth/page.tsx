@@ -5,6 +5,7 @@ import { WebGLShader } from '@/components/effects/WebGLShader'
 import AnnouncementBar from '@/components/AnnouncementBar'
 import YouthHeroSlider from '@/components/YouthHeroSlider'
 import ChurchSlider, { type ChurchSlide } from '@/components/ChurchSlider'
+import { getTodayDevotional } from '@/lib/rhapsody/store'
 import PlatformCard from '@/components/PlatformCard'
 import { platformsFor } from '@/data/loveworld-platforms'
 import { announcements } from '@/lib/site'
@@ -32,6 +33,7 @@ const youthMomentSlides: ChurchSlide[] = [
 const youthPlatformItems = [...platformsFor('youth')].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
 
 export default function YouthPage() {
+  const todayWord = getTodayDevotional('adults')
   return (
     <div className="youth-scope">
       {/* ===== SWISS CINEMATIC HERO — Midnight Navy full-bleed ===== */}
@@ -61,6 +63,30 @@ export default function YouthPage() {
             <div className="youth-swiss-rail">
               <span>JESUS</span><span>PEOPLE</span><span>PURPOSE</span><span>OUR CITY</span><span>AND BEYOND</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== TODAY'S WORD — Rhapsody leads the homepage ===== */}
+      <section className="section bg-white" style={{ paddingTop: '1.4rem', paddingBottom: '0.8rem' }}>
+        <div className="container-cc">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(420px,100%),1fr))', gap: '.8rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '.9rem', padding: '1rem 1.1rem', background: '#F7F6F2', borderRadius: '14px', borderLeft: '4px solid var(--gold, #C6A04A)' }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="youth-swiss-eyebrow" style={{ fontSize: '.62rem' }}>Today&apos;s Word — Rhapsody {todayWord?.date ?? ''}</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--ce-navy, #0E1B33)', marginTop: '.2rem' }}>{todayWord?.title}</div>
+                <div style={{ fontSize: '.76rem', color: '#64748B', marginTop: '.15rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '58ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 120)}…”</div>
+              </div>
+              <Link href={todayWord ? `/youth/rhapsody/${todayWord.slug}` : '/youth/rhapsody'} className="btn" style={{ marginLeft: 'auto', background: 'var(--ce-navy, #0E1B33)', color: '#fff', borderRadius: '999px', padding: '.55rem .95rem', fontSize: '.75rem', flexShrink: 0 }}>Read today →</Link>
+            </div>
+            <Link href="/foundation-school" style={{ display: 'flex', alignItems: 'center', gap: '.9rem', padding: '1rem 1.1rem', background: '#F7F6F2', borderRadius: '14px', borderLeft: '4px solid var(--ce-navy, #0E1B33)', textDecoration: 'none' }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="youth-swiss-eyebrow" style={{ fontSize: '.62rem' }}>Grounded in the Word</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--ce-navy, #0E1B33)', marginTop: '.2rem' }}>Foundation School — Classes 1–7</div>
+                <div style={{ fontSize: '.76rem', color: '#475569', marginTop: '.15rem' }}>The ordained pathway for every new creation — study online, track your standing, graduate.</div>
+              </div>
+              <span className="btn" style={{ marginLeft: 'auto', background: 'var(--gold, #C6A04A)', color: 'var(--ce-navy, #0E1B33)', borderRadius: '999px', padding: '.55rem .95rem', fontSize: '.75rem', flexShrink: 0 }}>Enroll →</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -170,6 +196,10 @@ export default function YouthPage() {
             {youthPlatformItems.map(p => (
               <PlatformCard key={p.id} p={p} />
             ))}
+          </div>
+          <div style={{ marginTop: '.9rem', display: 'flex', justifyContent: 'space-between', gap: '.8rem', flexWrap: 'wrap', alignItems: 'center', background: '#fff', border: '1px solid rgba(14,27,51,.08)', borderRadius: '14px', padding: '.8rem 1rem' }}>
+            <span style={{ fontSize: '.8rem', color: '#33415C' }}>Real lives, real outreach — every soul reached has a story. Read what God is doing, and share yours.</span>
+            <Link href="/testimonies#submit" className="btn" style={{ background: '#fff', border: '1.5px solid #0E1B33', borderRadius: '999px', fontSize: '.75rem' }}>Share a testimony →</Link>
           </div>
         </div>
       </section>

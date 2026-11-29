@@ -5,7 +5,10 @@ import { getTodayDevotional } from '@/lib/rhapsody/store'
 import { WebGLShader } from '@/components/effects/WebGLShader'
 
 export default function KidsHome() {
-  const featured = (lessonsData as any).lessons.find((l: any) => l.featured)
+  // today's lesson — rotates through the full lesson library every day
+  const _lessons = (lessonsData as any).lessons
+  const _doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000)
+  const featured = _lessons[_doy % _lessons.length]
   const upcoming = (eventsData as any).upcoming.slice(0, 3)
   const kiddiesToday = getTodayDevotional('early-readers')
 
@@ -102,10 +105,10 @@ export default function KidsHome() {
             <div className="lesson-feature">
               <div className="lesson-feature__media">
                 <img src={featured.cover ? `/kids/assets/images/lessons/${featured.slug ?? 'noahs-ark'}.webp` : '/kids/assets/images/lessons/noahs-ark.webp'} alt={featured.title} />
-                <span className="sticker sticker--yellow lesson-feature__sticker">⭐ Lesson of the week</span>
+                <span className="sticker sticker--yellow lesson-feature__sticker">⭐ Today&apos;s lesson</span>
               </div>
               <div className="lesson-feature__content">
-                <span className="eyebrow">Featured lesson</span>
+                <span className="eyebrow">Today&apos;s lesson — a new one every day</span>
                 <h2>{featured.title}</h2>
                 <div className="lesson-feature__ref">{featured.reference} · {featured.category}</div>
                 <p className="lesson-feature__key">{featured.keyLesson}</p>

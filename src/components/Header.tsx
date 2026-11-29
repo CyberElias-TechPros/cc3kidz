@@ -287,6 +287,16 @@ export default function Header() {
               <Link href={isTeens ? '/teens/connect' : isYouth ? '/youth/connect' : '/prayer'} className="btn btn--navy col-span-2 justify-center">
                 {isContextual ? 'Contact' : 'Prayer Request'}
               </Link>
+              {isContextual && (
+                <>
+                  <a href="https://ceflix.org" target="_blank" rel="noreferrer" className="btn btn--ghost col-span-2 justify-center">
+                    Watch Live — CeFlix ↗
+                  </a>
+                  <Link href="/prayer" className="btn btn--ghost col-span-2 justify-center">
+                    Prayer &amp; Counselling
+                  </Link>
+                </>
+              )}
               {me ? (
                 <Link
                   href={me.role === 'admin' || me.role === 'superadmin' ? '/admin' : '/member'}

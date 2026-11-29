@@ -45,7 +45,7 @@ export default function KidsFooter() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} CE Central Church 3 Children&apos;s Church. All rights reserved.</span>
-          <span className="mt-2 flex flex-wrap gap-2 justify-center text-xs"><Link href="/teens" className="underline">Teens Church</Link> · <Link href="/youth" className="underline">Youth Church</Link> · <Link href="/" className="underline">Main Church</Link></span>
+          <span className="mt-2 flex flex-wrap gap-2 justify-center text-xs"><Link href="/salvation" className="underline">New Life in Christ</Link> · <Link href="/teens" className="underline">Teens Church</Link> · <Link href="/youth" className="underline">Youth Church</Link> · <Link href="/" className="underline">Main Church</Link></span>
           <span>Back to <Link href="/">Main Church</Link></span>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { TeensAnnouncement } from '@/components/ministry/TeensSubNav'
 import { WebGLShader } from '@/components/effects/WebGLShader'
 import AnnouncementBar from '@/components/AnnouncementBar'
 import ChurchSlider, { type ChurchSlide } from '@/components/ChurchSlider'
+import { getTodayDevotional } from '@/lib/rhapsody/store'
 import PlatformStrip from '@/components/PlatformStrip'
 import { platformsFor } from '@/data/loveworld-platforms'
 import { announcements, serviceTimes } from '@/lib/site'
@@ -33,6 +34,7 @@ const teensMomentSlides: ChurchSlide[] = [
 const teensPlatformItems = platformsFor('teens').filter(p => p.id !== 'affirmation-train')
 
 export default function TeensPage() {
+  const todayWord = getTodayDevotional('teens')
   return (
     <div className="teens-scope">
       {/* HERO — Christ Embassy: LoveWorld Teens, effect change */}
@@ -75,6 +77,21 @@ export default function TeensPage() {
               <div><b>In Christ <span>—</span> Excellence & Purpose</b><div style={{ fontSize: '.7rem', color: '#64748B' }}>Foundation School • Cell Ministry • Global Youth Leaders&apos; Forum</div></div>
               <span>★ ★ ★</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TODAY'S WORD — TeeVo edition leads the homepage */}
+      <section className="section bg-white" style={{ paddingTop: '1.2rem', paddingBottom: '0.6rem' }}>
+        <div className="container-cc">
+          <div className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.9rem', padding: '.9rem 1rem', borderLeft: '4px solid var(--ce-gold, #C6A04A)' }}>
+            <span className="lw-card__icon" style={{ background: 'var(--ce-gold, #C6A04A)', color: 'var(--ce-navy)', fontSize: '1rem' }}>✦</span>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — TeeVo {todayWord?.date ?? ''}</div>
+              <div style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--ce-navy)', marginTop: '.15rem' }}>{todayWord?.title}</div>
+              <div style={{ fontSize: '.74rem', color: '#64748B', marginTop: '.15rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 110)}…”</div>
+            </div>
+            <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: '.75rem', flexShrink: 0 }}>Read today →</Link>
           </div>
         </div>
       </section>
@@ -187,13 +204,9 @@ export default function TeensPage() {
             ))}
           </div>
           <div style={{ marginTop: '.6rem', fontSize: '.68rem', color: '#64748B', textAlign: 'center' }}>Services: {serviceTimes.teens.line} • Teens Church meets in its dedicated hall during both services.</div>
-        </div>
-      </section>
 
-      {/* IN PICTURES — authentic Christ Embassy Teens Ministry moments (slider) */}
-      <section className="section bg-white" style={{ paddingTop: '1.2rem', paddingBottom: '1.2rem' }}>
-        <div className="container-cc">
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '.8rem', flexWrap: 'wrap', alignItems: 'end' }}>
+          {/* in pictures — one visual story inside the gather section */}
+          <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', gap: '.8rem', flexWrap: 'wrap', alignItems: 'end' }}>
             <div>
               <span className="lw-pill">In pictures • Christ Embassy Teens</span>
               <h2 className="lw-h2" style={{ fontSize: 'clamp(1.4rem,3vw,1.9rem)' }}>Teens Church — <span className="gold">in pictures.</span></h2>
