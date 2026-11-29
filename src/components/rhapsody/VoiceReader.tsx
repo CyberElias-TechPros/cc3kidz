@@ -162,7 +162,7 @@ export function VoiceReader({ text, title, lang = 'en-US' }: Props) {
           </label>
         </div>
       )}
-      <div className="px-3 pb-2 text-[0.68rem] text-muted">🔒 Private — uses your device's voice engine. No audio sent to server.</div>
+      <div className="px-3 pb-2 text-[0.68rem] text-muted">🔒 Private — uses your device’s voice engine. No audio sent to server.</div>
     </div>
   )
 }

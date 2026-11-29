@@ -27,7 +27,7 @@ export default function PlanVisitForm() {
     return (
       <div className="card p-6 text-center">
         <div className="h-12 w-12 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div>
-        <h3 className="font-display font-extrabold mt-3">You're all set!</h3>
+        <h3 className="font-display font-extrabold mt-3">You’re all set!</h3>
         <p className="text-sm text-muted mt-2">We’ve received your plan to visit. A host will contact you at {s.phone} before {s.date}. Ref: {done.id}</p>
         <a href="/contact" className="btn btn--ghost mt-4">Get Directions</a>
       </div>
