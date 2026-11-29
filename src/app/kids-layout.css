@@ -1,7 +1,7 @@
 /* Kids layout → Main palette. Cathedral Minimal: cinematic hero, editorial lists, consolidated showoff */
 :root {
   --kl-gold: #C6A04A; --kl-gold-soft:#EAF0F7;
-  --kl-vermilion:#E84C30; --kl-vermilion-soft:#FEF2F0;
+  --kl-vermilion:#b02c12; --kl-vermilion-soft:#FEF2F0;
   --kl-navy:#0E1B33; --kl-navy-ink:#080f1f;
   --kl-haze:#EAF0F7; --kl-ink:#0F172A; --kl-muted:#64748B;
 }
@@ -44,7 +44,7 @@
 .kl-feature-card:hover{ transform:translateY(-3px); box-shadow:0 16px 36px -16px rgba(14,27,51,0.14); border-color: rgba(198,160,74,0.45); background: linear-gradient(180deg, #ffffff, #FBF5E6); }
 .kl-feature-card__icon{ width:40px; height:40px; display:grid; place-items:center; background: var(--kl-navy); color: var(--kl-gold); border-radius:10px; border:1px solid rgba(14,27,51,0.06); margin-bottom:1rem; }
 .kl-feature-card__icon--gold{ background:#0E1B33; color:#C6A04A; }
-.kl-feature-card__icon--vermilion{ background:#0E1B33; color:#E84C30; }
+.kl-feature-card__icon--vermilion{ background:#0E1B33; color:#b02c12; }
 .kl-feature-card__icon--navy{ background:#0E1B33; color:#C6A04A; }
 .kl-feature-card__icon svg{ width:18px; height:18px; stroke-width:1.8; }
 

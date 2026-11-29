@@ -1,10 +1,26 @@
 import Link from 'next/link'
 import lessonsData from '../../../../../kids/data/lessons.json'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const l: any = (lessonsData as any).lessons.find((x: any) => x.slug === slug)
+  if (!l) notFound()
+  return {
+    title: `${l.title} — Bible Lesson`,
+    description: l.intro?.slice(0, 150) || l.keyLesson,
+    alternates: { canonical: `/kids/lessons/${slug}` },
+  }
+}
 
 export function generateStaticParams(){
   return (lessonsData as any).lessons.map((l:any)=>({ slug: l.slug }))
 }
+
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
 
 export default async function LessonDetail({ params }: { params: Promise<{ slug: string }> }){
   const { slug } = await params

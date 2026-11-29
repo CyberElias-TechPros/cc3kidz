@@ -2,7 +2,8 @@ import Link from 'next/link'
 import services from '@/data/services.json'
 import { SectionHeading } from '@/components/Section'
 
-export const metadata = { title: 'Church Services' }
+export const metadata = {
+  alternates: { canonical: '/services' }, title: 'Church Services' }
 
 export default function ServicesPage() {
   return (

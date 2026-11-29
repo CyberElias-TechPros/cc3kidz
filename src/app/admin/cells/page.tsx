@@ -4,6 +4,7 @@ import cells from '@/data/cells.json'
 import churches from '@/data/groupChurches.json'
 import Link from 'next/link'
 
+
 type Report = { id:string; cellId:string; churchId?:string; date:string; present:number; visitors?:number; souls?:number; topic?:string }
 
 export default function AdminCells() {
@@ -72,7 +73,7 @@ export default function AdminCells() {
                   <div className="font-display font-extrabold leading-tight">{s.church.shortName}</div>
                   <div className="text-xs text-muted">{s.church.area} · {s.cells.length} cells</div>
                 </div>
-                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${s.avg>=12?'bg-emerald-500 text-white':'bg-gold/15 text-navy'}`}>avg {s.avg || '—'}</span>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${s.avg>=12?'bg-emerald-700 text-white':'bg-gold/15 text-navy'}`}>avg {s.avg || '—'}</span>
               </div>
               <div className="mt-2 text-xs text-muted">Members: {s.totalMembers} · Reports: {s.reports.length} · Last wk: {s.lastWeek || '—'} present</div>
               <div className="mt-2 flex gap-1.5 flex-wrap">

@@ -1,7 +1,8 @@
 import PlanVisitForm from '@/components/forms/PlanVisitForm'
 import VolunteerForm from '@/components/forms/VolunteerForm'
 
-export const metadata = { title: "I'm New — Plan Your Visit" }
+export const metadata = {
+  alternates: { canonical: '/new-here' }, title: "I'm New — Plan Your Visit" }
 
 export default function NewHerePage() {
   return (

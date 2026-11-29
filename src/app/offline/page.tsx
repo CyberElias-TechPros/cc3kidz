@@ -12,9 +12,9 @@ export default function OfflinePage() {
           No internet right now. Pages you have visited before still work — including Bible lessons and devotionals you&apos;ve already opened.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 justify-center">
-          <Link href="/" className="btn btn--navy">Try home</Link>
-          <Link href="/kids/lessons" className="btn btn--ghost">Bible Lessons</Link>
-          <Link href="/rhapsody" className="btn btn--ghost">Devotionals</Link>
+          <Link href="/" prefetch={false} className="btn btn--navy">Try home</Link>
+          <Link href="/kids/lessons" prefetch={false} className="btn btn--ghost">Bible Lessons</Link>
+          <Link href="/rhapsody" prefetch={false} className="btn btn--ghost">Devotionals</Link>
         </div>
       </div>
     </div>

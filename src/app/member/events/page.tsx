@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
+
 export default function MyEvents() {
   const [regs, setRegs] = useState<any[]>([])
   const [me,setMe]=useState<any>(null)
@@ -14,7 +15,7 @@ export default function MyEvents() {
   }, [])
   return (
     <div className="card p-6">
-      <h2 className="font-display font-extrabold text-xl">My Event Registrations</h2>
+      <h1 className="font-display font-extrabold text-xl">My Event Registrations</h1>
       <p className="text-sm text-muted">Tickets with QR (qrcode lib ready) · ics · reminders. {me?.email? `Filtered for ${me.email}` : ''}</p>
       <div className="mt-4 space-y-2">
         {regs.length === 0 && <div className="text-sm text-muted">No registrations yet — register from <Link href="/events" className="underline">Events</Link>.</div>}

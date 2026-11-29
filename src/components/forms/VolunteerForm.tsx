@@ -47,12 +47,12 @@ export default function VolunteerForm({ defaultDept }: { defaultDept?: string })
         <input placeholder="Email (optional)" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm" />
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
-        <select value={s.memberStatus} onChange={e => setS({ ...s, memberStatus: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm">
+        <select aria-label="Are you a member of CC3?" value={s.memberStatus} onChange={e => setS({ ...s, memberStatus: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm">
           <option>Member</option>
           <option>New Convert</option>
           <option>Visitor</option>
         </select>
-        <select value={s.department} onChange={e => setS({ ...s, department: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm">
+        <select aria-label="Department you would like to serve in" value={s.department} onChange={e => setS({ ...s, department: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm">
           {DEPARTMENTS.map(d => (
             <option key={d}>{d}</option>
           ))}

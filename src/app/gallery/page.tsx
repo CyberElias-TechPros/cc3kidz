@@ -1,6 +1,7 @@
 import Cc3FacebookGallery from './Cc3FacebookGallery'
 
-export const metadata = { title: 'Gallery — CC3 Photos' }
+export const metadata = {
+  alternates: { canonical: '/gallery' }, title: 'Gallery — CC3 Photos' }
 
 const cats = ['Sunday Services', 'Midweek', 'Outreach', 'Cells', 'Teens & Children', 'Celebrations']
 

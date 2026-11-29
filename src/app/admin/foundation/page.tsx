@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import modules from '@/data/foundationModules.json'
 import { getUsers } from '@/lib/auth'
 
+
 export default function AdminFoundation(){
   const [progress,setProgress]=useState<any[]>([])
   const [regs,setRegs]=useState<any[]>([])

@@ -40,4 +40,5 @@ export const RATE_PRESETS = {
   contact: { limit: 10, windowMs: 60_000 },
   giving: { limit: 10, windowMs: 60_000 },
   prayer: { limit: 15, windowMs: 60_000 },
+  analytics: { limit: 240, windowMs: 60_000 },  // beacons: shared-IP offices fire many at once
 } as const

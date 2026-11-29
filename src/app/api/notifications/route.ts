@@ -7,9 +7,9 @@ export async function GET(req: Request){
   const raw = cookie.match(/cc3_session=([^;]+)/)?.[1]
   const sid = raw ? verifySessionCookie(decodeURIComponent(raw)) : null
   const user = sid ? getUsers().find(u=>u.id===sid): null
-  if (!user) return Response.json({ notifications: [] })
+  if (!user) return Response.json({ ok: true, notifications: [] })
   const mine = store.notifications.filter(n=> !n.userId || n.userId===user.id).sort((a,b)=> b.createdAt.localeCompare(a.createdAt)).slice(0,50)
-  return Response.json({ notifications: mine, unread: mine.filter(n=>!n.read).length })
+  return Response.json({ ok: true, notifications: mine, unread: mine.filter(n=>!n.read).length })
 }
 export async function POST(req: Request){
   const { id } = await req.json().catch(()=> ({}))

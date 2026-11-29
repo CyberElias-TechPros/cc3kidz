@@ -1,6 +1,7 @@
 import PrayerForm from '@/components/forms/PrayerForm'
 
-export const metadata = { title: 'Prayer & Counselling' }
+export const metadata = {
+  alternates: { canonical: '/prayer' }, title: 'Prayer & Counselling' }
 
 export default function PrayerPage() {
   return (
@@ -26,7 +27,7 @@ export default function PrayerPage() {
               <p className="text-sm text-muted mt-2">Request a pastoral conversation — be strengthened, counselled by the Word, and guided into all God has ordained for you. We counsel in love, excellence, and by the Spirit.</p>
               <form className="mt-3 space-y-3" action="#" method="post">
                 <input placeholder="Name" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-                <select className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
+                <select aria-label="Prayer category" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
                   <option>General</option>
                   <option>Marriage & Family</option>
                   <option>Work / Career</option>

@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function VolunteersAdmin() {
   const [list, setList] = useState<any[]>([])
   const load=()=> fetch('/api/volunteer').then(r=>r.json()).then(j=> setList(j.volunteers || j || []))
@@ -35,7 +36,7 @@ export default function VolunteersAdmin() {
                 <td className="px-4 py-3 font-medium">{v.name}<div className="text-xs text-muted">{v.memberStatus||''}</div></td>
                 <td className="px-4 py-3">{v.department}</td>
                 <td className="px-4 py-3 text-xs">{v.phone}<br/>{v.email||''}</td>
-                <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-xs font-bold ${v.status==='active'?'bg-emerald-500 text-white': v.status==='approved'?'bg-navy text-white':'bg-amber-100 text-amber-800'}`}>{v.status||'pending'}</span></td>
+                <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-xs font-bold ${v.status==='active'?'bg-emerald-700 text-white': v.status==='approved'?'bg-navy text-white':'bg-amber-100 text-amber-800'}`}>{v.status||'pending'}</span></td>
                 <td className="px-4 py-2 flex gap-1 flex-wrap">
                   {['contacted','approved','active','rejected'].map(s=>(
                     <button key={s} onClick={()=>upd(v.id,s)} className="rounded-full border border-black/10 px-2 py-1 text-[0.65rem] capitalize">{s}</button>

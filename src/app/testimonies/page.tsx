@@ -75,7 +75,7 @@ export default function TestimoniesPage() {
                   <div className="flex items-center gap-2">
                     <span className="bg-gold/15 text-navy px-2.5 py-1 text-xs font-bold tracking-wide border border-gold/20">{t.category}</span>
                     {(t as any).status && (
-                      <span className={`px-2 py-1 text-xs font-bold border ${ (t as any).status === 'published' ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                      <span className={`px-2 py-1 text-xs font-bold border ${ (t as any).status === 'published' ? 'bg-emerald-700 text-white border-emerald-500' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
                         {(t as any).status}
                       </span>
                     )}

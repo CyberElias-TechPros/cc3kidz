@@ -51,7 +51,7 @@ export default function AboutPage() {
                   { k: 'Purpose', v: 'To bring them into their inheritance in Christ.' },
                 ].map(b => (
                   <div key={b.k} className="border-l-2 border-gold pl-4 py-1">
-                    <div className="text-xs font-bold tracking-widest uppercase text-gold">{b.k}</div>
+                    <div className="text-xs font-bold tracking-widest uppercase text-gold-ink">{b.k}</div>
                     <p className="text-sm mt-1.5 leading-6 font-medium text-navy">{b.v}</p>
                   </div>
                 ))}
@@ -165,7 +165,7 @@ export default function AboutPage() {
                 </Link>
               </div>
               <div className="bg-white border border-black/10 rounded-xl p-5">
-                <div className="text-xs font-bold tracking-widest uppercase text-gold">Growth</div>
+                <div className="text-xs font-bold tracking-widest uppercase text-gold-ink">Growth</div>
                 <h3 className="font-display font-extrabold text-navy mt-1">Foundation School</h3>
                 <p className="text-sm leading-6 text-slate-600 mt-2">{foundation.intro}</p>
                 <div className="mt-3 text-xs font-bold text-navy">{foundation.duration}</div>
@@ -186,7 +186,7 @@ export default function AboutPage() {
           {/* Right rail — kept but de-pilled, tiered radii */}
           <div className="space-y-6">
             <div className="bg-navy text-white rounded-xl p-6 border border-white/10">
-              <div className="text-xs font-bold tracking-[0.14em] uppercase text-gold">LoveWorld Nation</div>
+              <div className="text-xs font-bold tracking-[0.14em] uppercase text-gold-ink">LoveWorld Nation</div>
               <h3 className="font-display font-extrabold mt-2">A global family — one Vision</h3>
               <p className="text-sm leading-6 text-white/80 mt-2">
                 From Lagos to Houston, London to Johannesburg — one Vision expressed locally, taking the divine presence to nations. You worship in Port Harcourt, yet partner with saints in 100+ nations through Rhapsody ReachOut, Healing Streams, and Global Communion — giving your life a meaning.

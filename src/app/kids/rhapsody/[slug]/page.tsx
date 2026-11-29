@@ -1,14 +1,29 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getDevotionalBySlug, getAdjacent } from '@/lib/rhapsody/store'
+import type { Metadata } from 'next'
 import { CHURCH_LEADERS } from '@/lib/rhapsody/audiences'
 import { VoiceReader } from '@/components/rhapsody/VoiceReader'
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const d = getDevotionalBySlug(params.slug)
+  if (!d) notFound()
+  return {
+    title: `${d.title} — Kiddies Rhapsody`,
+    description: (d.scripture || d.body?.slice(0, 140) || 'Daily devotional for children').slice(0, 150),
+    alternates: { canonical: `/kids/rhapsody/${params.slug}` },
+  }
+}
 
 export async function generateStaticParams() {
   const { getDevotionals } = await import('@/lib/rhapsody/store')
   const { items } = getDevotionals({ audience: 'early-readers', limit: 20 })
   return items.map(d => ({ slug: d.slug }))
 }
+
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
 
 export default function Page({ params }: { params: { slug: string } }) {
   const d = getDevotionalBySlug(params.slug)

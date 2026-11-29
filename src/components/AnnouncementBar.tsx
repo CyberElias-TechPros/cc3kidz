@@ -44,18 +44,23 @@ export default function AnnouncementBar({ items }: { items: Ann[] }) {
     if (!now) return items.filter(a => a.id !== dismissed)
     return items.filter(a => a.expiresAt >= now && a.id !== dismissed)
   }, [items, now, dismissed])
+  const [hovered, setHovered] = useState(false)
   const current = active[idx % active.length]
 
   useEffect(() => {
     if (active.length <= 1) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (document.hidden || hovered) return
     const t = setInterval(() => setIdx(i => (i + 1) % active.length), 5000)
     return () => clearInterval(t)
-  }, [active.length])
+  }, [active.length, hovered])
 
   if (!current) return null
 
   return (
-    <div role="status" aria-live="polite" aria-label="Announcement" className="bg-navy text-white text-[0.82rem] relative z-50 border-b border-white/10">
+    <div role="status" aria-live="polite" aria-label="Announcement" onMouseEnter={() => setHovered(true)}
+    onMouseLeave={() => setHovered(false)}
+    className="bg-navy text-white text-[0.82rem] relative z-50 border-b border-white/10">
       <div className="container-cc flex items-center justify-between gap-3 py-[0.55rem]">
         <div className="flex items-center gap-3 min-w-0 flex-1 justify-center">
           <span className="hidden sm:inline-flex items-center rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[0.68rem] font-bold tracking-widest uppercase">

@@ -30,7 +30,7 @@ export default function YouthHeroSlider({
   }, [])
 
   useEffect(() => {
-    if (isMobile || reducedMotion || n < 2) return
+    if (isMobile || reducedMotion || n < 2 || document.hidden) return
     const t = setInterval(() => setI(v => (v + 1) % n), interval)
     return () => clearInterval(t)
   }, [isMobile, reducedMotion, n, interval])

@@ -26,7 +26,7 @@ export async function GET(req: Request) {
   const q = url.searchParams.get('q')?.toLowerCase()
   let list = store.visits.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt))
   if (q) list = list.filter((v:any)=> `${v.name} ${v.phone} ${v.email}`.toLowerCase().includes(q))
-  return Response.json({ visits: list, count: list.length })
+  return Response.json({ ok: true, visits: list, count: list.length })
 }
 export async function PATCH(req: Request){
   const { error: e } = requireRole(req as any, ['admin','superadmin'])

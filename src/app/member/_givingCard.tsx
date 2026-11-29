@@ -11,7 +11,7 @@ export default function MemberGivingCard(){
       <div className="text-sm">{verified} verified · {pending} pending · {list.length} total</div>
       {list.slice(0,3).map((g:any)=>(
         <div key={g.id} className="flex justify-between items-center rounded-xl border border-black/10 px-3 py-2 text-sm">
-          <span>{g.fundName} ₦{Number(g.amount).toLocaleString()}</span><span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-500 text-white': g.status==='rejected'?'bg-red-500 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}{g.receiptNo?` · ${g.receiptNo}`:''}</span>
+          <span>{g.fundName} ₦{Number(g.amount).toLocaleString()}</span><span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-700 text-white': g.status==='rejected'?'bg-red-700 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}{g.receiptNo?` · ${g.receiptNo}`:''}</span>
         </div>
       ))}
     </div>

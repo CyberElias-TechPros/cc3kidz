@@ -148,7 +148,7 @@ export default function YouthPage() {
               <div className="youth-swiss-eyebrow">IN PICTURES</div>
               <h2 className="youth-swiss-h2">Youth Church.<br /><span className="gold">In Pictures.</span></h2>
             </div>
-            <span className="hidden sm:inline text-xs text-black/40">Real people. Real faith. Real impact.</span>
+            <span className="hidden sm:inline text-xs text-black/60">Real people. Real faith. Real impact.</span>
           </div>
           <div className="youth-swiss-moments" style={{ marginTop: '1.2rem' }}>
             <ChurchSlider slides={youthMomentSlides} eagerFirst interval={4800} />
@@ -164,7 +164,7 @@ export default function YouthPage() {
               <div className="youth-swiss-eyebrow">LOVEWORLD PLATFORMS</div>
               <h2 className="youth-swiss-h2">Lead. Reach.<br /><span className="gold">Rise Higher.</span></h2>
             </div>
-            <span className="hidden sm:inline text-xs text-black/40">Official platforms — opens in a new tab ↗</span>
+            <span className="hidden sm:inline text-xs text-black/60">Official platforms — opens in a new tab ↗</span>
           </div>
           <div style={{ marginTop: '1.2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: '0.7rem' }}>
             {youthPlatformItems.map(p => (

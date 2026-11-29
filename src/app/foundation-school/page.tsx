@@ -1,5 +1,6 @@
 import FoundationForm from '@/components/forms/FoundationForm'
-export const metadata = { title: 'Foundation School' }
+export const metadata = {
+  alternates: { canonical: '/foundation-school' }, title: 'Foundation School' }
 
 export default function FoundationSchoolPage() {
   return (

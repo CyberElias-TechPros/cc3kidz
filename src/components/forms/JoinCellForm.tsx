@@ -31,7 +31,7 @@ export default function JoinCellForm() {
     const ch = didSuggest
     return (
       <div className="card p-6 text-center">
-        <div className="h-10 w-10 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto">✓</div>
+        <div className="h-10 w-10 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div>
         <h3 className="font-display font-extrabold mt-2">Request sent{ch ? ` — ${ch.name}` : ''}</h3>
         <p className="text-sm text-muted">We’ll connect you shortly to the nearest church{ch ? ` (${ch.shortName})` : ''} + cell.</p>
         {ch && <div className="mt-3 rounded-xl bg-sand p-3 text-sm"><strong>{ch.name}</strong><br />{ch.address}<br />{ch.serviceTimes[0].day} {ch.serviceTimes[0].time}</div>}

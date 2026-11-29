@@ -1,7 +1,8 @@
 import stats from '@/data/impactStats.json'
 import { ImpactStrip } from '@/components/group/ImpactStrip'
 
-export const metadata = { title: 'Church Impact & Annual Report' }
+export const metadata = {
+  alternates: { canonical: '/impact' }, title: 'Church Impact & Annual Report' }
 
 export default function ImpactPage() {
   return (

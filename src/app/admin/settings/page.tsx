@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function SettingsPage() {
   const [logs,setLogs]=useState<any[]>([])
   const [users,setUsers]=useState<any[]>([])

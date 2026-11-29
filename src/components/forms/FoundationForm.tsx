@@ -22,7 +22,7 @@ export default function FoundationForm(){
       {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <input required placeholder="Name" value={s.name} onChange={e=>setS({...s,name:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input required placeholder="Phone" value={s.phone} onChange={e=>setS({...s,phone:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-      <select value={s.pref} onChange={e=>setS({...s,pref:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Weekday Evening</option><option>Weekend</option></select>
+      <select aria-label="Preferred class format" value={s.pref} onChange={e=>setS({...s,pref:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Weekday Evening</option><option>Weekend</option></select>
       <input placeholder="Availability" value={s.availability} onChange={e=>setS({...s,availability:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <button disabled={loading} className="btn btn--navy w-full justify-center">{loading?'Registering…':'Submit Registration'}</button>
       <p className="text-xs text-muted">LMS: student accounts, lessons, quizzes, progress — Phase 3 member portal.</p>

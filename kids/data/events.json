@@ -65,25 +65,25 @@
     {
       "title": "Children's Day Celebration",
       "date": "2026-05-27",
-      "image": "assets/images/gallery/celebration.webp",
+      "image": "kids/assets/images/gallery/celebration.webp",
       "summary": "Balloons, bunting and big smiles! Our Children's Day celebration was a beautiful morning of games, prizes, cake and thanksgiving for every child in our church family."
     },
     {
       "title": "Vacation Bible School",
       "date": "2026-08-17",
-      "image": "assets/images/gallery/worship.webp",
+      "image": "kids/assets/images/gallery/worship.webp",
       "summary": "One whole week of Bible stories, songs, crafts and quizzes. Thank you to every teacher and volunteer who made VBS 2026 unforgettable."
     },
     {
       "title": "Easter Praise & Drama",
       "date": "2026-04-05",
-      "image": "assets/images/gallery/drama.webp",
+      "image": "kids/assets/images/gallery/drama.webp",
       "summary": "Our children brought the Easter story to life through drama, music and a powerful testimony of Jesus' resurrection."
     },
     {
       "title": "Community Outreach Day",
       "date": "2026-09-26",
-      "image": "assets/images/hero-children.webp",
+      "image": "kids/assets/images/hero-children.webp",
       "summary": "Our children and volunteers packed gift boxes and food items for families in our community. It was a joyful day of sharing God's love."
     }
   ]

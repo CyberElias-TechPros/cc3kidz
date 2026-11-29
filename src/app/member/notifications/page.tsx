@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function NotificationsPage() {
   const [prefs, setPrefs] = useState({ events: true, services: true, media: false, announcements: true })
   const [items,setItems]=useState<any[]>([])
@@ -12,7 +13,7 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <div className="card p-6">
         <div className="flex justify-between items-start">
-          <div><h2 className="font-display font-extrabold text-xl">Notifications</h2><p className="text-sm text-muted">{unread} unread · giving verified, event reminders, prayer follow-up.</p></div>
+          <div><h1 className="font-display font-extrabold text-xl">Notifications</h1><p className="text-sm text-muted">{unread} unread · giving verified, event reminders, prayer follow-up.</p></div>
           <button onClick={markAll} className="btn btn--ghost !py-2 text-xs">Mark all read</button>
         </div>
         <div className="mt-4 space-y-2 max-h-[400px] overflow-auto">

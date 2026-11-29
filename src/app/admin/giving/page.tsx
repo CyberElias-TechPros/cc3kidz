@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function GivingAdmin() {
   const [list,setList]=useState<any[]>([])
   const [filter,setFilter]=useState('all')
@@ -50,10 +51,10 @@ export default function GivingAdmin() {
                 <td className="px-3 py-2 font-mono">₦{Number(g.amount).toLocaleString()}</td>
                 <td className="px-3 py-2 text-xs">{g.reference||'—'}</td>
                 <td className="px-3 py-2 text-xs">{g.popUrl ? <a href={g.popUrl} target="_blank" className="underline">View POP</a> : '—'}</td>
-                <td className="px-3 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-500 text-white': g.status==='rejected'?'bg-red-500 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}{g.receiptNo?` · ${g.receiptNo}`:''}</span></td>
+                <td className="px-3 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-700 text-white': g.status==='rejected'?'bg-red-700 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}{g.receiptNo?` · ${g.receiptNo}`:''}</span></td>
                 <td className="px-3 py-2 flex gap-1">
                   {g.status==='pending' && <>
-                    <button onClick={()=>verify(g.id,'verify')} className="rounded-full bg-emerald-600 text-white px-2 py-1 text-xs">Verify</button>
+                    <button onClick={()=>verify(g.id,'verify')} className="rounded-full bg-emerald-700 text-white px-2 py-1 text-xs">Verify</button>
                     <button onClick={()=>verify(g.id,'reject')} className="rounded-full bg-red-600 text-white px-2 py-1 text-xs">Reject</button>
                   </>}
                   {g.status!=='pending' && <span className="text-xs text-muted">—</span>}

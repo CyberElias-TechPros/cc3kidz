@@ -6,7 +6,8 @@ import { ImpactStrip } from '@/components/group/ImpactStrip'
 import { ZoneMap } from '@/components/group/ZoneMap'
 import { MinistryAppsBar } from '@/components/group/MinistryAppsBar'
 
-export const metadata = { title: 'CC3 Group — 6 Churches' }
+export const metadata = {
+  alternates: { canonical: '/group' }, title: 'CC3 Group — 6 Churches' }
 
 export default function GroupPage() {
   return (

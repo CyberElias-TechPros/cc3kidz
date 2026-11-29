@@ -6,10 +6,20 @@ import Countdown from '@/components/Countdown'
 import EventRegisterForm from '@/components/forms/EventRegisterForm'
 
 export function generateStaticParams() { return events.map((e: any) => ({ slug: e.slug })) }
+
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const e: any = events.find((x: any) => x.slug === slug)
-  return { title: e ? e.title : 'Event' }
+  if (!e) notFound()
+  return {
+    title: e.title,
+    description: e.excerpt,
+    alternates: { canonical: `/events/${slug}` },
+    openGraph: { title: e.title, description: e.excerpt, type: 'article' },
+  }
 }
 
 export default async function EventDetail({ params }: { params: Promise<{ slug: string }> }) {

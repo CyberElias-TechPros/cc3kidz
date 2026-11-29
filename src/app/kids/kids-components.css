@@ -2261,6 +2261,7 @@
 }
 
 .event-row__date {
+  /* contrast: deep pink for small text on white */
   padding: 0.75rem 0.5rem;
   background: var(--accent-soft);
   border: 1.5px solid var(--ink);
@@ -3890,4 +3891,16 @@ button.gallery-card {
 .leader-card .role {
   display: block;
   margin-top: 0.2rem;
+}
+
+/* Reduced motion: honour user preference for every animation/transition */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

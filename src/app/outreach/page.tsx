@@ -1,4 +1,5 @@
-export const metadata = { title: 'Evangelism & Outreach' }
+export const metadata = {
+  alternates: { canonical: '/outreach' }, title: 'Evangelism & Outreach' }
 
 export default function OutreachPage() {
   return (
@@ -43,7 +44,7 @@ export default function OutreachPage() {
             <h3 className="font-display font-extrabold">Join an outreach</h3>
             <input placeholder="Name" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
             <input placeholder="Phone" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-            <select className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Select team</option><option>Evangelism</option><option>Follow-up</option><option>Rhapsody Distribution</option></select>
+            <select aria-label="Preferred outreach team" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Select team</option><option>Evangelism</option><option>Follow-up</option><option>Rhapsody Distribution</option></select>
             <input placeholder="Availability" className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
             <button className="btn btn--navy w-full justify-center">Volunteer</button>
             <p className="text-xs text-muted">Follow-up details restricted to authorised leaders.</p>

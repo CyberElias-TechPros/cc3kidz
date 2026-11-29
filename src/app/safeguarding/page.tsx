@@ -1,4 +1,5 @@
-export const metadata = { title: 'Safeguarding & Child Protection' }
+export const metadata = {
+  alternates: { canonical: '/safeguarding' }, title: 'Safeguarding & Child Protection' }
 
 export default function SafeguardingPage() {
   return (

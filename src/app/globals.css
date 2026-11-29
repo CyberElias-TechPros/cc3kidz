@@ -10,6 +10,18 @@
   --gold: #c6a04a;
   --gold-faint: rgba(198, 160, 74, 0.12);
   --vermilion: #e84c30;
+  --vermilion-ink: #b02c12;
+
+/* small-caps vermilion labels default to light surfaces — darker ink passes 4.5:1;
+   inside navy/dark containers a lighter tint is used instead */
+
+/* gold text: ink variant on light surfaces by default; bright gold preserved on dark */
+.text-gold { color: var(--gold-ink); }
+.bg-navy .text-gold, .section--navy .text-gold, .bg-\[\#101A2B\] .text-gold, footer .text-gold { color: var(--gold); }
+.bg-navy .text-gold-ink, footer .text-gold-ink { color: #d9b45c; }
+
+.text-vermilion { color: var(--vermilion-ink); }
+.bg-navy .text-vermilion, .bg-\[\#101A2B\] .text-vermilion { color: #ff8a68; }
   --vermilion-soft: #fef2f0;
   --vermilion-faint: rgba(232, 76, 48, 0.1);
   --haze: #eaf0f7;
@@ -19,7 +31,7 @@
   --sand: #f5efe6;
   --ink: #0f172a;
   --charcoal: #1e293b;
-  --muted: #64748b;
+  --muted: #5b6b80;
   --line: rgba(16, 27, 51, 0.08);
   --line-strong: rgba(16, 27, 51, 0.14);
   --radius-card: 1rem;
@@ -75,7 +87,12 @@ strong, b { font-weight: 700; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  color: var(--gold);
+  /* contrast: raw gold (#c6a04a) is 2.46:1 on white — use the dark ink variant on light surfaces */
+  color: var(--gold-ink, #8f6e2a);
+}
+
+.text-gold-ink {
+  color: var(--gold-ink);
 }
 
 .gold-text {
@@ -267,7 +284,7 @@ strong, b { font-weight: 700; }
 /* P0 contrast fix: ink-gold for TEXT on white/light backgrounds (4.74:1 — passes AA).
    --gold (#C6A04A) stays for text on navy/dark and for backgrounds. */
 :root {
-  --gold-ink: #8f6e2a;
+  --gold-ink: #6f5315;
 }
 
 /* P0 accessibility: honour vestibular/motion preferences across ALL scopes

@@ -95,7 +95,8 @@
 }
 
 .pl-card__badge--live {
-  background: #e84c30;
+  /* contrast: white text needs ≥4.5 — raw vermilion is 3.6 */
+  background: #b02c12;
 }
 
 .pl-card__badge--partner,

@@ -26,7 +26,7 @@ export default function PlanVisitForm() {
   if (done) {
     return (
       <div className="card p-6 text-center">
-        <div className="h-12 w-12 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto">✓</div>
+        <div className="h-12 w-12 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div>
         <h3 className="font-display font-extrabold mt-3">You're all set!</h3>
         <p className="text-sm text-muted mt-2">We’ve received your plan to visit. A host will contact you at {s.phone} before {s.date}. Ref: {done.id}</p>
         <a href="/contact" className="btn btn--ghost mt-4">Get Directions</a>
@@ -42,10 +42,10 @@ export default function PlanVisitForm() {
       <input required placeholder="Phone" value={s.phone} onChange={e => setS({ ...s, phone: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input placeholder="Email (optional)" type="email" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <div className="grid grid-cols-2 gap-3">
-        <input required type="date" value={s.date} onChange={e => setS({ ...s, date: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm" />
+        <input required type="date" aria-label="Date you plan to visit" value={s.date} onChange={e => setS({ ...s, date: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm" />
         <input placeholder="No. of visitors" value={s.visitors} onChange={e => setS({ ...s, visitors: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm" />
       </div>
-      <select value={s.firstTime} onChange={e => setS({ ...s, firstTime: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
+      <select aria-label="Have you attended a church service before?" value={s.firstTime} onChange={e => setS({ ...s, firstTime: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
         <option>Yes, first time</option>
         <option>Returning</option>
       </select>

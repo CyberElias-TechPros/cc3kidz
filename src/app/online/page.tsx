@@ -3,7 +3,8 @@ import { nextServiceDate } from '@/lib/dates'
 import { LiveSchedule } from '@/components/group/LiveSchedule'
 import LiveStreamPanel from '@/components/LiveStreamPanel'
 
-export const metadata = { title: 'Online Church — LoveWorld Networks Live' }
+export const metadata = {
+  alternates: { canonical: '/online' }, title: 'Online Church — LoveWorld Networks Live' }
 
 export default function OnlinePage() {
   const next = nextServiceDate('Sunday', '8:00 AM')
@@ -16,7 +17,7 @@ export default function OnlinePage() {
           <p className="text-slate-200 mt-3 max-w-2xl leading-7">Join live or on-demand — LoveWorld SAT, USA, UK, Canada, XP, MENA and more via <a href="https://loveworldtelevisionministry.org" target="_blank" rel="noreferrer" className="underline decoration-gold">loveworldtelevisionministry.org</a> & satellite + KingsChat Live. Up-next schedule & funded progress below — partner to keep the Gospel on air.</p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1">YouTube · Loveworld SAT · KingsChat Live</span>
-            <a href="https://loveworldtelevisionministry.org" target="_blank" rel="noreferrer" className="rounded-full bg-emerald-500 text-white px-3 py-1 font-bold">Watch on LoveWorld TV →</a>
+            <a href="https://loveworldtelevisionministry.org" target="_blank" rel="noreferrer" className="rounded-full bg-emerald-700 text-white px-3 py-1 font-bold">Watch on LoveWorld TV →</a>
           </div>
         </div>
       </section>

@@ -25,21 +25,38 @@ const SLIDES = [
 export default function HeroSlider() {
   const [idx, setIdx] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
-    if (paused) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduced(mq.matches)
+    const onChange = () => setReduced(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (paused || reduced || document.hidden) return
     const t = setInterval(() => setIdx(i => (i + 1) % SLIDES.length), 5000)
-    return () => clearInterval(t)
-  }, [paused])
+    const onVis = () => { if (!document.hidden) setIdx(i => (i + 1) % SLIDES.length) }
+    document.addEventListener('visibilitychange', onVis)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVis) }
+  }, [paused, reduced])
 
   return (
     <div
       className="kl-hero__slider"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Pastors of LoveWorld"
     >
+      <div className="flex gap-2 justify-center">
+        <button type="button" onClick={() => setIdx(i => (i - 1 + SLIDES.length) % SLIDES.length)} aria-label="Previous pastor" className="rounded-full border border-black/10 bg-white/80 h-8 w-8 grid place-items-center hover:bg-white">‹</button>
+        <button type="button" onClick={() => setIdx(i => (i + 1) % SLIDES.length)} aria-label="Next pastor" className="rounded-full border border-black/10 bg-white/80 h-8 w-8 grid place-items-center hover:bg-white">›</button>
+      </div>
       {SLIDES.map((s, i) => (
         <div
           key={s.src}

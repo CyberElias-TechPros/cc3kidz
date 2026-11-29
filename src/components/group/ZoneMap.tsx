@@ -2,6 +2,11 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import churches from '@/data/groupChurches.json'
+// Self-hosted Leaflet assets (was unpkg CDN: CSP violations + offline breakage)
+import 'leaflet/dist/leaflet.css'
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
+import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 
 // Leaflet map — client-only, dynamic to avoid SSR
 import dynamic from 'next/dynamic'
@@ -20,15 +25,15 @@ function MapInner() {
   useEffect(() => {
     delete (L.Icon.Default.prototype as any)._getIconUrl
     L.Icon.Default.mergeOptions({
-      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png'
+      iconRetinaUrl: markerIcon2x,
+      iconUrl: markerIcon,
+      shadowUrl: markerShadow,
     })
   }, [])
 
   const goldIcon = new L.Icon({
-    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    iconUrl: markerIcon,
+    shadowUrl: markerShadow,
     iconSize: [25, 41],
     iconAnchor: [12, 41]
   })
@@ -73,7 +78,6 @@ export function ZoneMap() {
         <div className="h-[360px] lg:h-[420px] bg-sand relative">
           {/* leaflet css */}
           {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
           <DynamicMap />
         </div>
         <div className="p-5 bg-white">

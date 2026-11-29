@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import cells from '@/data/cells.json'
 import ministries from '@/data/ministries.json'
 
+
 export default function ProfilePage() {
   const [user, setUser] = useState<any>(null)
   const [saving, setSaving] = useState(false)
@@ -39,7 +40,7 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <div className="card p-6">
-        <h2 className="font-display font-extrabold text-xl">Profile</h2>
+        <h1 className="font-display font-extrabold text-xl">Profile</h1>
         <p className="text-sm text-muted">Update contact, church location, cell, department. Changes persist to .data/db.json and sync to pastor dashboards.</p>
         {msg && <div className="mt-3 rounded-xl bg-sand border px-3 py-2 text-sm">{msg}</div>}
         <div className="mt-4 grid sm:grid-cols-2 gap-3">

@@ -1,6 +1,7 @@
 import { BooksWidget } from '@/components/group/BooksWidget'
 
-export const metadata = { title: 'Resources' }
+export const metadata = {
+  alternates: { canonical: '/resources' }, title: 'Resources' }
 
 export default function ResourcesPage() {
   return (

@@ -4,6 +4,7 @@ import cells from '@/data/cells.json'
 import churches from '@/data/groupChurches.json'
 import Link from 'next/link'
 
+
 type Attendance = { id: string; cellId: string; date: string; present: number; visitors?: number; souls?: number; topic?: string; note?: string }
 
 export default function MemberCells() {
@@ -49,7 +50,7 @@ export default function MemberCells() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <div className="eyebrow">My Cell · {myChurch?.shortName || 'CC3 Group'}</div>
-            <h2 className="font-display font-extrabold text-xl">{myCell?.name}</h2>
+            <h1 className="font-display font-extrabold text-xl">{myCell?.name}</h1>
             <p className="text-sm text-muted">{myCell?.area} · {myCell?.day} {myCell?.time} · Leader {myCell?.leader}</p>
             <p className="text-xs text-muted mt-1">Church: <Link href={`/group/${myChurch?.slug}`} className="underline font-semibold">{myChurch?.name}</Link> · {myCell?.members} members</p>
             {!isLeader && <p className="text-xs rounded-full bg-gold/15 border border-gold/20 px-2 py-1 inline-block mt-2">Viewing as member — leaders submit attendance</p>}

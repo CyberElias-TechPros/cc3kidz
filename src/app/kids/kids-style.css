@@ -7,8 +7,9 @@
   --yellow: #ffb703;
   --yellow-deep: #f59e0b;
   --yellow-soft: #fff1c9;
-  --pink: #fb6f92;
-  --pink-deep: #f43f6d;
+  --pink: #f43f6d;
+  --pink-brand: #fb6f92;
+  --pink-deep: #d81b60;  /* contrast-safe both ways: white-on-it 5.0:1, it-on-white 4.7:1 */
   --pink-soft: #ffe3ea;
   --blue: #219ebc;
   --blue-deep: #0f7f9b;
@@ -22,7 +23,7 @@
   --white: #ffffff;
   --ink: #2b1b3d;
   --ink-soft: #6b5a7b;
-  --ink-faint: #9b8aa8;
+  --ink-faint: #6d5a80;
 
   /* Surfaces */
   --border: rgba(43, 27, 61, 0.1);
@@ -438,13 +439,14 @@
 }
 
 .kids-scope .btn--primary {
-  background: var(--pink);
+  /* contrast: white on #fb6f92 is ~2.7:1 — solid button uses the deep variant */
+  background: var(--pink-deep);
   color: #fff;
   box-shadow: var(--shadow-pink);
 }
 
 .kids-scope .btn--primary:hover {
-  background: var(--pink-deep);
+  background: #c2185b;
   box-shadow: 0 18px 34px -14px rgba(244, 63, 109, 0.85);
 }
 
@@ -626,7 +628,7 @@
   transform: rotate(-3deg);
 }
 
-.kids-scope .sticker--pink { background: var(--pink); color: #fff; }
+.kids-scope .sticker--pink { background: var(--pink-deep); color: #fff; }
 .kids-scope .sticker--blue { background: var(--blue); color: #fff; }
 .kids-scope .sticker--green { background: var(--green); color: #fff; }
 .kids-scope .sticker--white { background: #fff; color: var(--ink); }
@@ -870,5 +872,17 @@
 
   a[href]::after {
     content: "";
+  }
+}
+
+/* Reduced motion: honour user preference for every animation/transition */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

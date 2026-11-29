@@ -104,7 +104,7 @@ export default function ServiceCountdown() {
     const elapsed = now.getTime() - state.live.start.getTime()
     const remaining = state.live.end.getTime() - now.getTime()
     return (
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-emerald-500 text-white px-4 py-3 border border-emerald-600 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-emerald-700 text-white px-4 py-3 border border-emerald-600 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-white animate-pulse" />
           <span className="text-xs font-black tracking-widest uppercase">Live now</span>

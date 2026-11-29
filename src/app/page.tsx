@@ -51,7 +51,7 @@ export default function Home() {
               Christ Embassy:<br/>Giving your life a meaning
             </h1>
             <p className="kl-hero__text">A LoveWorld family at Rumuokwuta — raised in the efficacious Word, led by the Spirit, manifesting the grace and glory of God in righteousness. Glory!</p>
-            <p className="text-gold font-extrabold tracking-[0.10em] uppercase text-[0.88rem] mt-3 italic">God&apos;s Word. His Presence. The Glorious Life.</p>
+            <p className="text-gold-ink font-extrabold tracking-[0.10em] uppercase text-[0.88rem] mt-3 italic">God&apos;s Word. His Presence. The Glorious Life.</p>
             <div className="kl-hero__cta">
               <Link href="/new-here" className="btn btn--navy">Experience the Word this Sunday</Link>
               <Link href="/online" className="btn btn--ghost">Join Our Live Stream →</Link>
@@ -77,7 +77,7 @@ export default function Home() {
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,fontSize:'clamp(1.8rem,3.5vw,2.6rem)',lineHeight:1.05,marginTop:'0.9rem',color:'#0E1B33'}}>
               A Family of Love, the Fullness of the Word, and Your Place of Increase.
             </h2>
-            <p style={{color:'#64748B',marginTop:'0.6rem'}}>At Central Church 3 we hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness, living the victorious life in Christ. Blessed be God!</p>
+            <p style={{color:'#5b6b80',marginTop:'0.6rem'}}>At Central Church 3 we hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness, living the victorious life in Christ. Blessed be God!</p>
           </div>
           <div className="kl-feature-grid">
             {[
@@ -94,7 +94,7 @@ export default function Home() {
               <article key={c.t} className="kl-feature-card">
                 <div className={`kl-feature-card__icon kl-feature-card__icon--${c.a}`}>{c.icon}</div>
                 <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',letterSpacing:'-0.01em'}}>{c.t}</h3>
-                <p style={{fontSize:'0.9rem',color:'#64748B',marginTop:'0.4rem',lineHeight:1.6}}>{c.d}</p>
+                <p style={{fontSize:'0.9rem',color:'#5b6b80',marginTop:'0.4rem',lineHeight:1.6}}>{c.d}</p>
               </article>
             ))}
           </div>
@@ -115,7 +115,7 @@ export default function Home() {
           <div className="kl-services__sticky">
             <span className="eyebrow" style={{background:'#fff',border:'1.5px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.8rem'}}>Our Week in the Word</span>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'clamp(1.8rem,3vw,2.4rem)',lineHeight:0.95,marginTop:'0.7rem'}}>Service Times</h2>
-            <p style={{color:'#64748B',fontSize:'0.92rem',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
+            <p style={{color:'#5b6b80',fontSize:'0.92rem',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
             <Link href="/services" style={{display:'inline-flex',marginTop:'1.2rem',fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full schedule →</Link>
             <div className="kl-services__image">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,9 +241,9 @@ export default function Home() {
                 <Link key={m.id} href={m.href} className="kl-class-card" style={{textDecoration:'none'}}>
                   <div className="kl-class-card__media"><Image src={m.image} alt={m.name} width={400} height={300} style={{width:'100%',height:'100%',objectFit:'cover'}} /></div>
                   <div className="kl-class-card__body">
-                    <div style={{fontSize:'0.66rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'#64748B'}}>{m.group}</div>
+                    <div style={{fontSize:'0.66rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'#5b6b80'}}>{m.group}</div>
                     <h3>{m.name}</h3>
-                    <p style={{fontSize:'0.78rem',color:'#64748B'}}>{m.purpose}</p>
+                    <p style={{fontSize:'0.78rem',color:'#5b6b80'}}>{m.purpose}</p>
                   </div>
                 </Link>
               ))}
@@ -273,7 +273,7 @@ export default function Home() {
                 <span style={{width:7,height:7,borderRadius:'50%',background:'#C6A04A',boxShadow:'0 0 0 4px #fff',display:'inline-block'}}/> Your Journey in Christ
               </span>
               <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.9rem',lineHeight:1,marginTop:'0.6rem'}}>Be Nurtured. Serve. Shine.</h2>
-              <p style={{color:'#64748B',fontSize:'0.9rem',marginTop:'0.5rem'}}>From first visit to family — a pathway where you are nurtured in the Word, perfected for ministry, and established in righteousness to shine ever brighter.</p>
+              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem'}}>From first visit to family — a pathway where you are nurtured in the Word, perfected for ministry, and established in righteousness to shine ever brighter.</p>
               <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(140px,100%),1fr))',gap:'0.5rem',margin:'1rem 0'}}>
                 {[
                   {l:'Plan a visit',h:'/new-here',c:'#fff',i:'◼'},
@@ -304,7 +304,7 @@ export default function Home() {
             <div>
               <span className="eyebrow" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.7rem'}}>Pastors, you&apos;re welcome</span>
               <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.7rem',lineHeight:1,marginTop:'0.6rem'}}>Dear Guest, You Are Most Welcome!</h2>
-              <p style={{color:'#64748B',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
+              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
               <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem',flexWrap:'wrap'}}>
                 <Link href="/pastors" className="btn btn--navy" style={{borderRadius:'999px',boxShadow:'4px 4px 0 #080f1f'}}>Meet our pastors</Link>
                 <Link href="/new-here" className="btn" style={{background:'#fff',border:'1px solid #0E1B33',borderRadius:'999px'}}>Plan your visit</Link>
@@ -341,7 +341,7 @@ export default function Home() {
               <figure key={t.w} style={{background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'20px',padding:'1.4rem',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
                 <div style={{width:32,height:2,background:'#C6A04A',borderRadius:999}} />
                 <blockquote style={{fontFamily:'var(--font-display),serif',fontWeight:700,fontSize:'1.02rem',lineHeight:1.35,color:'#0E1B33',marginTop:'0.4rem'}}>“{t.q}”</blockquote>
-                <figcaption style={{marginTop:'auto',fontSize:'0.76rem',fontWeight:700,color:'#64748B'}}>{t.w} · <span style={{color:'#C6A04A'}}>{t.c}</span> · {t.d}</figcaption>
+                <figcaption style={{marginTop:'auto',fontSize:'0.76rem',fontWeight:700,color:'#5b6b80'}}>{t.w} · <span style={{color:'#C6A04A'}}>{t.c}</span> · {t.d}</figcaption>
               </figure>
             ))}
           </div>
@@ -380,7 +380,7 @@ export default function Home() {
           <div>
             <div style={{fontSize:'0.7rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#C6A04A'}}>Contact & Location</div>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.6rem',marginTop:'0.4rem'}}>Find us in Port Harcourt</h2>
-            <p style={{color:'#64748B',marginTop:'0.4rem',fontSize:'0.9rem'}}>{site.address}</p>
+            <p style={{color:'#5b6b80',marginTop:'0.4rem',fontSize:'0.9rem'}}>{site.address}</p>
             <div style={{display:'flex',gap:'0.5rem',marginTop:'0.9rem'}}>
               <Link href="/contact" className="btn btn--navy" style={{borderRadius:'999px'}}>Get directions</Link>
               <a href={`https://maps.google.com/?q=${site.lat},${site.lng}`} target="_blank" rel="noreferrer" className="btn" style={{background:'#fff',border:'1.5px solid #0E1B33',borderRadius:'999px'}}>Open in maps</a>
@@ -396,7 +396,7 @@ export default function Home() {
         <div className="container-cc" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'16px',padding:'1.5rem',display:'flex',justifyContent:'space-between',gap:'1rem',flexWrap:'wrap',alignItems:'center'}}>
           <div>
             <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33'}}>Stay updated — news & events</h3>
-            <p style={{fontSize:'0.8rem',color:'#64748B',marginTop:'0.2rem'}}>Reminders for special programmes, not spam.</p>
+            <p style={{fontSize:'0.8rem',color:'#5b6b80',marginTop:'0.2rem'}}>Reminders for special programmes, not spam.</p>
           </div>
           <NewsletterForm />
         </div>

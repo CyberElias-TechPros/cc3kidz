@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import ministries from '@/data/ministries.json'
 import Link from 'next/link'
 
+
 export default function MemberDepartments(){
   const [user,setUser]=useState<any>(null)
   const [reports,setReports]=useState<any[]>([])
@@ -29,7 +30,7 @@ export default function MemberDepartments(){
     <div className="space-y-6">
       <div className="card p-6">
         <div className="eyebrow">Department</div>
-        <h2 className="font-display font-extrabold text-xl">{myDept?.name || 'My Departments'}</h2>
+        <h1 className="font-display font-extrabold text-xl">{myDept?.name || 'My Departments'}</h1>
         <p className="text-sm text-muted">{myDept?.purpose || 'Department connection + volunteer applications.'} · {myDept?.group}</p>
         <div className="mt-2 text-xs">Assigned: <strong>{user?.department || 'Not assigned'}</strong> {isLeader && <span className="rounded-full bg-gold/15 px-2 py-1">Leader access</span>}</div>
         <div className="mt-3 flex gap-2">

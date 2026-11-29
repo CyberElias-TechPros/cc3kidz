@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function AdminMedia() {
   const [pending,setPending]=useState<any[]>([])
   const [tab,setTab]=useState<'testimonies'|'messages'>('testimonies')
@@ -33,10 +34,10 @@ export default function AdminMedia() {
                   <td className="px-3 py-2 font-medium">{t.name}<div className="text-xs text-muted">{t.category}</div></td>
                   <td className="px-3 py-2">{t.title}</td>
                   <td className="px-3 py-2 max-w-[280px] truncate text-xs">{t.body.slice(0,120)}</td>
-                  <td className="px-3 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${t.status==='published'?'bg-emerald-500 text-white': t.status==='approved'?'bg-navy text-white':'bg-amber-100 text-amber-800'}`}>{t.status}</span></td>
+                  <td className="px-3 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${t.status==='published'?'bg-emerald-700 text-white': t.status==='approved'?'bg-navy text-white':'bg-amber-100 text-amber-800'}`}>{t.status}</span></td>
                   <td className="px-3 py-2 flex gap-1 flex-wrap">
                     <button onClick={()=>moderate(t.id,'approved')} className="rounded-full bg-navy text-white px-2 py-1 text-xs">Approve</button>
-                    <button onClick={()=>moderate(t.id,'published')} className="rounded-full bg-emerald-600 text-white px-2 py-1 text-xs">Publish</button>
+                    <button onClick={()=>moderate(t.id,'published')} className="rounded-full bg-emerald-700 text-white px-2 py-1 text-xs">Publish</button>
                     <button onClick={()=>moderate(t.id,'rejected')} className="rounded-full bg-red-600 text-white px-2 py-1 text-xs">Reject</button>
                   </td>
                 </tr>

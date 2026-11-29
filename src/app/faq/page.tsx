@@ -28,7 +28,7 @@ export default function FAQPage() {
           <p className="text-slate-200 mt-3 max-w-2xl leading-7">Searchable help centre — Visiting, Membership, Spiritual Growth, Church activities, Online.</p>
           <div className="mt-6 flex gap-2 max-w-xl">
             <input placeholder="Search FAQs…" value={query} onChange={e => setQuery(e.target.value)} className="flex-1 rounded-full bg-white text-navy px-5 py-3 text-sm" />
-            <select value={cat} onChange={e => setCat(e.target.value)} className="rounded-full bg-white text-navy px-4 py-3 text-sm">
+            <select aria-label="Filter questions by topic" value={cat} onChange={e => setCat(e.target.value)} className="rounded-full bg-white text-navy px-4 py-3 text-sm">
               <option>All</option>
               <option>Visiting</option>
               <option>Membership</option>

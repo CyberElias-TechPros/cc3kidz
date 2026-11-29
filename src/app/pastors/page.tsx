@@ -2,7 +2,8 @@ import Image from 'next/image'
 import leaders from '@/data/leaders.json'
 import Link from 'next/link'
 
-export const metadata = { title: 'Pastors & Leadership' }
+export const metadata = {
+  alternates: { canonical: '/pastors' }, title: 'Pastors & Leadership' }
 
 export default function PastorsPage() {
   const president = leaders.find((l: any) => l.id === 'president')

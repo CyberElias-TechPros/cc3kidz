@@ -1,4 +1,5 @@
-export const metadata = { title: 'News & Updates' }
+export const metadata = {
+  alternates: { canonical: '/news' }, title: 'News & Updates' }
 export default function NewsPage() {
   return (
     <>

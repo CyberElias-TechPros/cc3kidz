@@ -40,7 +40,7 @@ export default function TestimonyForm() {
       {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <input placeholder="Your name (or Anonymous)" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input required placeholder="Title" value={s.title} onChange={e => setS({ ...s, title: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-      <select value={s.category} onChange={e => setS({ ...s, category: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
+      <select aria-label="Testimony category" value={s.category} onChange={e => setS({ ...s, category: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
         <option>Healing</option>
         <option>Salvation</option>
         <option>Faith</option>

@@ -9,7 +9,7 @@ export const metadata = {
 }
 
 const kindChip: Record<string, string> = {
-  'Communion': 'bg-gold/15 text-[#8f6e2a] border-gold/30',
+  'Communion': 'bg-gold/15 text-[#6f5315] border-gold/30',
   'Conference': 'bg-navy/10 text-navy border-navy/20',
   'Prayer': 'bg-emerald-50 text-emerald-900 border-emerald-200',
   'Thanksgiving': 'bg-rose-50 text-rose-900 border-rose-200',
@@ -114,7 +114,7 @@ export default function CalendarPage() {
               {(lw.recurring as any[]).map(r => (
                 <div key={r.title} className="rounded-xl border border-black/10 bg-white p-4">
                   <h4 className="font-bold leading-snug">{r.title}</h4>
-                  <p className="text-xs font-semibold text-[#8f6e2a] mt-1">{r.pattern}</p>
+                  <p className="text-xs font-semibold text-[#6f5315] mt-1">{r.pattern}</p>
                   {r.with && <p className="text-xs text-muted">with {r.with}</p>}
                   {r.note && <p className="text-xs text-muted mt-1 leading-5">{r.note}</p>}
                 </div>
@@ -154,9 +154,9 @@ export default function CalendarPage() {
                 return (
                   <div key={day} className={`h-24 rounded-xl border p-1.5 text-left text-[10px] leading-tight ${isGlobal ? 'bg-gold/15 border-gold/40' : svc.length ? 'bg-navy text-white border-navy' : 'bg-white border-black/5'}`}>
                     <div className={`font-bold ${svc.length && !isGlobal ? 'text-white' : ''}`}>{day}</div>
-                    {isGlobal && <div className="mt-0.5 font-semibold text-[#8f6e2a]">Global</div>}
+                    {isGlobal && <div className="mt-0.5 font-semibold text-[#6f5315]">Global</div>}
                     {svc.slice(0, 2).map(s => <div key={s} className={isGlobal ? 'text-navy/70' : 'text-slate-200'}>{s.replace(' Service', '')}</div>)}
-                    {evs.map(e => <div key={e.title} className="mt-0.5 text-[#8f6e2a] font-semibold">• {e.title.length > 18 ? e.title.slice(0, 18) + '…' : e.title}</div>)}
+                    {evs.map(e => <div key={e.title} className={`mt-0.5 font-semibold ${svc.length && !isGlobal ? 'text-[#e3c27a]' : 'text-[#6f5315]'}`}>• {e.title.length > 18 ? e.title.slice(0, 18) + '…' : e.title}</div>)}
                   </div>
                 )
               })}

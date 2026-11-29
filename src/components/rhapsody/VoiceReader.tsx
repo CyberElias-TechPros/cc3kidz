@@ -148,7 +148,7 @@ export function VoiceReader({ text, title, lang = 'en-US' }: Props) {
         <div className="border-t border-black/5 bg-haze p-3 grid sm:grid-cols-2 gap-3 text-xs">
           <label className="flex flex-col gap-1">
             <span className="font-bold text-navy">Voice</span>
-            <select value={selected} onChange={e => setSelected(e.target.value)} className="rounded-lg border border-black/10 bg-white px-2 py-1.5 text-xs">
+            <select aria-label="Reading voice" value={selected} onChange={e => setSelected(e.target.value)} className="rounded-lg border border-black/10 bg-white px-2 py-1.5 text-xs">
               {voices.filter(v => v.lang.startsWith('en')).slice(0, 12).map(v => (
                 <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>
               ))}

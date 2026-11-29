@@ -39,7 +39,7 @@ export default function GivingFlow(){
 
   if (done) return (
     <div className="card p-8 text-center">
-      <div className="h-12 w-12 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto">✓</div>
+      <div className="h-12 w-12 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div>
       <h3 className="font-display font-extrabold text-xl mt-3">POP Received — pending verification</h3>
       <p className="text-sm text-muted mt-2">{done.message} ID {done.id}. Finance will verify within 24–48h and issue receipt {accounts[0]?.accountNo ? `to the ${fund.name} account` : ''}.</p>
       <button onClick={()=>{ setDone(null); setAmount(''); setReference(''); setNote(''); setFile(null)}} className="btn btn--navy mt-4">Submit another</button>
@@ -111,7 +111,7 @@ export default function GivingFlow(){
               {mine.slice(0,6).map((g:any)=>(
                 <div key={g.id} className="rounded-xl border border-black/10 px-3 py-2 flex justify-between items-center text-sm">
                   <div><div className="font-semibold">{g.fundName} — ₦{Number(g.amount).toLocaleString()}</div><div className="text-xs text-muted">{g.createdAt.slice(0,10)} · {g.reference||'no ref'}</div></div>
-                  <span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-500 text-white': g.status==='rejected'?'bg-red-500 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}</span>
+                  <span className={`rounded-full px-2 py-1 text-xs font-bold ${g.status==='verified'?'bg-emerald-700 text-white': g.status==='rejected'?'bg-red-700 text-white':'bg-amber-100 text-amber-800'}`}>{g.status}</span>
                 </div>
               ))}
             </div>

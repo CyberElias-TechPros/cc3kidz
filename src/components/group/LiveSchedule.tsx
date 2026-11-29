@@ -18,7 +18,7 @@ export function LiveSchedule() {
             <div key={s.time} className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${s.live ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-black/10'}`}>
               <span className="font-semibold text-navy">{s.time}</span>
               <span className="text-muted">{s.title}</span>
-              {s.live ? <span className="rounded-full bg-emerald-500 text-white px-2 py-0.5 text-xs font-bold">LIVE</span> : <span className="text-xs text-muted">Up Next</span>}
+              {s.live ? <span className="rounded-full bg-emerald-700 text-white px-2 py-0.5 text-xs font-bold">LIVE</span> : <span className="text-xs text-muted">Up Next</span>}
             </div>
           ))}
         </div>

@@ -1,6 +1,9 @@
 import events from '@/data/events.json'
 import Link from 'next/link'
 
+export const metadata = { title: 'Events Admin — Admin', robots: { index: false, follow: false } }
+
+
 export default function AdminEvents() {
   return (
     <div className="space-y-6">

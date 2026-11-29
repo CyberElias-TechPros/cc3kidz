@@ -7,6 +7,9 @@ import events from '@/data/events.json'
 import MemberGivingCard from './_givingCard'
 import cells from '@/data/cells.json'
 
+export const metadata = { title: 'Member Dashboard', robots: { index: false, follow: false } }
+
+
 export default async function MemberDashboard() {
   const raw = (await cookies()).get('cc3_session')?.value
   const sid = raw ? verifySessionCookie(raw) : null

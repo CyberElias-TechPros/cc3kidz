@@ -9,6 +9,10 @@ export function generateStaticParams() {
   return (churches as any[]).map(c => ({ slug: c.slug }))
 }
 
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const c: any = (churches as any[]).find(x => x.slug === slug)

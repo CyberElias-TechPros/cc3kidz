@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function AnalyticsPage() {
   const [s,setS]=useState<any>(null)
   const [giving,setGiving]=useState<any>(null)

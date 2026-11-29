@@ -22,7 +22,7 @@ export default function GiveForm(){
       setDone(`CE3-${Math.random().toString(36).slice(2,8).toUpperCase()} · pending verification — ${j.message || 'received'}`)
     } catch(e:any){ setErr(e.message) } finally { setLoading(false) }
   }
-  if(done) return <div className="card p-6 text-center"><div className="h-12 w-12 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-3">Thank you for your partnership!</h3><p className="text-sm text-muted mt-2">Reference: {done}</p><button onClick={()=>setDone(null)} className="btn btn--ghost mt-4">Give again</button></div>
+  if(done) return <div className="card p-6 text-center"><div className="h-12 w-12 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-3">Thank you for your partnership!</h3><p className="text-sm text-muted mt-2">Reference: {done}</p><button onClick={()=>setDone(null)} className="btn btn--ghost mt-4">Give again</button></div>
   return (
     <form onSubmit={submit} className="card p-6 space-y-4">
       <h2 className="font-display font-extrabold text-xl">Make a giving</h2>

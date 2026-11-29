@@ -7,5 +7,5 @@ export async function GET(req: Request){
   const url = new URL(req.url)
   const limit = Math.min(parseInt(url.searchParams.get('limit')||'100'), 200)
   const logs = ((globalThis as any).__cc3?.auditLog || []).slice().sort((a:any,b:any)=> b.createdAt.localeCompare(a.createdAt)).slice(0, limit)
-  return Response.json({ logs, count: logs.length })
+  return Response.json({ ok: true, logs, count: logs.length })
 }

@@ -7,6 +7,10 @@ import VolunteerForm from '@/components/forms/VolunteerForm'
 export function generateStaticParams() {
   return ministries.map((m: any) => ({ slug: m.slug }))
 }
+
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const m: any = ministries.find((x: any) => x.slug === slug)

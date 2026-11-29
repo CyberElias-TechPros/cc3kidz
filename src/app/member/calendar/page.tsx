@@ -1,10 +1,13 @@
 import services from '@/data/services.json'
 import events from '@/data/events.json'
 
+export const metadata = { title: 'My Calendar — Member Portal', robots: { index: false, follow: false } }
+
+
 export default function PersonalCalendar() {
   return (
     <div className="card p-6">
-      <h2 className="font-display font-extrabold text-xl">Personal Calendar</h2>
+      <h1 className="font-display font-extrabold text-xl">Personal Calendar</h1>
       <p className="text-sm text-muted">Unified: services + prayer + cells + departments + Foundation School.</p>
       <div className="mt-4 space-y-2 text-sm">
         {(services as any[]).slice(0, 3).map(s => (

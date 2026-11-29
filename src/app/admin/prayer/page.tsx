@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+
 export default function AdminPrayer() {
   const [data, setData] = useState<any>({ count: 0, prayers: [] })
   const load=()=> fetch('/api/prayer').then(r=>r.json()).then(j=> setData(j))
@@ -20,7 +21,7 @@ export default function AdminPrayer() {
         <div className="card p-0 overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-navy text-white"><tr><th className="text-left px-4 py-2">Category</th><th className="text-left px-4 py-2">Request</th><th className="text-left px-4 py-2">Contact</th><th className="text-left px-4 py-2">Status</th><th className="text-left px-4 py-2">Action</th></tr></thead>
-            <tbody>{data.prayers.map((p:any)=><tr key={p.id} className="border-t"><td className="px-4 py-2">{p.category}<div className="text-xs text-muted">{p.confidential?'🔒 confidential':''}</div></td><td className="px-4 py-2 max-w-[320px] truncate">{p.body.slice(0,120)}</td><td className="px-4 py-2 text-xs">{p.contact||'—'}{p.followUp?' · follow-up':''}</td><td className="px-4 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${p.status==='closed'?'bg-emerald-500 text-white':'bg-amber-100 text-amber-800'}`}>{p.status||'open'}</span></td><td className="px-4 py-2 flex gap-1">{p.status!=='closed' ? <button onClick={()=>update(p.id,'closed')} className="rounded-full bg-emerald-600 text-white px-2 py-1 text-xs">Mark closed</button> : <span className="text-xs text-muted">—</span>}{p.status==='open' && <button onClick={()=>update(p.id,'assigned')} className="rounded-full border px-2 py-1 text-xs">Assign</button>}</td></tr>)}</tbody>
+            <tbody>{data.prayers.map((p:any)=><tr key={p.id} className="border-t"><td className="px-4 py-2">{p.category}<div className="text-xs text-muted">{p.confidential?'🔒 confidential':''}</div></td><td className="px-4 py-2 max-w-[320px] truncate">{p.body.slice(0,120)}</td><td className="px-4 py-2 text-xs">{p.contact||'—'}{p.followUp?' · follow-up':''}</td><td className="px-4 py-2"><span className={`rounded-full px-2 py-1 text-xs font-bold ${p.status==='closed'?'bg-emerald-700 text-white':'bg-amber-100 text-amber-800'}`}>{p.status||'open'}</span></td><td className="px-4 py-2 flex gap-1">{p.status!=='closed' ? <button onClick={()=>update(p.id,'closed')} className="rounded-full bg-emerald-700 text-white px-2 py-1 text-xs">Mark closed</button> : <span className="text-xs text-muted">—</span>}{p.status==='open' && <button onClick={()=>update(p.id,'assigned')} className="rounded-full border px-2 py-1 text-xs">Assign</button>}</td></tr>)}</tbody>
           </table>
         </div>
       )}

@@ -88,12 +88,15 @@ export default function FloatingHelpButton() {
     check()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
-    // also re-check periodically for initial layout shifts
-    const id = setInterval(check, 600)
+    // bounded settling checks for initial layout shifts (was: 600ms interval forever)
+    const timers = [200, 700, 1600].map(ms => setTimeout(check, ms))
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => check()) : null
+    if (ro && document.body) ro.observe(document.body)
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
-      clearInterval(id)
+      timers.forEach(t => clearTimeout(t))
+      ro?.disconnect()
       cancelAnimationFrame(raf)
     }
   }, [open])

@@ -3,10 +3,20 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 
 export function generateStaticParams() { return messages.map((m: any) => ({ slug: m.slug })) }
+
+// unknown slugs serve a real 404 status (was soft-404: 200 + not-found UI)
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const m: any = messages.find((x: any) => x.slug === slug)
-  return { title: m ? m.title : 'Message' }
+  if (!m) notFound()
+  return {
+    title: m.title,
+    description: m.excerpt,
+    alternates: { canonical: `/media/${slug}` },
+    openGraph: { title: m.title, description: m.excerpt, type: 'article' },
+  }
 }
 
 export default async function MessageDetail({ params }: { params: Promise<{ slug: string }> }) {

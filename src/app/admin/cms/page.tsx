@@ -1,3 +1,6 @@
+
+export const metadata = { title: 'CMS Manager — Admin', robots: { index: false, follow: false } }
+
 export default function CmsPage() {
   return (
     <div className="space-y-6">

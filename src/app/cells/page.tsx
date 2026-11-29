@@ -4,7 +4,8 @@ import JoinCellForm from '@/components/forms/JoinCellForm'
 import { ZoneMap } from '@/components/group/ZoneMap'
 import { ZoneBreadcrumb } from '@/components/group/ZoneBreadcrumb'
 
-export const metadata = { title: 'Cells & Groups' }
+export const metadata = {
+  alternates: { canonical: '/cells' }, title: 'Cells & Groups' }
 
 export default function CellsPage() {
   return (

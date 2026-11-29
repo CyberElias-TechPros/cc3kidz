@@ -17,7 +17,7 @@ export default function ContactForm() {
       setDone(true)
     } catch (e: any) { setErr(e.message) } finally { setLoading(false) }
   }
-  if (done) return <div className="card p-6 text-center"><div className="h-10 w-10 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-2">Message sent</h3><p className="text-sm text-muted">We’ll respond via {s.method.toLowerCase()} soon.</p></div>
+  if (done) return <div className="card p-6 text-center"><div className="h-10 w-10 rounded-full bg-emerald-700 text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-2">Message sent</h3><p className="text-sm text-muted">We’ll respond via {s.method.toLowerCase()} soon.</p></div>
   return (
     <form onSubmit={submit} className="card p-6 space-y-3">
       <h2 className="font-display font-extrabold text-xl">Send a message</h2>

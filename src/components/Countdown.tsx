@@ -41,7 +41,7 @@ export default function Countdown({ target, onDoneLabel = 'Live now', variant = 
       </span>
     )
   }
-  if (parts.done) return <span className="inline-flex items-center rounded-full bg-emerald-500 text-white px-3 py-1 text-xs font-bold">{onDoneLabel}</span>
+  if (parts.done) return <span className="inline-flex items-center rounded-full bg-emerald-700 text-white px-3 py-1 text-xs font-bold">{onDoneLabel}</span>
   // light = white box for dark backgrounds (hero, navy bar). dark = navy box for light backgrounds (white cards)
   const isDark = variant === 'dark'
   const Box = ({ v, l }: { v: number; l: string }) => (

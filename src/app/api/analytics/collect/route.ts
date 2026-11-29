@@ -48,7 +48,16 @@ export async function POST(req: Request) {
   return Response.json({ ok: true })
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  // aggregates are internal traffic data — admin session required (page fetches with its own cookies)
+  const { verifySessionCookie } = require('@/lib/session') as typeof import('@/lib/session')
+  const { getUsers } = require('@/lib/auth') as typeof import('@/lib/auth')
+  const raw = (req.headers.get('cookie') || '').match(/cc3_session=([^;]+)/)?.[1]
+  const sid = raw ? verifySessionCookie(decodeURIComponent(raw)) : null
+  const user = sid ? getUsers().find((u: any) => u.id === sid) : null
+  if (!user || !['admin', 'superadmin'].includes(user.role)) {
+    return Response.json({ ok: false, error: 'Forbidden — admin only' }, { status: 403 })
+  }
   const s = store()
   return Response.json({ ok: true, analytics: { daily: s.daily, events: s.events, topPaths: Object.entries(s.paths).sort((a: any, b: any) => b[1] - a[1]).slice(0, 20) } })
 }

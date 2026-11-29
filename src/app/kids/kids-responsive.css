@@ -457,6 +457,33 @@
     width: min(100% - 1.5rem, var(--container));
   }
 
+  /* P0 fix: brand must never push the hamburger off-screen (was 424px shell @ 375vw) */
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .brand__mark {
+    height: 40px !important;
+    width: auto;
+  }
+  .brand__text {
+    min-width: 0;
+  }
+  .brand__name {
+    font-size: 0.92rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .brand__sub {
+    display: none;
+  }
+  .nav-shell {
+    gap: 0.5rem;
+  }
+  .nav-actions {
+    flex-shrink: 0;
+  }
+
   .nav-actions .icon-btn {
     display: none;
   }
@@ -601,4 +628,10 @@
     width: 44px;
     height: 44px;
   }
+}
+
+/* ultra-narrow: keep the mark + hamburger, drop the wordmark (reachability is non-negotiable) */
+@media (max-width: 430px) {
+  .brand__text { display: none; }
+  .brand__mark { height: 44px !important; }
 }

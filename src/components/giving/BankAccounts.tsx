@@ -13,7 +13,7 @@ export default function BankAccounts(){
           <div key={f.slug} className="card p-4">
             <div className="flex justify-between items-start gap-3">
               <div><div className="font-display font-extrabold">{f.name}</div><div className="text-xs text-muted">{f.desc}</div></div>
-              <span className={`rounded-full px-2 py-1 text-xs font-bold ${accs.length&&accs[0].active?'bg-emerald-500 text-white':'bg-sand'}`}>{accs.length&&accs[0].active?'Active':'Update needed'}</span>
+              <span className={`rounded-full px-2 py-1 text-xs font-bold ${accs.length&&accs[0].active?'bg-emerald-700 text-white':'bg-sand'}`}>{accs.length&&accs[0].active?'Active':'Update needed'}</span>
             </div>
             {accs.length===0 ? <div className="mt-2 text-xs text-muted">No account yet — add in Admin → Giving</div> :
               accs.map((a:any)=>(
