@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import quizzes from '../../../../kids/data/quizzes.json'
+import { recordQuiz } from '@/lib/gamification/engine'
 
 type QuizQ = { question: string; options: string[]; answer: number; reference: string; fact: string }
 const POOL = (quizzes as any).questions as QuizQ[]
@@ -72,8 +73,10 @@ export default function QuizArenaPage() {
   }
   const next = () => {
     if (!round) return
-    if (qi + 1 >= round.length) setDone(true)
-    else { setQi(qi + 1); setPicked(null) }
+    if (qi + 1 >= round.length) {
+      setDone(true)
+      recordQuiz('quiz-arena', Math.round((score / round.length) * 100), round.length)
+    } else { setQi(qi + 1); setPicked(null) }
   }
 
   return (

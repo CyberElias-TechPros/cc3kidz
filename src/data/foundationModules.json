@@ -1,8 +1,176 @@
-[
-  { "slug": "salvation", "title": "Salvation & New Creation", "desc": "What happened at new birth — righteousness, eternal life", "duration": "Week 1", "order": 1 },
-  { "slug": "word", "title": "The Word of God", "desc": "Study, meditation, confession — building faith", "duration": "Week 2", "order": 2 },
-  { "slug": "faith", "title": "Faith", "desc": "Principles of faith — how faith works", "duration": "Week 3", "order": 3 },
-  { "slug": "prayer", "title": "Prayer", "desc": "Types, principles, and practice of prayer", "duration": "Week 4", "order": 4 },
-  { "slug": "holyspirit", "title": "The Holy Spirit", "desc": "Person, ministry, gifts, and fellowship", "duration": "Week 5", "order": 5 },
-  { "slug": "evangelism", "title": "Evangelism & Church Life", "desc": "Soul-winning, cells, partnerships, service", "duration": "Week 6", "order": 6 }
-]
+{
+  "source": "Loveworld Foundation School Manual (March 2021 edition) — Central Church 3, PH Zone 3",
+  "examWeighting": { "attendance": 30, "assignments": 30, "examination": 40 },
+  "examPassRule": "Final exam below 50% requires retaking classes and withdrawal from the impending graduation; 50–99% requires a makeup class before graduation day.",
+  "classes": [
+    {
+      "slug": "new-creature",
+      "no": 1,
+      "title": "The New Creature",
+      "week": "Week 1",
+      "memoryVerse": { "ref": "2 Corinthians 5:17", "text": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new." },
+      "objective": "Understand what you received at new birth — eternal life, righteousness and fellowship with God — and how to be certain of your salvation.",
+      "intro": "Now that you believe in Jesus and have received Him as your personal Lord and Saviour, you have received something. What have you received? (1) Eternal Life (1 John 5:11-12); (2) Righteousness (Romans 5:18-19); (3) Fellowship with God (1 John 1:3; John 17:21). The most amazing of all three is fellowship with God — this was the reason for the eternal life, which is the same life the Father has, and for righteousness, which is the nature of God. Hallelujah!",
+      "topics": [
+        { "title": "The New Creature is totally new", "points": ["2 Corinthians 5:17-18 — the New Creature is a new species without a past.", "His new life comes directly from God (John 1:12-13).", "You are to “behold” — look, notice, accept — that all things are become new.", "The new things are of God: don't accept anything that is not of God. Failure is not of God; sickness is not of God. Accept only the things that are of God — all good and perfect things (James 1:17).", "Not only did He save us and reconcile us to Himself, He also gave us the ministry of reconciliation (covered further in Class 4a)."] },
+        { "title": "Salvation is by grace through faith", "points": ["Ephesians 2:8 — “For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: not of works, lest any man should boast.”", "No man qualified you for it, and no man can disqualify you. You now have abundance of grace to reign in life by Jesus Christ (Romans 5:17; Ephesians 2:4-5; Romans 3:24).", "You received salvation by faith and confession (Romans 10:9-10). You don't need to do anything more to receive salvation.", "Through faith in Christ you are justified (Romans 5:1-2)."] },
+        { "title": "Two proofs of the certainty of your salvation", "points": ["(a) The Word of God (Romans 10:9-10; 1 John 5:11-13).", "(b) The witness of the Holy Spirit in our hearts (Romans 8:16).", "Our feelings have nothing to do with it. Whether you feel it or not, you are saved — just as your brain keeps working whether you feel it or not."] }
+      ],
+      "assignment": [
+        "Explain your understanding of “if any man be in Christ he is a new creation” as stated in 2 Corinthians 5:17, using yourself as an example.",
+        "Will I be continually assured of my salvation despite what I feel or see? Answer with scriptures."
+      ],
+      "books": ["Now That You Are Born Again", "Recreating Your World"],
+      "messages": ["Jesus", "The Overcoming Life"]
+    },
+    {
+      "slug": "holy-spirit",
+      "no": 2,
+      "title": "The Holy Spirit",
+      "week": "Week 2",
+      "memoryVerse": { "ref": "Acts 1:8", "text": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth." },
+      "objective": "Know who the Holy Spirit is, His primary ministry in your life, how to receive Him, and the purpose of speaking in tongues.",
+      "intro": "The Ministry of the Holy Spirit is not optional. It is not possible to live a successful Christian life without the Holy Spirit. In Luke 24:49, our Lord Jesus instructed the disciples to “tarry” — wait until they were endued with power from on high, referring to the Holy Spirit. This happened on the day of Pentecost (Acts 2:1-4). If you are full of the Holy Spirit, you will have a dynamic, victorious Christian life.",
+      "topics": [
+        { "title": "Who is the Holy Spirit?", "points": ["The Holy Spirit is the third Person of the Godhead — not a force, but a Person who can be grieved, who teaches, comforts and leads.", "He is the Spirit of truth who dwells with you and shall be in you (John 14:17)."] },
+        { "title": "The primary ministry of the Holy Spirit in the life of a Christian", "points": ["He dwells in you — your body is His temple (1 Corinthians 6:19).", "He teaches you all things and brings the Word to your remembrance (John 14:26).", "He guides you into all truth and shows you things to come (John 16:13)."] },
+        { "title": "How to receive the Holy Spirit", "points": ["Ask — “your heavenly Father give the Holy Spirit to them that ask him” (Luke 11:13).", "The promise is unto you — “I will pour out my Spirit upon all flesh” (Acts 2:17-18); “He gives to them that obey him” (Acts 5:32); “that we might receive the promise of the Spirit through faith” (Galatians 3:14).", "Receive by faith and yield to speak — you prophesy/speak as the Spirit gives utterance (Acts 2:4)."] },
+        { "title": "Speaking in tongues and its purposes", "points": ["Tongues is the evidence of being filled with the Spirit (Acts 2:4; Acts 10:44-46; Acts 19:6).", "You speak mysteries to God and edify yourself (1 Corinthians 14:2, 4; Jude 20).", "Praying in the Spirit builds up your faith and helps your infirmities (Romans 8:26)."] },
+        { "title": "The gifts of the Holy Spirit and ministry gifts", "points": ["The nine gifts of the Spirit are listed in 1 Corinthians 12:8-10 — word of wisdom, word of knowledge, faith, gifts of healing, working of miracles, prophecy, discerning of spirits, diverse kinds of tongues, interpretation of tongues.", "Ministry gifts (Ephesians 4:11) — apostles, prophets, evangelists, pastors and teachers — equip the saints for the work of the ministry."] }
+      ],
+      "assignment": [
+        "Study the seven synonyms of the ministry of the Holy Spirit in us and write what each means to you personally.",
+        "Pray in tongues for at least 15 minutes daily this week and journal what you notice."
+      ],
+      "books": ["The Holy Spirit and You", "How to Receive the Holy Spirit"],
+      "messages": ["The Ministry of the Holy Spirit", "The Power of the Holy Spirit"]
+    },
+    {
+      "slug": "christian-doctrines",
+      "no": 3,
+      "title": "Christian Doctrines",
+      "week": "Week 3",
+      "memoryVerse": { "ref": "Hebrews 6:1-2", "text": "Therefore leaving the principles of the doctrine of Christ, let us go on unto perfection; not laying again the foundation of repentance from dead works, and of faith toward God, of the doctrine of baptisms, and of laying on of hands, and of resurrection of the dead, and of eternal judgment." },
+      "objective": "Understand what doctrines are, why they matter, and the key foundational doctrines of Christianity.",
+      "intro": "A doctrine is a recognizable set of beliefs, teaching, values or instructions that are adhered to and practised. In Christianity, our doctrines are based on and revealed in the Scriptures. We do not have doctrines from human beliefs, cultures, societal norms, assumptions or mental speculations. Our doctrines are of God and provide us a sound, unshakable and tested pattern to follow. Doctrines are transferable through teaching, through example and by being nurtured by those ahead of us. Following the pattern given us in the Scriptures also protects us from erroneous doctrines of men and devils.",
+      "topics": [
+        { "title": "Doctrine of Righteousness", "points": ["Righteousness is the nature of God imparted to your spirit at the new birth — the ability to stand in the presence of God without guilt, inferiority or condemnation.", "You are the righteousness of God in Christ Jesus (2 Corinthians 5:21; Romans 5:19)."] },
+        { "title": "The fundamental doctrines of Hebrews 6:1-2", "points": ["Repentance from dead works and faith toward God.", "The doctrine of baptisms — Baptism of the Holy Spirit into the body of Christ (1 Corinthians 12:13; Ephesians 4:4-5) and Water Baptism (Romans 6:3-5; 1 Peter 3:21).", "Laying on of hands; resurrection of the dead; eternal judgment."] },
+        { "title": "Judgments distinguished", "points": ["Christian judgment for reward (Romans 14:10; 1 Corinthians 3:11-16; 1 Corinthians 4:5) — our works are tried, not our souls.", "Judgment of unbelievers for condemnation (Revelation 20:11-15) — the great white throne."] },
+        { "title": "Sanctification, holiness and deliverance", "points": ["Sanctification — you are set apart unto God (Hebrews 10:10; 1 Corinthians 1:30; 1 Thessalonians 5:23); your body is the temple of the Holy Ghost (1 Corinthians 6:19).", "Holiness — be holy, for He is holy; a life set apart for God (Hebrews 3:1).", "Deliverance — He has delivered us from the power of darkness and translated us into the kingdom of His dear Son (Colossians 1:12-13)."] },
+        { "title": "Christian activism, apologetics and our message", "points": ["Be ready always to give an answer to every man that asketh you a reason of the hope that is in you (1 Peter 3:15).", "LoveWorld exceptionalism, expansionism and perfectionism — we are uniquely different, sent to every nation, and we do all things excellently."] }
+      ],
+      "assignment": [
+        "Listen to the prescribed messages and write three striking things you learned and will put to work, from each message.",
+        "Write out Hebrews 6:1-2 from memory and explain each doctrine listed in it in one sentence."
+      ],
+      "books": ["The Bible — Epistles of Paul"],
+      "messages": ["The Doctrine of Righteousness", "Foundational Doctrines"]
+    },
+    {
+      "slug": "evangelism-soulwinning",
+      "no": "4a",
+      "title": "Evangelism & Soulwinning",
+      "week": "Week 4",
+      "memoryVerse": { "ref": "2 Corinthians 5:18", "text": "And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation." },
+      "objective": "Embrace evangelism as your personal responsibility, understand God equips you for it, and learn the supreme advantage of the soulwinner.",
+      "intro": "When God saves you, He makes you His partner in saving others. There is no honour greater than this — to be involved in bringing the message of God's plan of salvation to others. In 2 Corinthians 5:17-18 we see this amazing truth that we must accept and live by: He hath given to us the ministry of reconciliation.",
+      "topics": [
+        { "title": "Evangelism is my personal responsibility", "points": ["“Go ye into all the world, and preach the gospel to every creature” (Mark 16:15) — the Great Commission is to every believer, not only ministers.", "He that winneth souls is wise (Proverbs 11:30)."] },
+        { "title": "God equips you for this work", "points": ["The Holy Spirit gives you power to be a witness (Acts 1:8).", "You are a workmanship created in Christ Jesus unto good works (Ephesians 2:10)."] },
+        { "title": "The supreme advantage of the soulwinner", "points": ["“They that be wise shall shine as the brightness of the firmament; and they that turn many to righteousness as the stars for ever and ever” (Daniel 12:3).", "Soulwinning guarantees divine presence and backing — “Lo, I am with you alway” (Matthew 28:20)."] },
+        { "title": "Join this chariot — the practical method", "points": ["Every born-again person is a candidate for soulwinning; use every opportunity — at home, work, school, market.", "Use Rhapsody of Realities as your everyday evangel tool; follow up every soul you win."] },
+        { "title": "SoulTracker", "points": ["Record every soul you win and follow up with them; SoulTracker helps you nurture converts to fruitfulness.", "Bring your converts to Church and to Foundation School."] }
+      ],
+      "assignment": [
+        "Read the Seven Steps to Perfecting Soulwinning.",
+        "Get your personal copy of “Join This Chariot”, read it and answer the questions at the end.",
+        "Reach out to 2 people and bring them to church next week. Submit their names at the next class."
+      ],
+      "books": ["Join This Chariot", "Rhapsody of Realities"],
+      "messages": ["The Soulwinner", "Winning Souls for Christ"]
+    },
+    {
+      "slug": "cell-ministry",
+      "no": "4b",
+      "title": "Introduction to Cell Ministry",
+      "week": "Week 5",
+      "memoryVerse": { "ref": "Acts 2:46-47", "text": "And they, continuing daily with one accord in the temple, and breaking bread from house to house... And the Lord added to the church daily such as should be saved." },
+      "objective": "Understand why the Cell Ministry is the master strategy of the Church — for care, growth, and that no member is left behind.",
+      "intro": "The Cell Ministry is God's strategy for the care and growth of every member. Every Cell meets once a week, and every meeting should have first timers — won and invited — and every member is nurtured, trained and released into ministry through the Cell system.",
+      "topics": [
+        { "title": "Why the Cell Ministry", "points": ["The Cell Ministry is the same across all our churches in the LoveWorld Nation.", "It transcends the peculiarity of any individual, location or human organisation.", "It ensures no member is left behind in the Church — a master strategy for care.", "It provides every member an effective platform to develop and express their gifts.", "Participation in and development through the Cell Ministry is a prerequisite for a life of growth and service.", "It is designed to produce continuous growth through multiplication."] },
+        { "title": "How cells function", "points": ["Every Cell meets once a week; every meeting welcomes first timers (won and invited).", "The Cell agenda includes prayer, the Word, testimonies, care for members and outreach plans.", "Cells meet in homes — “breaking bread from house to house” (Acts 2:46)."] },
+        { "title": "Your place in the Cell", "points": ["Join a Cell immediately after Foundation School — it is the vehicle by which you function in the body.", "As you grow, you can lead, assistant-lead, or host a Cell — every member is a minister."] }
+      ],
+      "assignment": [
+        "Identify your nearest Cell (use the Cell Finder) and attend a Cell meeting this week.",
+        "Write two things that ministered to you at the Cell meeting and share at the next class."
+      ],
+      "books": ["The Cell Ministry"],
+      "messages": ["The Cell System", "Home Cells — God's Strategy"]
+    },
+    {
+      "slug": "character-prosperity",
+      "no": 5,
+      "title": "Christian Character and Prosperity",
+      "week": "Week 6",
+      "memoryVerse": { "ref": "3 John 1:2", "text": "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth." },
+      "objective": "Learn your role in building Christian character, and the biblical principles of prosperity — spirit, mind, body and finances.",
+      "intro": "Christian character is Christ formed in you expressed in daily living; prosperity is the ability to use God's power to meet the needs of men. Your role: renew your mind, let the Word dwell in you richly, walk in the Spirit, avoid wrong associations, be consistent in church services and cell meetings, be available for service, guard your communication, and be filled with the Spirit.",
+      "topics": [
+        { "title": "Your role in building character", "points": ["Renew your mind with the Word (Romans 12:2) — get the book “Power of Your Mind”.", "Let the Word of Christ dwell in you richly (Colossians 3:16).", "Walk in the Spirit and you shall not fulfil the lust of the flesh (Galatians 5:16).", "Avoid wrong associations — “evil communications corrupt good manners” (1 Corinthians 15:33).", "Be consistent in church services and cell meetings; be available for service.", "Guard your communication — let no corrupt communication proceed out of your mouth (Ephesians 4:29)."] },
+        { "title": "Principles of prosperity", "points": ["Prosperity is of the spirit first — “even as thy soul prospereth” (3 John 1:2).", "Giving and receiving: “Give, and it shall be given unto you” (Luke 6:38); God loves a cheerful giver (2 Corinthians 9:7).", "Tithing opens the windows of heaven (Malachi 3:10).", "Diligence and faithful work — “whatsoever thy hand findeth to do, do it with thy might” (Ecclesiastes 9:10)."] },
+        { "title": "Partnership — a prospering lifestyle", "points": ["Sign up for at least one partnership arm (Rhapsody, Healing Streams, InnerCity Missions, LoveWorld TV).", "Partners are fellow-workers in the truth — “because he that laboureth... is a partaker” (3 John 1:8)."] }
+      ],
+      "assignment": [
+        "Get your personal copy of the book “Power of Your Mind”, read it, and discuss two striking thoughts you received — at least one page long.",
+        "Download from PCDL and listen to “Topical Teaching Highlights on Christian Growth and Maturity”.",
+        "Listen to the message “Tithes and Offerings”. Sign up for at least one Partnership Arm."
+      ],
+      "books": ["Power of Your Mind", "The Power of Your Thoughts"],
+      "messages": ["Topical Teaching Highlights on Christian Growth and Maturity", "Tithes and Offerings"]
+    },
+    {
+      "slug": "the-church",
+      "no": 6,
+      "title": "The Church",
+      "week": "Week 7",
+      "memoryVerse": { "ref": "1 Timothy 3:15", "text": "But if I tarry long, that thou mayest know how thou oughtest to behave thyself in the house of God, which is the church of the living God, the pillar and ground of the truth." },
+      "objective": "Understand what the Church is, why it exists, and your behaviour in the house of God.",
+      "intro": "Why the Church? (1) God said so; (2) Jesus went! — showing us a pattern to follow; (3) It is the vehicle by which you function in the Body of Christ; (4) The Church is the pillar and ground of truth (1 Timothy 3:15). Church attendance and membership are not optional for the believer — Christ loved the Church and gave Himself for it (Ephesians 5:25).",
+      "topics": [
+        { "title": "God said so", "points": ["“Not forsaking the assembling of ourselves together, as the manner of some is” (Hebrews 10:25) — gathering is a command, not a preference."] },
+        { "title": "Jesus went — a pattern to follow", "points": ["“And he came to Nazareth... as his custom was, he went into the synagogue on the sabbath day” (Luke 4:16) — Jesus attended church as His custom."] },
+        { "title": "The vehicle by which you function in the Body", "points": ["The Church is where your gifts are discovered, developed and deployed.", "Every member functions — “from whom the whole body fitly joined together... maketh increase of the body” (Ephesians 4:16)."] },
+        { "title": "The pillar and ground of the truth", "points": ["The Church upholds and defends the truth of God's Word in the earth (1 Timothy 3:15).", "How to behave in the house of God: order, reverence, service, giving, and unity."] }
+      ],
+      "assignment": [
+        "Study Hebrews 10:25 and Luke 4:16; write what church attendance means for you personally.",
+        "Identify one ministry department in the church and sign up to serve."
+      ],
+      "books": ["The Church — Triumphant and Glorious"],
+      "messages": ["The House of God", "Why the Church"]
+    },
+    {
+      "slug": "growth-church-growth",
+      "no": 7,
+      "title": "Growth, Evangelism and Church Growth",
+      "week": "Week 8",
+      "memoryVerse": { "ref": "Ephesians 4:15-16", "text": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ: from whom the whole body fitly joined together and compacted by that which every joint supplieth... maketh increase of the body unto the edifying of itself in love." },
+      "objective": "Commit to a life of continuous growth — personal growth and the growth of the local assembly through evangelism.",
+      "intro": "The Christian life is a life of continuous growth — “but grow in grace, and in the knowledge of our Lord and Saviour Jesus Christ” (2 Peter 3:18). Growth is intentional: it comes by the Word, by prayer, by fellowship, by service, and by soulwinning. As you grow, the Church grows — every member a soulwinner, every member growing.",
+      "topics": [
+        { "title": "Personal growth habits", "points": ["Daily Word intake — Rhapsody of Realities and personal Bible study (1 Peter 2:2).", "Consistent prayer life, including praying in tongues (Jude 20).", "Fellowship — church services and cell meetings (Hebrews 10:25).", "Service — find your place in a department and serve diligently."] },
+        { "title": "Evangelism as a lifestyle", "points": ["Keep winning souls — use Rhapsody and SoulTracker daily.", "Follow up every convert: bring them to church, to Foundation School, to a Cell."] },
+        { "title": "Church growth principles (from the Foundation School Excellence Program)", "points": ["Conversion of every viable first timer into a Foundation School graduate.", "Magnify the Foundation School from the pulpit; give a well-packaged overview and orientation.", "Make reference ministry materials available; have live testifiers share results.", "Partnership sign-up forms at every gathering."] }
+      ],
+      "assignment": [
+        "Write your personal growth plan: Word, prayer, fellowship, service and soulwinning targets for the next 6 months.",
+        "Win at least one soul before graduation and begin following them up."
+      ],
+      "books": ["How to Make Your Faith Work", "Grow in Grace"],
+      "messages": ["Growing in Christ", "The Fruitful Christian Life"]
+    }
+  ]
+}

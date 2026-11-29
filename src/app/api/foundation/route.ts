@@ -31,7 +31,13 @@ export async function PATCH(req: Request){
   const b= await req.json().catch(()=>null)
   const t= (store.foundationRegs as any[]).find(x=>x.id===b.id)
   if(!t) return jsonError('Not found',404)
-  if(b.status) t.status=b.status
+  // semantic actions (approve → active, graduate → graduated, reopen → pending)
+  // or a direct status value; both log to the audit trail
+  const statusByAction: Record<string, string> = { approve: 'active', graduate: 'graduated', reopen: 'pending' }
+  const nextStatus = statusByAction[b.action] ?? b.status
+  if (nextStatus && ['pending','active','graduated'].includes(nextStatus)) t.status = nextStatus
+  t.statusUpdatedAt = new Date().toISOString()
   try{require('@/lib/persist').scheduleFlush('foundationRegs')}catch{}
+  await logAudit(req, `foundation.${b.action ?? 'status'}:${t.status}`, 'FoundationReg', t.id)
   return jsonOk({ registration:t })
 }

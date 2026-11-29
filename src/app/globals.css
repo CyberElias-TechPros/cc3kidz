@@ -118,6 +118,13 @@ strong, b { font-weight: 700; }
   border-radius: var(--radius-card);
   box-shadow: 0 4px 20px rgba(14, 27, 51, 0.06);
 }
+/* navy hero cards: the utility (.bg-navy) sits earlier in the cascade than .card,
+   so the compound selector must re-assert navy or every "card bg-navy" renders white */
+.card.bg-navy {
+  background-color: rgb(14 27 51 / 1);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
 .card--haze {
   background: #fff;
   border: 1px solid var(--line);

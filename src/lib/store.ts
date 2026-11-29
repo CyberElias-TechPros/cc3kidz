@@ -8,7 +8,8 @@ export type NewsletterSub = { id: string; email: string; createdAt: string }
 export type FoundationReg = { id: string; name: string; phone: string; pref: string; availability?: string; createdAt: string }
 export type AttendanceReport = { id: string; cellId: string; churchId?: string; date: string; present: number; visitors?: number; souls?: number; outreach?: string; topic?: string; note?: string; leaderId?: string; createdAt: string }
 export type DeptAttendance = { id: string; departmentId: string; date: string; present: number; late?: number; absent?: number; activity?: string; note?: string; leaderId?: string; createdAt: string }
-export type FoundationProgress = { id: string; userId: string; moduleSlug: string; completed: boolean; score?: number; updatedAt: string }
+export type FoundationProgress = { id: string; userId: string; moduleSlug: string; completed: boolean; score?: number; kind?: 'module'|'attendance'|'assignment'|'exam'; updatedAt: string }
+export type GamificationRecord = { key: string; progress: any; updatedAt: string }
 export type GivingStatus = 'pending'|'verified'|'rejected'
 export type GivingTransaction = { id: string; userId?: string; fundSlug: string; fundName: string; amount: number; currency: string; reference?: string; popUrl?: string; note?: string; status: GivingStatus; receiptNo?: string; createdAt: string; verifiedAt?: string }
 export type Notification = { id: string; userId?: string; title: string; body: string; href?: string; read: boolean; createdAt: string }
@@ -29,6 +30,7 @@ g.__cc3.foundationProgress = g.__cc3.foundationProgress || []
 g.__cc3.giving = g.__cc3.giving || []
 g.__cc3.notifications = g.__cc3.notifications || []
 g.__cc3.auditLog = g.__cc3.auditLog || []
+g.__cc3.gamification = g.__cc3.gamification || []
 
 // Persist to .data/db.json when running without Postgres (dev fallback)
 if (typeof process !== 'undefined' && !process.env.DATABASE_URL){
@@ -48,6 +50,7 @@ if (typeof process !== 'undefined' && !process.env.DATABASE_URL){
     mergeIntoGlobal('foundationProgress', g.__cc3.foundationProgress)
     mergeIntoGlobal('giving', g.__cc3.giving)
     mergeIntoGlobal('notifications', g.__cc3.notifications)
+    mergeIntoGlobal('gamification', g.__cc3.gamification)
   } catch {}
 }
 
@@ -65,6 +68,7 @@ export const store = g.__cc3 as {
   foundationProgress: FoundationProgress[]
   giving: GivingTransaction[]
   notifications: Notification[]
+  gamification: GamificationRecord[]
   auditLog: any[]
 }
 

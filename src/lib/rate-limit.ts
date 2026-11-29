@@ -41,4 +41,6 @@ export const RATE_PRESETS = {
   giving: { limit: 10, windowMs: 60_000 },
   prayer: { limit: 15, windowMs: 60_000 },
   analytics: { limit: 240, windowMs: 60_000 },  // beacons: shared-IP offices fire many at once
+  gamification: { limit: 120, windowMs: 60_000 }, // client syncs debounced; per-quiz + per-read
+  'foundation-progress': { limit: 60, windowMs: 60_000 }, // exam submit + checkbox toggles in one sitting
 } as const

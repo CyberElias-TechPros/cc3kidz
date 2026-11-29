@@ -15,7 +15,7 @@ export default function FoundationForm(){
       setDone(true)
     }catch(e:any){setErr(e.message)} finally{setLoading(false)}
   }
-  if(done) return <div className="card p-6 text-center"><div className="h-12 w-12 rounded-full bg-navy text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-3">You’re registered!</h3><p className="text-sm text-muted mt-2">Our Foundation School coordinator will contact you. Class: {s.pref}. Welcome to the family!</p></div>
+  if(done) return <div className="card p-6 text-center"><div className="h-12 w-12 rounded-full bg-navy text-white grid place-items-center mx-auto">✓</div><h3 className="font-display font-extrabold mt-3">You’re registered!</h3><p className="text-sm text-muted mt-2">Our Foundation School coordinator will confirm your placement in an upcoming class after a quick approval — keep an eye on your phone. Class: {s.pref}. Welcome to the family!</p></div>
   return (
     <form onSubmit={submit} className="card p-6 h-fit space-y-3">
       <h3 className="font-display font-extrabold">Register</h3>
@@ -25,7 +25,7 @@ export default function FoundationForm(){
       <select aria-label="Preferred class format" value={s.pref} onChange={e=>setS({...s,pref:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Weekday Evening</option><option>Weekend</option></select>
       <input placeholder="Availability" value={s.availability} onChange={e=>setS({...s,availability:e.target.value})} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <button disabled={loading} className="btn btn--navy w-full justify-center">{loading?'Registering…':'Submit Registration'}</button>
-      <p className="text-xs text-muted">LMS: student accounts, lessons, quizzes, progress — Phase 3 member portal.</p>
+      <p className="text-xs text-muted">Classes 1–7 run in the member portal — sign in to study, take exams and track your graduation standing.</p>
     </form>
   )
 }

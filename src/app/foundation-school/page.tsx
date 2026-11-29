@@ -1,4 +1,5 @@
 import FoundationForm from '@/components/forms/FoundationForm'
+import modules from '@/data/foundationModules.json'
 export const metadata = {
   alternates: { canonical: '/foundation-school' }, title: 'Foundation School' }
 
@@ -19,8 +20,8 @@ export default function FoundationSchoolPage() {
               <h2 className="font-display font-extrabold text-xl">What is Foundation School?</h2>
               <p className="text-sm leading-7 text-slate-600 mt-2">A 6–8 week systematic impartation — realities of the new creation, the infallible Word, living faith, prevailing prayer, the ministry of the Holy Spirit, Christian character and excellence, soul-winning, and life in the Local Assembly. For every new convert, every incoming member, and any believer desiring to be firm, rooted, and ready for service. Hallelujah!</p>
               <div className="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
-                {['Salvation & New Creation', 'The Word of God', 'Faith', 'Prayer', 'The Holy Spirit', 'Evangelism & Church Life'].map(c => (
-                  <div key={c} className="rounded-xl bg-sand px-3 py-3 font-medium">{c}</div>
+                {(modules as any).classes.map((c: any) => (
+                  <div key={c.slug} className="rounded-xl bg-sand px-3 py-3 font-medium">Class {c.no} · {c.title}</div>
                 ))}
               </div>
             </div>

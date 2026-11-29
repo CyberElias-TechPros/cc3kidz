@@ -101,6 +101,9 @@ export const foundationProgressSchema = z.object({
   moduleSlug: z.string().min(2).max(80),
   completed: z.boolean().optional().default(false),
   score: z.number().int().min(0).max(100).optional(),
+  // record kind: module completion, class attendance, assignment, or exam result
+  // (per FS Manual exam weighting: attendance 30% + assignments 30% + examination 40%)
+  kind: z.enum(['module','attendance','assignment','exam']).optional().default('module'),
 })
 export const givingVerifySchema = z.object({
   id: z.string().min(1),

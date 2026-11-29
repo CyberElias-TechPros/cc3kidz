@@ -19,7 +19,9 @@ export async function GET(req: Request){
   if (!user) return jsonError('Unauthorized',401)
   if (all) {
     if (!['admin','superadmin'].includes(user.role)) return jsonError('Forbidden',403)
-    return Response.json({ progress: store.foundationProgress })
+    // include a user map so the admin dashboard can show names without importing server-only auth
+    const users = Object.fromEntries(getUsers().map(u => [u.id, { name: u.name, email: u.email }]))
+    return Response.json({ progress: store.foundationProgress, users })
   }
   if (userId && userId !== user.id && !['admin','superadmin'].includes(user.role)) return jsonError('Forbidden — cannot view other users progress',403)
   const effectiveUserId = userId || user.id
@@ -35,10 +37,11 @@ export async function POST(req: Request){
   const b = await req.json().catch(()=>null)
   const parsed = require('@/lib/validation').foundationProgressSchema.safeParse(b)
   if (!parsed.success) return jsonError(parsed.error.issues.map((i:any)=>i.message).join('; '),400)
-  const { moduleSlug, completed, score } = parsed.data as any
-  let existing = store.foundationProgress.find(p=>p.userId===user.id && p.moduleSlug===moduleSlug)
+  const { moduleSlug, completed, score, kind } = parsed.data as any
+  let existing = store.foundationProgress.find(p=>p.userId===user.id && p.moduleSlug===moduleSlug && (p.kind||'module')===(kind||'module'))
   if (existing) {
     existing.completed = !!completed
+    if (kind) existing.kind = kind
     if (typeof score === 'number') existing.score = score
     existing.updatedAt = new Date().toISOString()
     try{ require('@/lib/persist').scheduleFlush('foundationProgress') }catch{}
@@ -50,7 +53,7 @@ export async function POST(req: Request){
     }catch{}
     return jsonOk({ progress: existing })
   } else {
-    const rec = { id: uid(), userId: user.id, moduleSlug, completed: !!completed, score, updatedAt: new Date().toISOString() }
+    const rec = { id: uid(), userId: user.id, moduleSlug, completed: !!completed, score, kind, updatedAt: new Date().toISOString() }
     store.foundationProgress.push(rec)
     try{ require('@/lib/persist').scheduleFlush('foundationProgress') }catch{}
     try{

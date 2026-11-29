@@ -110,6 +110,7 @@ export function defaultProgress(): Progress {
 // Client helpers
 export function loadProgress(): Progress {
   if (typeof window === 'undefined') return defaultProgress()
+  ensureServerSync()
   try {
     const raw = localStorage.getItem(LS_KEY)
     if (!raw) return defaultProgress()
@@ -129,6 +130,66 @@ export function saveProgress(p: Progress) {
   localStorage.setItem(LS_KEY, JSON.stringify(p))
   // also dispatch event for reactive UI
   window.dispatchEvent(new CustomEvent('cc3:progress', { detail: p }))
+  queueServerSync(p)
+}
+
+// --- Server mirror (cross-device + survives cleared localStorage) ---
+// The server stores a snapshot per user/device; on load we adopt the higher-points
+// snapshot so a reader continues from their furthest device. Fail-silent: games must
+// never break because sync is offline.
+let syncTimer: ReturnType<typeof setTimeout> | null = null
+let serverSyncStarted = false
+
+export function queueServerSync(p: Progress) {
+  if (typeof window === 'undefined') return
+  if (syncTimer) clearTimeout(syncTimer)
+  syncTimer = setTimeout(() => {
+    syncTimer = null
+    try {
+      fetch('/api/gamification/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p),
+        keepalive: true,
+      }).catch(() => {})
+    } catch {}
+  }, 2000)
+}
+
+async function adoptServerSnapshot() {
+  try {
+    const r = await fetch('/api/gamification/progress')
+    if (!r.ok) return
+    const j = await r.json()
+    const server = j?.progress as Progress | null
+    if (!server) return
+    const local = loadProgress()
+    const winner = (server.totalPoints ?? 0) > local.totalPoints ? server : local
+    if (winner !== local) {
+      const merged = { ...defaultProgress(), ...winner, readCounts: { ...defaultProgress().readCounts, ...(winner as any).readCounts } }
+      merged.level = levelFromPoints(merged.totalPoints)
+      merged.badges = evaluateBadges(merged) as any
+      localStorage.setItem(LS_KEY, JSON.stringify(merged))
+      window.dispatchEvent(new CustomEvent('cc3:progress', { detail: merged }))
+    }
+  } catch {}
+}
+
+/** Idempotent: GET-merge once per page load, then keep POSTing changes. */
+export function ensureServerSync() {
+  if (typeof window === 'undefined' || serverSyncStarted) return
+  serverSyncStarted = true
+  adoptServerSnapshot()
+  // flush pending edits when the tab is hidden (mobile readers close fast)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && syncTimer) {
+      clearTimeout(syncTimer)
+      syncTimer = null
+      try {
+        navigator.sendBeacon?.('/api/gamification/progress', new Blob([JSON.stringify(loadProgress())], { type: 'application/json' }))
+      } catch {}
+    }
+  })
 }
 
 export function recordRead(slug: string, audience: string) {

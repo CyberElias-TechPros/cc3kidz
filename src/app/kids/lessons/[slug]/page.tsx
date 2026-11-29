@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import lessonsData from '../../../../../kids/data/lessons.json'
+import quizzesData from '../../../../../kids/data/quizzes.json'
+import { questionsForLesson } from '@/lib/kidsLessonQuizzes'
+import LessonQuiz from './LessonQuiz'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -42,6 +45,7 @@ export default async function LessonDetail({ params }: { params: Promise<{ slug:
         {lesson.questions.map((qa:any, i:number)=><details key={i} className="qa-item"><summary className="qa-item__q">{qa.q}</summary><div className="qa-item__a-inner">{qa.a}</div></details>)}
         <div className="notice notice--yellow" style={{marginTop:'1.2rem'}}><strong>Activity:</strong> {lesson.activity}</div>
         <div className="verse-block" style={{marginTop:'1.2rem', background:'var(--blue-soft)'}}><div className="verse-block__label">Prayer</div><p style={{fontStyle:'italic'}}>{lesson.prayer}</p></div>
+        <LessonQuiz lessonSlug={lesson.slug} lessonTitle={lesson.title} questions={questionsForLesson(lesson.reference, (quizzesData as any).questions)} />
         <div className="lesson-nav">
           {prev ? <Link href={`/kids/lessons/${prev.slug}`}><span className="dir">Previous</span><span className="title">{prev.title}</span></Link> : <span/>}
           {next ? <Link href={`/kids/lessons/${next.slug}`}><span className="dir">Next</span><span className="title">{next.title}</span></Link> : <span/>}
