@@ -49,9 +49,12 @@ export default function TeensPage() {
               For teenagers 13–19: authentic worship, relevant Word, thriving community, mentorship &amp; fun —
               raising a generation who take the Gospel to their world.
             </p>
+            <div style={{ marginTop: '1rem', fontSize: '.78rem', fontWeight: 700, letterSpacing: '.02em', color: 'var(--ce-gold, #C6A04A)' }}>
+              TODAY&apos;S TEEVO — <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>{todayWord?.title} →</Link>
+            </div>
             <div className="lw-cta">
-              <Link href="/teens/word" className="btn-lw btn-gold">TeeVo Daily →</Link>
-              <Link href="/teens/church" className="btn-lw btn-ghost">Join Teens Church</Link>
+              <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} className="btn-lw btn-gold">Read today&apos;s TeeVo →</Link>
+              <Link href="/salvation" className="btn-lw btn-ghost">New Life in Christ</Link>
             </div>
             <div className="lw-proof">
               <Image src="/assets/images/leaders/pastor-chris-oyakhilome.jpg" alt="Pastor Chris Oyakhilome — President, Loveworld Inc." width={28} height={28} />
@@ -105,7 +108,7 @@ export default function TeensPage() {
             In Teens LoveWorld, every week is contemporary worship, Rhapsody (TeeVo) devotion, offering &amp; the Word — plus mentorship for real life.
           </p>
 
-          <div style={{ marginTop: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '.8rem' }}>
+          <div style={{ marginTop: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(420px,100%),1fr))', gap: '.8rem' }}>
             {[
               { t: 'Authentic Worship', d: 'Electrifying praise led by our teens choir — faith-building, Spirit-filled, Christ Embassy sound.', icon: '♪' },
               { t: 'Relevant Teaching', d: 'Bible truth for today: identity, purpose, divine health & spiritual effectiveness via TeeVo.', icon: '📖' },
@@ -219,6 +222,20 @@ export default function TeensPage() {
         </div>
       </section>
 
+      {/* GROW — Foundation School: every teen grounded before youth church */}
+      <section className="section bg-white" style={{ paddingTop: '1.2rem', paddingBottom: '1.2rem' }}>
+        <div className="container-cc">
+          <Link href="/foundation-school" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.9rem', padding: '.9rem 1rem', borderLeft: '4px solid var(--ce-gold, #C6A04A)', textDecoration: 'none' }}>
+            <span className="lw-card__icon" style={{ background: 'var(--ce-navy, #0E1B33)', color: '#fff', fontSize: '1rem' }}>✦</span>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Grow — Foundation School · Classes 1–7</div>
+              <div style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--ce-navy, #0E1B33)', marginTop: '.15rem' }}>The ordained pathway for every new creation — study online, track your standing, graduate.</div>
+            </div>
+            <span className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: '.75rem', flexShrink: 0 }}>Enroll →</span>
+          </Link>
+        </div>
+      </section>
+
       {/* LOVEWORLD TEENS PLATFORMS — TAP, ITPLC, ministry hub */}
       <section className="section" style={{ background: '#F8FAFF', paddingTop: '1.2rem', paddingBottom: '1.2rem' }}>
         <div className="container-cc">
@@ -264,9 +281,13 @@ export default function TeensPage() {
               <p>Supervised, pastoral oversight, transparent. Teens Church runs during the Sunday 8AM service and the Wednesday 6PM midweek — same building, dedicated teens hall, vetted leaders.</p>
             </div>
             <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
+              <Link href="/teens/church" className="btn-lw btn-gold">Join Teens Church →</Link>
+              <Link href="/salvation" className="btn-lw btn-ghost">New Life in Christ</Link>
               <Link href="/teens/parents" className="btn-lw" style={{ background: '#fff', color: 'var(--ce-navy)' }}>Parents &amp; safeguarding →</Link>
-              <Link href="/teens/connect" className="btn-lw" style={{ background: '#fff', color: 'var(--ce-navy)' }}>Talk to youth pastor →</Link>
-              <Link href="/teens/about" className="btn-lw btn-ghost" style={{ borderColor: 'rgba(255,255,255,.2)' }}>About Teens Ministry</Link>
+            </div>
+            <div style={{ marginTop: '.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '.72rem' }}>
+              <Link href="/teens/connect" style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Talk to youth pastor</Link>
+              <Link href="/teens/about" style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>About Teens Ministry</Link>
             </div>
           </div>
           <div style={{ marginTop: '.6rem', fontSize: '.68rem', color: '#64748B', textAlign: 'center' }}>

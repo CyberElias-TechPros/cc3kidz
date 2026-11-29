@@ -50,8 +50,11 @@ export default function YouthPage() {
             </h1>
             <p className="youth-swiss-sub">A generation discovering Jesus, living with purpose<br />and making an impact — in our city and beyond.</p>
             <div className="youth-swiss-cta">
-              <Link href="/youth/community" className="btn-gold">JOIN A COMMUNITY →</Link>
-              <Link href="/youth/word" className="btn-ghost">◎ WATCH OUR STORY</Link>
+              <Link href={todayWord ? `/youth/rhapsody/${todayWord.slug}` : '/youth/rhapsody'} className="btn-gold">READ TODAY&apos;S RHAPSODY →</Link>
+              <Link href="/youth/community" className="btn-ghost">◎ JOIN A COMMUNITY</Link>
+            </div>
+            <div style={{ marginTop: '.7rem', fontSize: '.72rem', fontWeight: 700 }}>
+              <Link href="/salvation" style={{ color: 'var(--gold, #C6A04A)', textDecoration: 'underline', textUnderlineOffset: 3 }}>New life in Christ — begin here →</Link>
             </div>
             <div className="youth-swiss-meta">
               <div><b>REAL PEOPLE</b><br /><span>REAL FAITH</span></div>
