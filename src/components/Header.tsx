@@ -167,8 +167,10 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Intergenerational switcher — persistent + dynamic other churches */}
+        {/* Intergenerational switcher — contextual navbars only; the main navbar stays clean
+            (the footer strip + mobile drawer quick actions still carry the group doors) */}
         <div className="hidden lg:flex items-center gap-2">
+          {isContextual && (
           <div className="hidden xl:flex items-center gap-1 rounded-lg border border-black/10 bg-haze px-1 py-1">
             {otherChurches.map((c, i) => (
               <span key={c.href} className="flex items-center">
@@ -179,6 +181,7 @@ export default function Header() {
               </span>
             ))}
           </div>
+          )}
           {isTeens ? (
             <>
               <Link href="/teens/connect" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
@@ -196,13 +199,7 @@ export default function Header() {
               <Link href="/youth/community" className="btn btn--navy !py-2">Join Youth</Link>
             </>
           ) : (
-            <>
-              <Link href="/online" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Watch Live
-              </Link>
-              <Link href="/new-here" className="btn btn--navy !py-2">Plan Your Visit</Link>
-            </>
+            <Link href="/new-here" className="btn btn--navy !py-2">Plan Your Visit</Link>
           )}
           {me ? (
             <Link
