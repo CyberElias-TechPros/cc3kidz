@@ -9,6 +9,7 @@ export type AppUser = {
   phone?: string
   password: string // bcrypt hash (file fallback); when PG present we dual-write passwordHash
   role: Role
+  emailVerified?: boolean // false until the church office activates a self-registered account
   cellId?: string
   department?: string
   avatar?: string
@@ -31,9 +32,9 @@ export function getUsers(): AppUser[] {
       g.__cc3.users = [] as AppUser[]
     } else {
       g.__cc3.users = [
-        { id: 'u1', name: 'Demo Member', email: 'member@cc3.local', password: hash('member123'), role: 'member', cellId: 'cell-1', department: 'Ushering & Hospitality', createdAt: new Date().toISOString() },
-        { id: 'u2', name: 'Cell Leader', email: 'leader@cc3.local', password: hash('leader123'), role: 'leader', cellId: 'cell-1', createdAt: new Date().toISOString() },
-        { id: 'admin1', name: 'Admin', email: 'admin@cc3.local', password: hash('admin123'), role: 'admin', createdAt: new Date().toISOString() }
+        { id: 'u1', name: 'Demo Member', email: 'member@cc3.local', password: hash('member123'), role: 'member', emailVerified: true, cellId: 'cell-1', department: 'Ushering & Hospitality', createdAt: new Date().toISOString() },
+        { id: 'u2', name: 'Cell Leader', email: 'leader@cc3.local', password: hash('leader123'), role: 'leader', emailVerified: true, cellId: 'cell-1', createdAt: new Date().toISOString() },
+        { id: 'admin1', name: 'Admin', email: 'admin@cc3.local', password: hash('admin123'), role: 'admin', emailVerified: true, createdAt: new Date().toISOString() }
       ] as AppUser[]
     }
     g.__cc3.attendance = g.__cc3.attendance || []
@@ -55,7 +56,7 @@ export function findUserByEmail(email: string) {
 }
 export function createUser(data: { name: string; email: string; password: string; phone?: string }) {
   if (findUserByEmail(data.email)) throw new Error('Email already registered')
-  const u: AppUser = { id: uid(), name: data.name, email: data.email, phone: data.phone, password: hash(data.password), role: 'member', createdAt: new Date().toISOString() }
+  const u: AppUser = { id: uid(), name: data.name, email: data.email, phone: data.phone, password: hash(data.password), role: 'member', emailVerified: false, createdAt: new Date().toISOString() }
   getUsers().push(u)
   try { require('./persist').scheduleFlush('users') } catch {}
   // fire-and-forget PG mirror when DATABASE_URL present

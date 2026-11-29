@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
+  alternates: { canonical: '/youth/creators-connect' },
   title: 'Creators Connect — CE Central Church 3 Youth | Design, Film, Music, Tech for Christ',
   description:
     'Creators Connect is the LoveWorld platform for creatively and digitally gifted young people — design, photography, video, film, animation, writing, music and technology. Join through CC3 Youth.',

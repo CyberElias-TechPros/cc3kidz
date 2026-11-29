@@ -25,7 +25,14 @@ function getEnv(){
     console.warn('[env] zod parse failed, using defaults:', e?.message)
     _parsed = {
       DATABASE_URL: process.env.DATABASE_URL || undefined,
-      SESSION_SECRET: (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16) ? process.env.SESSION_SECRET : 'cc3-dev-secret-change-in-prod-32chars!!',
+      SESSION_SECRET: (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16)
+        ? process.env.SESSION_SECRET
+        // Security: never ship a publicly-known dev secret. In production, a missing
+        // secret gets a random per-process value (sessions reset on restart — safe,
+        // not forgeable). Preview/dev keeps a stable string for convenience.
+        : (process.env.NODE_ENV === 'production'
+            ? (globalThis as any).__cc3SessionSecret ||= require('crypto').randomBytes(32).toString('hex')
+            : 'cc3-dev-secret-change-in-prod-32chars!!'),
       RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
       EMAIL_FROM: 'CC3 <no-reply@cecentralchurch3.org>',
       UPLOAD_MAX_MB: 8,

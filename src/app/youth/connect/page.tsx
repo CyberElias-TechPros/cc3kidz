@@ -8,7 +8,11 @@ export default function YouthConnectPage(){
       <div className="space-y-6">
         <div className="card p-6"><h2 className="font-display font-extrabold text-xl text-navy">Join Youth Church</h2><p className="text-sm leading-6 text-slate-600 mt-2">Sundays + midweek — tell us about you and we&apos;ll connect you.</p>
           <form className="mt-4 space-y-3">
-            <div className="grid sm:grid-cols-2 gap-3"><input placeholder="Full name" className="rounded-xl border border-black/10 px-4 py-3 text-sm" /><input placeholder="Phone / WhatsApp" className="rounded-xl border border-black/10 px-4 py-3 text-sm" /></div>
+            <div className="grid sm:grid-cols-2 gap-3"><input placeholder="Full name" className="rounded-xl border border-black/10 px-4 py-3 text-sm" /><input placeholder="Phone / WhatsApp" className="rounded-xl border border-black/10 px-4 py-3 text-sm" />
+              <label className="sm:col-span-2 flex items-start gap-2 text-xs text-slate-600 leading-5">
+                <input type="checkbox" required className="mt-0.5" />
+                <span>I am 16 or older — or a parent/guardian is consenting to this connection for a minor, per the <a href="/teens/parents" className="underline text-navy">safeguarding policy</a>.</span>
+              </label></div>
             <select className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm"><option>Join Youth Church</option><option>Join a Youth Cell</option><option>Serve in a Department</option><option>YOU R.I.S.E. volunteer</option><option>Campus/Graduate connect</option></select>
             <textarea placeholder="Tell us a bit about you / availability" rows={3} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
             <button className="btn btn--navy w-full justify-center">Send (Demo)</button>

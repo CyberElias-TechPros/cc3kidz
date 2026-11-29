@@ -1,4 +1,5 @@
 'use client'
+import { trackConversion } from '@/components/AnalyticsBeacon'
 import { useEffect, useState } from 'react'
 import funds from '@/data/givingFunds.json'
 import { getBankAccounts } from '@/lib/giving'
@@ -32,7 +33,7 @@ export default function GivingFlow(){
       const r = await fetch('/api/giving/submit', { method:'POST', body: fd })
       const j = await r.json()
       if (!j.ok) throw new Error(j.error||'Failed')
-      setDone(j); refreshMine()
+      trackConversion("give_complete"); setDone(j); refreshMine()
     } catch(e:any){ setErr(e.message) } finally{ setLoading(false) }
   }
 

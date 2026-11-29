@@ -11,7 +11,8 @@ const PHOTOS = [
   { src: '/assets/images/cc3/teens/teens-wonders-banner.jpg', title: 'Wonders Youth Camp', caption: 'Camp Wonders — fun, faith and friendship.' },
 ]
 
-export const metadata = { title: 'Teens Gallery — CE Central Church 3 Teens' }
+export const metadata = {
+  alternates: { canonical: '/teens/gallery' }, title: 'Teens Gallery — CE Central Church 3 Teens' }
 
 export default function Page() {
   return (

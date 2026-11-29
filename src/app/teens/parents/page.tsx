@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { serviceTimes } from '@/lib/site'
 
 export const metadata = {
+  alternates: { canonical: '/teens/parents' },
   title: 'Parents & Guardians — CE Central Church 3 Teens | Safeguarding, Consent & Info',
   description:
     'Everything parents and guardians need for CC3 Teens Church: what we teach, schedules, safeguarding and photography policies, consent, and how to reach the teens leadership directly.',

@@ -2,7 +2,8 @@ import Link from 'next/link'
 import messages from '@/data/messages.json'
 import MediaLibrary from '@/components/MediaLibrary'
 
-export const metadata = { title: 'Media & Messages' }
+export const metadata = {
+  alternates: { canonical: '/media' }, title: 'Media & Messages' }
 
 export default function MediaPage() {
   return (

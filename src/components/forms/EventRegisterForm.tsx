@@ -47,7 +47,7 @@ export default function EventRegisterForm({ eventSlug, title }: { eventSlug: str
                 <input placeholder="Email (optional)" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm bg-white" />
                 <div className="grid grid-cols-2 gap-3">
                   <input placeholder="Attendees (incl. you)" value={s.attendees} onChange={e => setS({ ...s, attendees: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm bg-white" />
-                  <select value={s.member} onChange={e => setS({ ...s, member: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm bg-white">
+                  <select aria-label="Have you attended CC3 before?" value={s.member} onChange={e => setS({ ...s, member: e.target.value })} className="rounded-xl border border-black/10 px-4 py-3 text-sm bg-white">
                     <option value="visitor">Visitor</option>
                     <option value="member">Member</option>
                   </select>

@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   if (error) return jsonError(error, 400)
   const u = await verifyUser(data.email, data.password)
   if (!u) return jsonError('Invalid credentials', 401)
+  if (u.emailVerified === false) return jsonError('Account pending activation — the church office verifies new registrations. Contact us for help.', 403)
   const res = Response.json({ ok: true, user: safeUser(u) })
   res.headers.set('Set-Cookie', sessionCookieHeader(u.id))
   return res

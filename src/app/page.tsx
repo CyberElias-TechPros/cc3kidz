@@ -21,15 +21,15 @@ import { announcements } from '@/lib/site'
 export default function Home() {
   const next = nextServiceDate('Sunday', '8:00 AM')
   // Local CC3 images — stable, no fbcdn expiry/broken optimizer
-  const coverUrl = '/assets/images/cc3/service-congregation.jpg'
-  const sundayServiceUrl = '/assets/images/cc3/service-congregation.jpg'
+  const coverUrl = '/assets/images/cc3/service-congregation.webp'
+  const sundayServiceUrl = '/assets/images/cc3/service-congregation.webp'
   const wordWorshipUrl = '/assets/images/cc3/service-chairs.jpg'
   const praiseUrl = '/assets/images/cc3/reachout-world.webp'
   const fellowshipUrl = '/assets/images/main-family.webp'
-  const worshipEncounterUrl = '/assets/images/cc3/service-congregation.jpg'
+  const worshipEncounterUrl = '/assets/images/cc3/service-congregation.webp'
   const outreachUrl = '/assets/images/cc3/reachout-world.webp'
   const familyUrl = '/assets/images/main-family.webp'
-  const teensUrl = '/assets/images/cc3/service-congregation.jpg'
+  const teensUrl = '/assets/images/cc3/service-congregation.webp'
 
   // Bento gallery — distinct real images per card
   const galleryItems = [

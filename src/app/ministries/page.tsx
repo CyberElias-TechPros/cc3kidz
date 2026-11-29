@@ -3,7 +3,8 @@ import Link from 'next/link'
 import ministries from '@/data/ministries.json'
 import { SectionHeading } from '@/components/Section'
 
-export const metadata = { title: 'Ministries & Departments' }
+export const metadata = {
+  alternates: { canonical: '/ministries' }, title: 'Ministries & Departments' }
 
 export default function MinistriesPage() {
   return (

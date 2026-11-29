@@ -1,3 +1,11 @@
+import '@fontsource/fredoka/400.css'
+import '@fontsource/fredoka/500.css'
+import '@fontsource/fredoka/600.css'
+import '@fontsource/fredoka/700.css'
+import '@fontsource/poppins/400.css'
+import '@fontsource/poppins/500.css'
+import '@fontsource/poppins/600.css'
+import '@fontsource/poppins/700.css'
 import './kids-style.css'
 import './kids-components.css'
 import './kids-animations.css'
@@ -15,13 +23,7 @@ export default function KidsLayout({ children }: { children: React.ReactNode }) 
   return (
     <MasterclassProvider>
       <div className="kids-scope">
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-      <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
+      {/* Fredoka + Poppins self-hosted via @fontsource (imports above) */}
       <KidsNav />
       <main id="main">{children}</main>
       <KidsFooter />

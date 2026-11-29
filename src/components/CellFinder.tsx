@@ -52,7 +52,7 @@ export default function CellFinder() {
         <div className="flex-1 grid sm:grid-cols-4 gap-3 w-full">
           <label className="text-sm">
             <span className="font-semibold text-navy">Area / Neighbourhood</span>
-            <select value={area} onChange={e => { setArea(e.target.value); }} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
+            <select aria-label="Filter cells by area" value={area} onChange={e => { setArea(e.target.value); }} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
               <option value="">All areas</option>
               <option>Rumuokwuta</option>
               <option>Rumuepirikom</option>
@@ -68,7 +68,7 @@ export default function CellFinder() {
           </label>
           <label className="text-sm">
             <span className="font-semibold text-navy">Church</span>
-            <select value={churchId} onChange={e => setChurchId(e.target.value)} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
+            <select aria-label="Filter cells by church" value={churchId} onChange={e => setChurchId(e.target.value)} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
               <option value="">All churches</option>
               {(churches as any[]).map((ch: any) => (
                 <option key={ch.id} value={ch.id}>{ch.shortName} — {ch.area}</option>
@@ -77,7 +77,7 @@ export default function CellFinder() {
           </label>
           <label className="text-sm">
             <span className="font-semibold text-navy">Meeting day</span>
-            <select value={day} onChange={e => setDay(e.target.value)} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
+            <select aria-label="Filter cells by day of the week" value={day} onChange={e => setDay(e.target.value)} className="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
               <option value="">Any day</option>
               <option>Thursday</option>
               <option>Saturday</option>

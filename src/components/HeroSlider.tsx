@@ -9,7 +9,7 @@ const SLIDES = [
     title: 'President, LoveWorld Inc.',
   },
   {
-    src: '/assets/images/leaders/pastor-linda-okocha.jpg',
+    src: '/assets/images/leaders/pastor-linda-okocha.webp',
     alt: 'Pastor Linda Okocha — Zonal Director, Port Harcourt Zone 3',
     name: 'Pastor Linda Okocha',
     title: 'Zonal Director, PH Zone 3',

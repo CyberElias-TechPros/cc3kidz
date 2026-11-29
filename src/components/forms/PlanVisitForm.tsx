@@ -15,7 +15,7 @@ export default function PlanVisitForm() {
       const r = await fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) })
       const j = await r.json()
       if (!j.ok) throw new Error(j.error || 'Failed')
-      setDone(j)
+      trackConversion("plan_visit_submit"); setDone(j)
     } catch (e: any) {
       setErr(e.message)
     } finally {

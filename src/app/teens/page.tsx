@@ -9,7 +9,8 @@ import PlatformStrip from '@/components/PlatformStrip'
 import { platformsFor } from '@/data/loveworld-platforms'
 import { announcements, serviceTimes } from '@/lib/site'
 
-export const metadata = { title: 'CE Central Church 3 Teens — Christ Embassy Teens Church • PH Zone 3' }
+export const metadata = {
+  alternates: { canonical: '/teens' }, title: 'CE Central Church 3 Teens — Christ Embassy Teens Church • PH Zone 3' }
 
 /* Authentic Christ Embassy Teens Ministry photos (Nigeria — zonal & national events) */
 const teensHeroSlides: ChurchSlide[] = [

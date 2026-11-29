@@ -9,17 +9,18 @@ import PlatformCard from '@/components/PlatformCard'
 import { platformsFor } from '@/data/loveworld-platforms'
 import { announcements } from '@/lib/site'
 
-export const metadata = { title: 'CE Central Church 3 Youth — Made for Purpose • PH Zone 3' }
+export const metadata = {
+  alternates: { canonical: '/youth' }, title: 'CE Central Church 3 Youth — Made for Purpose • PH Zone 3' }
 
 /* Authentic Christ Embassy Youth photos (Nigeria — zonal & national events) */
 const youthHeroSlides: ChurchSlide[] = [
-  { src: '/assets/images/cc3/youth/youth-arena-crusade.jpg', alt: 'Youth crusade night — packed arena worship at a Christ Embassy event in Nigeria', caption: 'Crusade night — packed arena' },
+  { src: '/assets/images/cc3/youth/youth-arena-crusade.webp', alt: 'Youth crusade night — packed arena worship at a Christ Embassy event in Nigeria', caption: 'Crusade night — packed arena' },
   { src: '/assets/images/cc3/youth/youth-zone3-auditorium.jpg', alt: 'Sunday service congregation — Christ Embassy Port Harcourt Zone 3 auditorium', caption: 'Sunday service — PH Zone 3 auditorium' },
   { src: '/assets/images/cc3/youth/youth-iclc-worship.jpg', alt: 'Youth worship with hands raised — ICLC Exhibition, Christ Embassy Port Harcourt Zone 3', caption: 'Worship without limits — ICLC Zone 3' },
 ]
 
 const youthMomentSlides: ChurchSlide[] = [
-  { src: '/assets/images/cc3/youth/youth-arena-crusade.jpg', alt: 'Arena crusade — thousands of young believers', caption: 'Arena nights — faith on another level', sub: 'Christ Embassy youth crusade, Nigeria' },
+  { src: '/assets/images/cc3/youth/youth-arena-crusade.webp', alt: 'Arena crusade — thousands of young believers', caption: 'Arena nights — faith on another level', sub: 'Christ Embassy youth crusade, Nigeria' },
   { src: '/assets/images/cc3/youth/youth-convention.jpg', alt: 'Youth convention crowd — Christ Embassy Nigeria', caption: 'Convention — a generation for more', sub: 'Christ Embassy national youth gathering' },
   { src: '/assets/images/cc3/youth/youth-iclc-worship.jpg', alt: 'Worship — hands raised at ICLC Port Harcourt Zone 3', caption: 'Worship — ICLC Exhibition', sub: 'Christ Embassy Port Harcourt Zone 3' },
   { src: '/assets/images/cc3/youth/youth-city-serve.jpg', alt: 'City Serve — Rhapsody and missionary outreach in the community', caption: 'City Serve — taking the Word to our world', sub: 'Rhapsody & missionary outreach' },

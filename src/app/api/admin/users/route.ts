@@ -14,6 +14,11 @@ export async function PATCH(req: Request){
   const b = await req.json().catch(()=>null)
   const target = getUsers().find(u=>u.id===b.id)
   if (!target) return Response.json({ok:false,error:'User not found'},{status:404})
+  if (typeof b.emailVerified === 'boolean'){
+    target.emailVerified = b.emailVerified
+    try { require('@/lib/persist').scheduleFlush('users') } catch {}
+    return Response.json({ok:true,user:{id:target.id, emailVerified:target.emailVerified}})
+  }
   if (b.role){
     const allowed=['member','leader','admin','superadmin'] as const
     if (!allowed.includes(b.role)) return Response.json({ok:false,error:'Invalid role'},{status:400})

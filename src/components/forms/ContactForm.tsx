@@ -27,7 +27,7 @@ export default function ContactForm() {
         <input placeholder="Phone" value={s.phone} onChange={e => setS({ ...s, phone: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       </div>
       <input placeholder="Email" type="email" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-      <select value={s.category} onChange={e => setS({ ...s, category: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
+      <select aria-label="What is your message about?" value={s.category} onChange={e => setS({ ...s, category: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
         <option>General enquiries</option>
         <option>First-time visitors</option>
         <option>Prayer</option>
@@ -38,7 +38,7 @@ export default function ContactForm() {
         <option>Partnership</option>
       </select>
       <textarea required placeholder="Message" rows={5} value={s.message} onChange={e => setS({ ...s, message: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
-      <select value={s.method} onChange={e => setS({ ...s, method: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
+      <select aria-label="How should we respond to you?" value={s.method} onChange={e => setS({ ...s, method: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">
         <option>Phone</option>
         <option>WhatsApp</option>
         <option>Email</option>

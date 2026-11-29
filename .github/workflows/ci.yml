@@ -18,3 +18,15 @@ jobs:
         env:
           SESSION_SECRET: ci-test-secret-32chars-long-enough-for-ci
           DATABASE_URL: '' # file fallback in CI; prod uses Postgres
+      - name: Design-slop detector (impeccable)
+        run: npx impeccable detect src/ || test $? -eq 2 # fail only on scan errors, report findings
+      - name: Install Playwright browser
+        run: npx playwright install chromium --with-deps
+      - name: Production smoke journeys
+        run: |
+          npm start &
+          npx wait-on http://127.0.0.1:3000 --timeout 60000
+          node scripts/smoke.mjs http://127.0.0.1:3000
+        env:
+          SESSION_SECRET: ci-test-secret-32chars-long-enough-for-ci
+          NODE_ENV: production

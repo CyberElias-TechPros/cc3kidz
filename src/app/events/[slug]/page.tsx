@@ -34,6 +34,7 @@ export default async function EventDetail({ params }: { params: Promise<{ slug: 
         <div className="container-cc py-10">
           <div className="flex flex-wrap gap-2 text-xs font-bold tracking-widest uppercase">
             <span className="rounded-full bg-white text-navy px-3 py-1">{e.category}</span>
+            <a href={`/api/export/ics?event=${e.slug}`} className="rounded-full bg-gold text-navy px-3 py-1 hover:brightness-105">+ Add to calendar</a>
             <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1">{e.theme}</span>
           </div>
           <h1 className="font-display font-black text-[2.2rem] leading-tight mt-3 max-w-3xl">{e.title}</h1>

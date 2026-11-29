@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
+  alternates: { canonical: '/youth/graduate-network' },
   title: 'LoveWorld Graduate Network — CE Central Church 3 Youth | Purpose after Campus',
   description:
     'The LoveWorld Graduate Network connects graduates and young professionals for mentorship, career purpose and global impact — staying rooted in Christ through every season after school. Join through CC3 Youth.',

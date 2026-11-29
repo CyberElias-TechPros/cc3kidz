@@ -2,7 +2,8 @@ import { site } from '@/lib/site'
 import ContactForm from '@/components/forms/ContactForm'
 import WhatsAppCta from '@/components/WhatsAppCta'
 
-export const metadata = { title: 'Contact & Location' }
+export const metadata = {
+  alternates: { canonical: '/contact' }, title: 'Contact & Location' }
 
 export default function ContactPage() {
   return (

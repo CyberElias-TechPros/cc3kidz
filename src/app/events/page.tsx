@@ -3,7 +3,8 @@ import Image from 'next/image'
 import events from '@/data/events.json'
 import { GlobalProgramsStrip } from '@/components/group/GlobalProgramsStrip'
 
-export const metadata = { title: 'Events & Programmes' }
+export const metadata = {
+  alternates: { canonical: '/events' }, title: 'Events & Programmes' }
 
 export default function EventsPage() {
   const featured = events.filter((e: any) => e.featured)

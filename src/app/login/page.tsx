@@ -7,7 +7,7 @@ function LoginForm() {
   const router = useRouter()
   const sp = useSearchParams()
   const next = sp.get('next') || '/member'
-  const [s, setS] = useState({ email: 'member@cc3.local', password: 'member123' })
+  const [s, setS] = useState({ email: '', password: '' })
   const [err, setErr] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -50,9 +50,8 @@ export default function LoginPage() {
           <div className="eyebrow">Member Portal</div>
           <h1 className="font-display font-black text-2xl mt-2">Welcome back</h1>
           <p className="text-sm text-muted mt-2">Use demo credentials or register. Member dashboard holds cell, department, events, and Foundation School.</p>
-          <div className="mt-4 rounded-xl bg-sand p-3 text-xs">
-            <div className="font-semibold">Demo accounts</div>
-            <div>member@cc3.local / member123 · leader@cc3.local / leader123 · admin@cc3.local / admin123</div>
+          <div className="mt-4 rounded-xl bg-sand p-3 text-xs text-muted">
+            Having trouble signing in? Contact the church office on +234 905 862 8386 or via the <a className="underline" href="/contact">contact form</a>.
           </div>
           <Suspense fallback={<div className="mt-6 text-sm text-muted">Loading…</div>}>
             <LoginForm />

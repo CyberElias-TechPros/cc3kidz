@@ -5,7 +5,8 @@ import { SponsorCard, PartnershipArmCard } from '@/components/group/SponsorCard'
 import GivingFlow from '@/components/giving/GivingFlow'
 import BankAccounts from '@/components/giving/BankAccounts'
 
-export const metadata = { title: 'Give / Partnership — Bank Transfer + POP' }
+export const metadata = {
+  alternates: { canonical: '/give' }, title: 'Give / Partnership — Bank Transfer + POP' }
 
 export default function GivePage() {
   return (

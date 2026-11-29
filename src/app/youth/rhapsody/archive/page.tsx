@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { getDevotionals, getEditions } from '@/lib/rhapsody/store'
 
-export const metadata = { title: 'Rhapsody Archive — Youth Edition | CE CC3 Youth' }
+export const metadata = {
+  alternates: { canonical: '/youth/rhapsody/archive' }, title: 'Rhapsody Archive — Youth Edition | CE CC3 Youth' }
 
 export default function Page({ searchParams }: { searchParams: { edition?: string } }) {
   const edition = searchParams?.edition

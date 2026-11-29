@@ -7,7 +7,8 @@ import cell from '@/data/cellSystem.json'
 import foundation from '@/data/foundationSchool.json'
 import leaders from '@/data/leaders.json'
 
-export const metadata = { title: 'About Us — Vision, History & Beliefs' }
+export const metadata = {
+  alternates: { canonical: '/about' }, title: 'About Us — Vision, History & Beliefs' }
 
 export default function AboutPage() {
   return (

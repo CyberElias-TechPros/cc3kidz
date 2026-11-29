@@ -1,8 +1,18 @@
+import '@fontsource/plus-jakarta-sans/400.css'
+import '@fontsource/plus-jakarta-sans/500.css'
+import '@fontsource/plus-jakarta-sans/600.css'
+import '@fontsource/plus-jakarta-sans/700.css'
+import '@fontsource/plus-jakarta-sans/800.css'
+import '@fontsource/plus-jakarta-sans/500-italic.css'
+import '@fontsource/plus-jakarta-sans/700-italic.css'
+import '@fontsource/dm-serif-display/400.css'
+import '@fontsource/dm-serif-display/400-italic.css'
 import type { Metadata } from 'next'
 import './globals.css'
 import SiteShell from '@/components/SiteShell'
 import { site } from '@/lib/site'
 import PwaRegister from '@/components/PwaRegister'
+import AnalyticsBeacon from '@/components/AnalyticsBeacon'
 import { ChurchJsonLd } from '@/components/JsonLd'
 
 function safeBase(): string {
@@ -24,25 +34,17 @@ export const metadata: Metadata = {
     type: 'website',
     url: BASE,
     siteName: site.name,
-    images: [{ url: '/assets/images/cc3/service-congregation.jpg', width: 1200, height: 630, alt: site.name }]
+    images: [{ url: '/assets/images/cc3/service-congregation.webp', width: 1200, height: 630, alt: site.name }]
   },
-  twitter: { card: 'summary_large_image', title: site.name, description: site.description, images: ['/assets/images/cc3/service-congregation.jpg'] },
+  twitter: { card: 'summary_large_image', title: site.name, description: site.description, images: ['/assets/images/cc3/service-congregation.webp'] },
   icons: { icon: '/assets/images/loveworld-logo.png?v=2', apple: '/assets/images/loveworld-logo.png?v=2' },
-  alternates: { canonical: BASE },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* Church Main — Plus Jakarta Sans: bolder, rounded, official — 500 body / 700-800 headings */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap"
-          rel="stylesheet"
-        />
+        {/* Church Main — Plus Jakarta Sans + DM Serif Display now self-hosted via @fontsource (see imports above) */}
         <style
           dangerouslySetInnerHTML={{
             __html: `:root{--font-display:'Plus Jakarta Sans',system-ui,sans-serif;--font-text:'Plus Jakarta Sans',system-ui,sans-serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif}`
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body suppressHydrationWarning>
       <PwaRegister />
+      <AnalyticsBeacon />
         <ChurchJsonLd />
         <SiteShell>{children}</SiteShell>
       </body>
