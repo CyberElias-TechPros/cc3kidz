@@ -91,6 +91,17 @@ strong, b { font-weight: 700; }
   color: var(--gold-ink, #8f6e2a);
 }
 
+/* Design-system grammar shared by the three voices (see docs/DESIGN_VOICES.md):
+   --btn-stamp: the Hymnal's hard-offset "seal" for primary section actions
+   --ease-glory: one easing family for every entrance/hover — glory, not noise */
+:root {
+  --ease-glory: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.btn--stamp {
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--navy-ink, #080f1f);
+}
+
 /* ============================================================
    CANONICAL MINISTRY PALETTE — one foundation, three voices
    Navy  #0E1B33 → ink #080F1F : the depth of the Word (Ps 42:7)
