@@ -1,74 +1,1672 @@
 {
-  "questions": [
-    {
-      "question": "Who built the great ark to save his family from the flood?",
-      "options": ["Moses", "Noah", "Abraham", "David"],
-      "answer": 1,
-      "reference": "Genesis 6–9",
-      "fact": "Noah built the ark exactly as God commanded, even though it had never rained before."
-    },
-    {
-      "question": "What did God create on the very first day?",
-      "options": ["Animals", "Light", "People", "Stars"],
-      "answer": 1,
-      "reference": "Genesis 1:3",
-      "fact": "God said, Let there be light, and there was light."
-    },
-    {
-      "question": "How many days and nights did it rain during the great flood?",
-      "options": ["7", "12", "40", "100"],
-      "answer": 2,
-      "reference": "Genesis 7:12",
-      "fact": "It rained for forty days and forty nights, and the waters lifted the ark."
-    },
-    {
-      "question": "Who was the strongest man in the Bible, whose power was in his hair?",
-      "options": ["Samson", "Goliath", "Jacob", "Peter"],
-      "answer": 0,
-      "reference": "Judges 16",
-      "fact": "God gave Samson great strength, but his real weakness was telling Delilah his secret."
-    },
-    {
-      "question": "What did David use to defeat the giant Goliath?",
-      "options": ["A sword", "A sling and a stone", "A spear", "A bow and arrow"],
-      "answer": 1,
-      "reference": "1 Samuel 17:49",
-      "fact": "David chose five smooth stones from a stream and trusted God to give him the victory."
-    },
-    {
-      "question": "Which prophet was swallowed by a great fish after running away from God?",
-      "options": ["Jonah", "Elijah", "Isaiah", "Daniel"],
-      "answer": 0,
-      "reference": "Jonah 1–2",
-      "fact": "Jonah prayed from inside the fish, and God gave him a second chance to obey."
-    },
-    {
-      "question": "How many commandments did God give to Moses on Mount Sinai?",
-      "options": ["Five", "Seven", "Ten", "Twelve"],
-      "answer": 2,
-      "reference": "Exodus 20",
-      "fact": "The Ten Commandments teach us how to love God and love other people."
-    },
-    {
-      "question": "What is the very first book of the Bible?",
-      "options": ["Psalms", "Genesis", "Matthew", "Exodus"],
-      "answer": 1,
-      "reference": "Genesis 1:1",
-      "fact": "Genesis means beginning — it tells us how God created the world."
-    },
-    {
-      "question": "Who betrayed Jesus with a kiss?",
-      "options": ["Peter", "John", "Judas Iscariot", "Thomas"],
-      "answer": 2,
-      "reference": "Matthew 26:47–49",
-      "fact": "Even though Judas betrayed Him, Jesus still loved him — and He loves us too."
-    },
-    {
-      "question": "What did Jesus use to feed more than five thousand people?",
-      "options": ["Seven loaves and three fish", "Five loaves and two fish", "Bread and wine", "Manna and quail"],
-      "answer": 1,
-      "reference": "John 6:1–14",
-      "fact": "A boy shared his small lunch, and Jesus multiplied it into more than enough for everyone."
-    }
-  ]
+ "questions": [
+  {
+   "question": "Who built the great ark to save his family from the flood?",
+   "options": [
+    "Moses",
+    "Noah",
+    "Abraham",
+    "David"
+   ],
+   "answer": 1,
+   "reference": "Genesis 6–9",
+   "fact": "Noah built the ark exactly as God commanded, even though it had never rained before."
+  },
+  {
+   "question": "What did God create on the very first day?",
+   "options": [
+    "Animals",
+    "Light",
+    "People",
+    "Stars"
+   ],
+   "answer": 1,
+   "reference": "Genesis 1:3",
+   "fact": "God said, Let there be light, and there was light."
+  },
+  {
+   "question": "How many days and nights did it rain during the great flood?",
+   "options": [
+    "7",
+    "12",
+    "40",
+    "100"
+   ],
+   "answer": 2,
+   "reference": "Genesis 7:12",
+   "fact": "It rained for forty days and forty nights, and the waters lifted the ark."
+  },
+  {
+   "question": "Who was the strongest man in the Bible, whose power was in his hair?",
+   "options": [
+    "Samson",
+    "Goliath",
+    "Jacob",
+    "Peter"
+   ],
+   "answer": 0,
+   "reference": "Judges 16",
+   "fact": "God gave Samson great strength, but his real weakness was telling Delilah his secret."
+  },
+  {
+   "question": "What did David use to defeat the giant Goliath?",
+   "options": [
+    "A sword",
+    "A sling and a stone",
+    "A spear",
+    "A bow and arrow"
+   ],
+   "answer": 1,
+   "reference": "1 Samuel 17:49",
+   "fact": "David chose five smooth stones from a stream and trusted God to give him the victory."
+  },
+  {
+   "question": "Which prophet was swallowed by a great fish after running away from God?",
+   "options": [
+    "Jonah",
+    "Elijah",
+    "Isaiah",
+    "Daniel"
+   ],
+   "answer": 0,
+   "reference": "Jonah 1–2",
+   "fact": "Jonah prayed from inside the fish, and God gave him a second chance to obey."
+  },
+  {
+   "question": "How many commandments did God give to Moses on Mount Sinai?",
+   "options": [
+    "Five",
+    "Seven",
+    "Ten",
+    "Twelve"
+   ],
+   "answer": 2,
+   "reference": "Exodus 20",
+   "fact": "The Ten Commandments teach us how to love God and love other people."
+  },
+  {
+   "question": "What is the very first book of the Bible?",
+   "options": [
+    "Psalms",
+    "Genesis",
+    "Matthew",
+    "Exodus"
+   ],
+   "answer": 1,
+   "reference": "Genesis 1:1",
+   "fact": "Genesis means beginning — it tells us how God created the world."
+  },
+  {
+   "question": "Who betrayed Jesus with a kiss?",
+   "options": [
+    "Peter",
+    "John",
+    "Judas Iscariot",
+    "Thomas"
+   ],
+   "answer": 2,
+   "reference": "Matthew 26:47–49",
+   "fact": "Even though Judas betrayed Him, Jesus still loved him — and He loves us too."
+  },
+  {
+   "question": "What did Jesus use to feed more than five thousand people?",
+   "options": [
+    "Seven loaves and three fish",
+    "Five loaves and two fish",
+    "Bread and wine",
+    "Manna and quail"
+   ],
+   "answer": 1,
+   "reference": "John 6:1–14",
+   "fact": "A boy shared his small lunch, and Jesus multiplied it into more than enough for everyone."
+  },
+  {
+   "question": "In the beginning, what did God create first of all?",
+   "options": [
+    "The sun and the moon",
+    "The heavens and the earth",
+    "The animals",
+    "The trees"
+   ],
+   "answer": 1,
+   "reference": "Genesis 1:1",
+   "fact": "The Bible opens with God creating the heavens and the earth."
+  },
+  {
+   "question": "On the seventh day of creation, what did God do?",
+   "options": [
+    "Made the fish",
+    "Rested from all His work",
+    "Made Adam",
+    "Created the stars"
+   ],
+   "answer": 1,
+   "reference": "Genesis 2:2-3",
+   "fact": "God rested on the seventh day and made it holy — a pattern for our week."
+  },
+  {
+   "question": "What was the name of the garden where God placed Adam and Eve?",
+   "options": [
+    "The Garden of Gethsemane",
+    "The Garden of Eden",
+    "The Hanging Garden",
+    "The Garden of Nazareth"
+   ],
+   "answer": 1,
+   "reference": "Genesis 2:8",
+   "fact": "Eden means delight — a wonderful home God prepared for the first people."
+  },
+  {
+   "question": "Who tricked Eve into eating the forbidden fruit?",
+   "options": [
+    "The serpent",
+    "A lion",
+    "Cain",
+    "An angel"
+   ],
+   "answer": 0,
+   "reference": "Genesis 3:1-6",
+   "fact": "The serpent lied to Eve, and she and Adam ate the fruit God had forbidden."
+  },
+  {
+   "question": "Which brother killed his brother Abel?",
+   "options": [
+    "Seth",
+    "Cain",
+    "Noah",
+    "Enoch"
+   ],
+   "answer": 1,
+   "reference": "Genesis 4:8",
+   "fact": "Cain was jealous and angry — God warned him, but he still did wrong."
+  },
+  {
+   "question": "How many days and nights did rain fall in Noah's flood?",
+   "options": [
+    "7 days",
+    "12 days",
+    "40 days and 40 nights",
+    "100 days"
+   ],
+   "answer": 2,
+   "reference": "Genesis 7:12",
+   "fact": "Rain fell for forty days and forty nights, covering the whole earth."
+  },
+  {
+   "question": "What sign did God put in the sky as a promise after the flood?",
+   "options": [
+    "A bright star",
+    "A rainbow",
+    "A cloud",
+    "A dove"
+   ],
+   "answer": 1,
+   "reference": "Genesis 9:13",
+   "fact": "The rainbow is God's promise that a flood will never destroy the whole earth again."
+  },
+  {
+   "question": "Why did the people of Babel stop building their tall tower?",
+   "options": [
+    "They ran out of bricks",
+    "God confused their languages",
+    "A storm knocked it down",
+    "The king cancelled it"
+   ],
+   "answer": 1,
+   "reference": "Genesis 11:7-9",
+   "fact": "God confused their language so they couldn't understand each other, and they scattered."
+  },
+  {
+   "question": "Which city did God tell Abram to leave for a new land?",
+   "options": [
+    "Egypt",
+    "Ur",
+    "Nineveh",
+    "Bethel"
+   ],
+   "answer": 1,
+   "reference": "Genesis 12:1",
+   "fact": "Abram left Ur of the Chaldeans and trusted God to lead him to a new home."
+  },
+  {
+   "question": "What new name did God give Abram?",
+   "options": [
+    "Abraham",
+    "Israel",
+    "Peter",
+    "Paul"
+   ],
+   "answer": 0,
+   "reference": "Genesis 17:5",
+   "fact": "Abram became Abraham, which means father of many nations."
+  },
+  {
+   "question": "Who was Abraham's promised son, born when Abraham was very old?",
+   "options": [
+    "Ishmael",
+    "Isaac",
+    "Jacob",
+    "Esau"
+   ],
+   "answer": 1,
+   "reference": "Genesis 21:1-3",
+   "fact": "Isaac was the son of God's promise, born as God said."
+  },
+  {
+   "question": "What was the name of Abraham's nephew whom God rescued from Sodom?",
+   "options": [
+    "Lot",
+    "Laban",
+    "Levi",
+    "Lamech"
+   ],
+   "answer": 0,
+   "reference": "Genesis 19",
+   "fact": "God's angels led Lot and his family out of Sodom before it was judged."
+  },
+  {
+   "question": "What did Jacob see in a dream on the way to Haran?",
+   "options": [
+    "A ladder reaching to heaven",
+    "A burning bush",
+    "A river of gold",
+    "A flock of sheep"
+   ],
+   "answer": 0,
+   "reference": "Genesis 28:12",
+   "fact": "Jacob saw angels going up and down a stairway to heaven — God was with him."
+  },
+  {
+   "question": "What new name did God give Jacob after wrestling with him?",
+   "options": [
+    "Abraham",
+    "Israel",
+    "Isaac",
+    "Peter"
+   ],
+   "answer": 1,
+   "reference": "Genesis 32:28",
+   "fact": "Jacob became Israel — his twelve sons became the twelve tribes of Israel."
+  },
+  {
+   "question": "Which of Jacob's sons had a beautiful coat of many colours?",
+   "options": [
+    "Reuben",
+    "Benjamin",
+    "Joseph",
+    "Judah"
+   ],
+   "answer": 2,
+   "reference": "Genesis 37:3",
+   "fact": "Jacob loved Joseph and gave him a special richly-coloured robe."
+  },
+  {
+   "question": "What did Joseph's jealous brothers do to him?",
+   "options": [
+    "Sent him to school",
+    "Sold him as a slave",
+    "Gave him a gift",
+    "Made him king"
+   ],
+   "answer": 1,
+   "reference": "Genesis 37:28",
+   "fact": "His brothers sold Joseph to traders going to Egypt — but God had a plan."
+  },
+  {
+   "question": "Whose dreams did Joseph interpret in prison in Egypt?",
+   "options": [
+    "The baker and the cupbearer",
+    "Pharaoh and his queen",
+    "Two soldiers",
+    "Two shepherds"
+   ],
+   "answer": 0,
+   "reference": "Genesis 40",
+   "fact": "Joseph explained the dreams of Pharaoh's baker and cupbearer in prison."
+  },
+  {
+   "question": "What were Pharaoh's two dreams about?",
+   "options": [
+    "Seven fat and seven thin cows and heads of grain",
+    "Fish and loaves",
+    "Stars and sand",
+    "Lions and sheep"
+   ],
+   "answer": 0,
+   "reference": "Genesis 41",
+   "fact": "Seven years of plenty would be followed by seven years of famine."
+  },
+  {
+   "question": "When Joseph's brothers came for food in Egypt, what did Joseph finally do?",
+   "options": [
+    "Put them in prison forever",
+    "Forgave them and cared for his family",
+    "Sent them away hungry",
+    "Made them slaves"
+   ],
+   "answer": 1,
+   "reference": "Genesis 45",
+   "fact": "Joseph forgave his brothers and said, 'You meant to harm me, but God meant it for good.'"
+  },
+  {
+   "question": "Who was the baby hidden in a basket on the River Nile?",
+   "options": [
+    "Samuel",
+    "David",
+    "Moses",
+    "Joshua"
+   ],
+   "answer": 2,
+   "reference": "Exodus 2:3",
+   "fact": "Moses' mother made a basket of papyrus and trusted God to keep her baby safe."
+  },
+  {
+   "question": "Where was Moses when he saw the burning bush?",
+   "options": [
+    "In the temple",
+    "On Mount Horeb, herding sheep",
+    "In a boat",
+    "In Pharaoh's palace"
+   ],
+   "answer": 1,
+   "reference": "Exodus 3:1-2",
+   "fact": "God called Moses from a bush that burned but did not burn up."
+  },
+  {
+   "question": "What did God tell Moses to say at the burning bush about His name?",
+   "options": [
+    "'I am whoever you want'",
+    "'I AM WHO I AM'",
+    "'The great king'",
+    "'The silent God'"
+   ],
+   "answer": 1,
+   "reference": "Exodus 3:14",
+   "fact": "God's name 'I AM' means He has always existed and never changes."
+  },
+  {
+   "question": "How many plagues came on Egypt before Pharaoh let God's people go?",
+   "options": [
+    "Three",
+    "Seven",
+    "Ten",
+    "Twelve"
+   ],
+   "answer": 2,
+   "reference": "Exodus 7–12",
+   "fact": "The tenth plague — the death of the firstborn — finally made Pharaoh let Israel go."
+  },
+  {
+   "question": "What meal did God's people eat the night before leaving Egypt?",
+   "options": [
+    "Fish and bread",
+    "The Passover lamb with bitter herbs",
+    "Fruit and honey",
+    "Manna and quail"
+   ],
+   "answer": 1,
+   "reference": "Exodus 12",
+   "fact": "The Passover meal reminded Israel that God rescued them from slavery."
+  },
+  {
+   "question": "How did God lead His people through the desert by night?",
+   "options": [
+    "A bright torch",
+    "A pillar of fire",
+    "A golden lamp",
+    "Fireflies"
+   ],
+   "answer": 1,
+   "reference": "Exodus 13:21",
+   "fact": "A pillar of cloud led them by day and a pillar of fire by night."
+  },
+  {
+   "question": "What happened when Moses stretched his staff over the Red Sea?",
+   "options": [
+    "Boats appeared",
+    "The water divided and the people crossed on dry ground",
+    "The water turned to ice",
+    "A bridge was built"
+   ],
+   "answer": 1,
+   "reference": "Exodus 14:21-22",
+   "fact": "God split the sea so His people walked through on dry land."
+  },
+  {
+   "question": "What food did God rain down from heaven in the desert?",
+   "options": [
+    "Bread rolls",
+    "Manna",
+    "Rice",
+    "Figs"
+   ],
+   "answer": 1,
+   "reference": "Exodus 16",
+   "fact": "Manna appeared each morning — God fed His people every single day."
+  },
+  {
+   "question": "On which mountain did God give Moses the Ten Commandments?",
+   "options": [
+    "Mount Carmel",
+    "Mount Sinai",
+    "Mount Everest",
+    "Mount Nebo"
+   ],
+   "answer": 1,
+   "reference": "Exodus 19-20",
+   "fact": "God's voice thundered on Mount Sinai as He gave His Law to Moses."
+  },
+  {
+   "question": "While Moses was on the mountain, what did the people build?",
+   "options": [
+    "A golden calf",
+    "A golden tower",
+    "A wooden ark",
+    "A bronze snake"
+   ],
+   "answer": 0,
+   "reference": "Exodus 32",
+   "fact": "Aaron made a calf of gold — sin always brings sadness, and Moses pleaded for the people."
+  },
+  {
+   "question": "Who was Moses' brother who became Israel's first high priest?",
+   "options": [
+    "Aaron",
+    "Caleb",
+    "Hur",
+    "Joshua"
+   ],
+   "answer": 0,
+   "reference": "Exodus 28:1",
+   "fact": "Aaron and his sons served as priests, and his family carried that honour for generations."
+  },
+  {
+   "question": "Who did Moses appoint to lead Israel after him?",
+   "options": [
+    "Caleb",
+    "Joshua",
+    "Aaron",
+    "Gideon"
+   ],
+   "answer": 1,
+   "reference": "Deuteronomy 31:7-8",
+   "fact": "Joshua had been a faithful helper since his youth — God chose him to lead."
+  },
+  {
+   "question": "Which two spies trusted God could defeat the giants of Canaan?",
+   "options": [
+    "Joshua and Caleb",
+    "Peter and Paul",
+    "Moses and Aaron",
+    "Samson and Daniel"
+   ],
+   "answer": 0,
+   "reference": "Numbers 13-14",
+   "fact": "Ten spies were afraid, but Joshua and Caleb believed God's promise."
+  },
+  {
+   "question": "How did Rahab help Israel's spies in Jericho?",
+   "options": [
+    "Hid them on her roof",
+    "Gave them a map",
+    "Fought the guards",
+    "Built them a boat"
+   ],
+   "answer": 0,
+   "reference": "Joshua 2",
+   "fact": "Rahab hid the spies and hung a scarlet cord from her window — and her family was saved."
+  },
+  {
+   "question": "On what day did the walls of Jericho fall down?",
+   "options": [
+    "The first day",
+    "The seventh day, after seven marches",
+    "The tenth day",
+    "After a year"
+   ],
+   "answer": 1,
+   "reference": "Joshua 6",
+   "fact": "The people marched, shouted, and the walls crashed down — God gave the victory."
+  },
+  {
+   "question": "Who was the woman judge who led Israel with Barak?",
+   "options": [
+    "Ruth",
+    "Deborah",
+    "Esther",
+    "Hannah"
+   ],
+   "answer": 1,
+   "reference": "Judges 4",
+   "fact": "Deborah was a prophetess and judge — Israel won the battle because she trusted God."
+  },
+  {
+   "question": "How did God shrink Gideon's army before the battle with Midian?",
+   "options": [
+    "Sent half home sick",
+    "From 32,000 down to just 300",
+    "Made them sleep",
+    "Disguised them"
+   ],
+   "answer": 1,
+   "reference": "Judges 7",
+   "fact": "With 300 men and trumpets and torches, God won a huge victory so no one could boast."
+  },
+  {
+   "question": "What made Samson the strongest man in the world?",
+   "options": [
+    "Big muscles",
+    "A magic ring",
+    "God's Spirit upon him",
+    "A special sword"
+   ],
+   "answer": 2,
+   "reference": "Judges 14-16",
+   "fact": "Samson's strength came from God's Spirit, tied to his Nazirite vow to God."
+  },
+  {
+   "question": "Who left her own country to stay with her mother-in-law Naomi?",
+   "options": [
+    "Esther",
+    "Ruth",
+    "Deborah",
+    "Miriam"
+   ],
+   "answer": 1,
+   "reference": "Ruth 1:16-17",
+   "fact": "Ruth said, 'Where you go I will go' — her loyalty was rewarded by God."
+  },
+  {
+   "question": "In whose field did Ruth gather grain?",
+   "options": [
+    "Boaz",
+    "Obed",
+    "Jesse",
+    "Elimelech"
+   ],
+   "answer": 0,
+   "reference": "Ruth 2",
+   "fact": "Boaz was kind to Ruth; she later became his wife and the great-grandmother of David."
+  },
+  {
+   "question": "Who was the priest boy who heard God speaking at night in the tabernacle?",
+   "options": [
+    "Samuel",
+    "Samson",
+    "Solomon",
+    "Saul"
+   ],
+   "answer": 0,
+   "reference": "1 Samuel 3",
+   "fact": "Samuel answered, 'Speak, LORD, for your servant is listening.'"
+  },
+  {
+   "question": "Who was Israel's first king?",
+   "options": [
+    "David",
+    "Saul",
+    "Solomon",
+    "Samuel"
+   ],
+   "answer": 1,
+   "reference": "1 Samuel 10",
+   "fact": "Saul was tall and handsome — chosen and anointed by Samuel as Israel's first king."
+  },
+  {
+   "question": "Which young shepherd boy defeated the giant Goliath?",
+   "options": [
+    "Jonathan",
+    "David",
+    "Saul",
+    "Abner"
+   ],
+   "answer": 1,
+   "reference": "1 Samuel 17",
+   "fact": "David trusted God and felled Goliath with a sling and a stone."
+  },
+  {
+   "question": "What weapon did David use against Goliath?",
+   "options": [
+    "A sword",
+    "A spear",
+    "A sling and a stone",
+    "A bow and arrow"
+   ],
+   "answer": 2,
+   "reference": "1 Samuel 17:49-50",
+   "fact": "David said, 'The battle is the LORD's' — God gave him the victory."
+  },
+  {
+   "question": "Who was David's best friend who loved him like a brother?",
+   "options": [
+    "Jonathan",
+    "Joab",
+    "Abiathar",
+    "Nathan"
+   ],
+   "answer": 0,
+   "reference": "1 Samuel 18:1-4",
+   "fact": "Jonathan protected David even when his own father Saul wanted to hurt him."
+  },
+  {
+   "question": "What did David bring to Jerusalem that made him dance and celebrate?",
+   "options": [
+    "Gold from Egypt",
+    "The ark of the covenant",
+    "A new crown",
+    "Sheep and oxen"
+   ],
+   "answer": 1,
+   "reference": "2 Samuel 6",
+   "fact": "David danced before the LORD with all his might as the ark came into the city."
+  },
+  {
+   "question": "Which prophet rebuked King David after his sin with Bathsheba?",
+   "options": [
+    "Elijah",
+    "Nathan",
+    "Elisha",
+    "Samuel"
+   ],
+   "answer": 1,
+   "reference": "2 Samuel 12",
+   "fact": "Nathan told David a story about a little lamb — and David saw his own sin."
+  },
+  {
+   "question": "Who was the wisest king of Israel?",
+   "options": [
+    "David",
+    "Solomon",
+    "Hezekiah",
+    "Josiah"
+   ],
+   "answer": 1,
+   "reference": "1 Kings 3:12",
+   "fact": "When God offered Solomon anything, he asked for wisdom — God gave him that and more."
+  },
+  {
+   "question": "What did two mothers argue about before King Solomon?",
+   "options": [
+    "A house",
+    "A baby",
+    "A well",
+    "A field"
+   ],
+   "answer": 1,
+   "reference": "1 Kings 3:16-28",
+   "fact": "Solomon's wise test showed who the real mother was, and Israel saw God's wisdom in him."
+  },
+  {
+   "question": "Who built the beautiful temple of the LORD in Jerusalem?",
+   "options": [
+    "David",
+    "Solomon",
+    "Nehemiah",
+    "Zerubbabel"
+   ],
+   "answer": 1,
+   "reference": "1 Kings 6",
+   "fact": "Solomon built the temple with cedar, gold, and care — God's glory filled it."
+  },
+  {
+   "question": "Which prophet was fed by ravens beside a brook?",
+   "options": [
+    "Elisha",
+    "Elijah",
+    "Jeremiah",
+    "Isaiah"
+   ],
+   "answer": 1,
+   "reference": "1 Kings 17:4-6",
+   "fact": "Elijah trusted God, and ravens brought him bread and meat every morning and evening."
+  },
+  {
+   "question": "On Mount Carmel, what did God send down from heaven to Elijah's sacrifice?",
+   "options": [
+    "Rain",
+    "Fire",
+    "Snow",
+    "Wind"
+   ],
+   "answer": 1,
+   "reference": "1 Kings 18:38",
+   "fact": "God answered with fire — all the people cried, 'The LORD, He is God!'"
+  },
+  {
+   "question": "How did Elijah leave this world?",
+   "options": [
+    "He died quietly",
+    "A whirlwind took him to heaven in a chariot of fire",
+    "He was shipwrecked",
+    "He became a king"
+   ],
+   "answer": 1,
+   "reference": "2 Kings 2:11",
+   "fact": "A chariot of fire appeared and Elijah went to heaven in a whirlwind — he never died!"
+  },
+  {
+   "question": "Who received Elijah's mantle and a double portion of his spirit?",
+   "options": [
+    "Elisha",
+    "Obadiah",
+    "Micaiah",
+    "Jonah"
+   ],
+   "answer": 0,
+   "reference": "2 Kings 2:9-15",
+   "fact": "Elisha asked for a double portion and performed even more miracles than Elijah."
+  },
+  {
+   "question": "Which captain was healed of leprosy after dipping seven times in the Jordan?",
+   "options": [
+    "Naaman",
+    "Cornelius",
+    "Sennacherib",
+    "Jehu"
+   ],
+   "answer": 0,
+   "reference": "2 Kings 5:14",
+   "fact": "Naaman's skin became clean like a little child's — and he worshipped the true God."
+  },
+  {
+   "question": "What did Elisha make float on the water so a lost axe head could be found?",
+   "options": [
+    "A boat",
+    "A stick of wood",
+    "A rope",
+    "A leaf"
+   ],
+   "answer": 1,
+   "reference": "2 Kings 6:5-7",
+   "fact": "The iron axe head floated when the stick was thrown in — nothing is too hard for God."
+  },
+  {
+   "question": "Who was the brave queen who saved her people from Haman's evil plan?",
+   "options": [
+    "Ruth",
+    "Esther",
+    "Deborah",
+    "Mary"
+   ],
+   "answer": 1,
+   "reference": "Esther 4-8",
+   "fact": "Esther risked her life: 'If I perish, I perish.' God used her courage to save Israel."
+  },
+  {
+   "question": "Who was Esther's cousin who raised her and prayed for the Jews?",
+   "options": [
+    "Nehemiah",
+    "Mordecai",
+    "Ezra",
+    "Job"
+   ],
+   "answer": 1,
+   "reference": "Esther 2:7",
+   "fact": "Mordecai refused to bow to Haman — his faithfulness began the amazing story."
+  },
+  {
+   "question": "Which righteous man lost everything but never stopped trusting God?",
+   "options": [
+    "Job",
+    "Jonah",
+    "Joel",
+    "Joshua"
+   ],
+   "answer": 0,
+   "reference": "Job 1-2",
+   "fact": "Job said, 'The LORD gave and the LORD has taken away' — and God restored him doubly."
+  },
+  {
+   "question": "What was Jonah swallowed by on the way to Nineveh?",
+   "options": [
+    "A whale of a storm",
+    "A great fish",
+    "A crocodile",
+    "A wave"
+   ],
+   "answer": 1,
+   "reference": "Jonah 1:17",
+   "fact": "Jonah was in the belly of the great fish three days and three nights, then obeyed God."
+  },
+  {
+   "question": "Which king saw his kingdom split after Solomon — ruling only Judah?",
+   "options": [
+    "Rehoboam",
+    "Jeroboam",
+    "Ahab",
+    "Josiah"
+   ],
+   "answer": 0,
+   "reference": "1 Kings 12",
+   "fact": "Rehoboam's harsh words split the kingdom into Israel (north) and Judah (south)."
+  },
+  {
+   "question": "Which young king repaired the temple and rediscovered God's Book of the Law?",
+   "options": [
+    "Josiah",
+    "Manasseh",
+    "Ahab",
+    "Ahaz"
+   ],
+   "answer": 0,
+   "reference": "2 Kings 22",
+   "fact": "Josiah became king at eight years old and led the whole nation back to God's Word."
+  },
+  {
+   "question": "Which prophet was thrown into a pit/lions' den for praying to God?",
+   "options": [
+    "Daniel",
+    "Hosea",
+    "Amos",
+    "Micah"
+   ],
+   "answer": 0,
+   "reference": "Daniel 6",
+   "fact": "God shut the lions' mouths — even the king praised Daniel's God afterwards."
+  },
+  {
+   "question": "What happened to Shadrach, Meshach and Abednego in the fiery furnace?",
+   "options": [
+    "They burned up",
+    "They walked unharmed with a fourth figure like the Son of God",
+    "They escaped through a tunnel",
+    "The fire went out at once"
+   ],
+   "answer": 1,
+   "reference": "Daniel 3:25",
+   "fact": "The king saw four men walking in the fire — God was with them in the flames!"
+  },
+  {
+   "question": "What strange writing appeared on the wall during Belshazzar's feast?",
+   "options": [
+    "MENE, MENE, TEKEL, UPHARSIN",
+    "INRI",
+    "EMMANUEL",
+    "MARANATHA"
+   ],
+   "answer": 0,
+   "reference": "Daniel 5",
+   "fact": "God's hand wrote the warning on the wall — that very night the kingdom fell."
+  },
+  {
+   "question": "Which prophet saw dry bones come alive in a valley, picturing Israel's hope?",
+   "options": [
+    "Isaiah",
+    "Ezekiel",
+    "Hosea",
+    "Daniel"
+   ],
+   "answer": 1,
+   "reference": "Ezekiel 37",
+   "fact": "Ezekiel prophesied, breath came, and the army stood up — God can restore anything."
+  },
+  {
+   "question": "What did the sailors on Jonah's ship do when the great storm rose?",
+   "options": [
+    "They kept sailing as if nothing happened",
+    "They prayed to their gods and threw cargo overboard",
+    "They jumped off at once",
+    "They turned back to shore safely"
+   ],
+   "answer": 1,
+   "reference": "Jonah 1:5",
+   "fact": "Jonah told them, \"Throw me into the sea\" — and the sea became calm when they did."
+  },
+  {
+   "question": "Who rebuilt the walls of Jerusalem after the exile?",
+   "options": [
+    "Ezra",
+    "Nehemiah",
+    "Zerubbabel",
+    "Haggai"
+   ],
+   "answer": 1,
+   "reference": "Nehemiah 6:15",
+   "fact": "Nehemiah trusted God, organized families by sections, and finished the wall in 52 days."
+  },
+  {
+   "question": "Which scribe read God's Word aloud to the people gathered in Jerusalem?",
+   "options": [
+    "Ezra",
+    "Nehemiah",
+    "Mordecai",
+    "Malachi"
+   ],
+   "answer": 0,
+   "reference": "Nehemiah 8",
+   "fact": "Ezra read from morning till midday and the people said 'Amen!' — a great Bible revival."
+  },
+  {
+   "question": "Which prophet was taken up to heaven in visions and saw God's throne?",
+   "options": [
+    "Ezekiel",
+    "Isaiah",
+    "Amos",
+    "Habakkuk"
+   ],
+   "answer": 1,
+   "reference": "Isaiah 6:1",
+   "fact": "Isaiah saw the LORD high and lifted up and said, 'Send me!'"
+  },
+  {
+   "question": "Which prophet prophesied that a virgin would have a son called Immanuel?",
+   "options": [
+    "Isaiah",
+    "Jeremiah",
+    "Hosea",
+    "Zephaniah"
+   ],
+   "answer": 0,
+   "reference": "Isaiah 7:14",
+   "fact": "'Immanuel' means God with us — fulfilled in the birth of Jesus."
+  },
+  {
+   "question": "Where was Jesus born?",
+   "options": [
+    "Nazareth",
+    "Bethlehem",
+    "Jerusalem",
+    "Capernaum"
+   ],
+   "answer": 1,
+   "reference": "Luke 2:4-7",
+   "fact": "Jesus was born in Bethlehem, the city of David, just as the prophet said."
+  },
+  {
+   "question": "Who visited baby Jesus guided by a special star?",
+   "options": [
+    "Shepherds",
+    "Wise men from the East",
+    "Roman soldiers",
+    "Fishermen"
+   ],
+   "answer": 1,
+   "reference": "Matthew 2:1-2",
+   "fact": "The wise men followed the star and brought gold, frankincense and myrrh."
+  },
+  {
+   "question": "In which temple did twelve-year-old Jesus amaze the teachers?",
+   "options": [
+    "The temple in Jerusalem",
+    "The temple in Bethel",
+    "The tabernacle",
+    "The temple at Samaria"
+   ],
+   "answer": 0,
+   "reference": "Luke 2:41-52",
+   "fact": "Jesus said, 'I must be about my Father's business' — He grew in wisdom and favour."
+  },
+  {
+   "question": "Who baptized Jesus in the Jordan River?",
+   "options": [
+    "Peter",
+    "John the Baptist",
+    "Andrew",
+    "Philip"
+   ],
+   "answer": 1,
+   "reference": "Matthew 3:13-17",
+   "fact": "When Jesus was baptized, the Holy Spirit came like a dove and God spoke from heaven."
+  },
+  {
+   "question": "How long did Jesus fast in the wilderness before His temptation?",
+   "options": [
+    "7 days",
+    "21 days",
+    "40 days and 40 nights",
+    "3 days"
+   ],
+   "answer": 2,
+   "reference": "Matthew 4:1-2",
+   "fact": "Jesus answered every temptation with 'It is written' — God's Word is our weapon too."
+  },
+  {
+   "question": "Where did Jesus perform His first miracle?",
+   "options": [
+    "A wedding in Cana",
+    "A funeral in Bethany",
+    "The temple",
+    "A boat on the lake"
+   ],
+   "answer": 0,
+   "reference": "John 2:1-11",
+   "fact": "Jesus turned about 120-180 gallons of water into the best wine at Cana's wedding."
+  },
+  {
+   "question": "What was Jesus' first miracle?",
+   "options": [
+    "Healing a blind man",
+    "Turning water into wine",
+    "Walking on water",
+    "Feeding 5,000"
+   ],
+   "answer": 1,
+   "reference": "John 2:11",
+   "fact": "This beginning of signs showed His glory, and His disciples believed in Him."
+  },
+  {
+   "question": "Which religious leader came to Jesus at night to ask about being born again?",
+   "options": [
+    "Nicodemus",
+    "Caiaphas",
+    "Pilate",
+    "Herod"
+   ],
+   "answer": 0,
+   "reference": "John 3:1-5",
+   "fact": "Jesus told him: unless a person is born again, he cannot see the kingdom of God."
+  },
+  {
+   "question": "What did Jesus do to the storm on the Sea of Galilee?",
+   "options": [
+    "Sailed around it",
+    "Said 'Peace, be still' and it stopped",
+    "Prayed for rain",
+    "Waited for the wind"
+   ],
+   "answer": 1,
+   "reference": "Mark 4:39",
+   "fact": "Even the wind and waves obey Jesus — the disciples were amazed: 'Who is this?'"
+  },
+  {
+   "question": "How many loaves did the boy offer that Jesus used to feed 5,000?",
+   "options": [
+    "2 fish and 5 loaves of bread",
+    "7 loaves",
+    "12 loaves",
+    "1 loaf"
+   ],
+   "answer": 0,
+   "reference": "John 6:9",
+   "fact": "Jesus gave thanks, broke the bread, and everyone ate until full — twelve baskets left over!"
+  },
+  {
+   "question": "Who walked on water toward Jesus but began to sink when he looked at the wind?",
+   "options": [
+    "James",
+    "John",
+    "Peter",
+    "Andrew"
+   ],
+   "answer": 2,
+   "reference": "Matthew 14:29-30",
+   "fact": "Peter cried 'Lord, save me!' and Jesus caught him at once."
+  },
+  {
+   "question": "Which man lowered through a roof was healed by Jesus?",
+   "options": [
+    "A paralyzed man",
+    "A blind man",
+    "A deaf man",
+    "A leper"
+   ],
+   "answer": 0,
+   "reference": "Mark 2:1-12",
+   "fact": "Four friends dug through the roof because they believed — Jesus saw their faith!"
+  },
+  {
+   "question": "Who did Jesus raise from the dead in Bethany after four days?",
+   "options": [
+    "Jairus",
+    "Lazarus",
+    "Malchus",
+    "Simon"
+   ],
+   "answer": 1,
+   "reference": "John 11:43-44",
+   "fact": "Jesus said, 'Lazarus, come forth!' — and the dead man walked out of the tomb."
+  },
+  {
+   "question": "Which tax collector climbed a sycamore tree to see Jesus?",
+   "options": [
+    "Matthew",
+    "Zacchaeus",
+    "Bartholomew",
+    "Thaddeus"
+   ],
+   "answer": 1,
+   "reference": "Luke 19:1-10",
+   "fact": "Jesus went to Zacchaeus' house, and the little tax collector gave back what he had cheated."
+  },
+  {
+   "question": "Whose daughter did Jesus raise saying 'Talitha koum' (little girl, arise)?",
+   "options": [
+    "Jairus' daughter",
+    "The widow of Nain's son",
+    "Martha",
+    "Anna"
+   ],
+   "answer": 0,
+   "reference": "Mark 5:41-42",
+   "fact": "Jairus believed even when news came that his daughter had died."
+  },
+  {
+   "question": "Which blind beggar shouted 'Son of David, have mercy on me!' and received sight?",
+   "options": [
+    "Bartimaeus",
+    "Malchus",
+    "Lazarus",
+    "Cornelius"
+   ],
+   "answer": 0,
+   "reference": "Mark 10:46-52",
+   "fact": "Though the crowd told him to be quiet, Bartimaeus shouted louder — and Jesus stopped."
+  },
+  {
+   "question": "What did Jesus do at the Last Supper to show true greatness?",
+   "options": [
+    "Gave a speech",
+    "Washed the disciples' feet",
+    "Sat at the best seat",
+    "Sent for servants"
+   ],
+   "answer": 1,
+   "reference": "John 13:4-5",
+   "fact": "The King of kings washed feet like a servant — love serves others."
+  },
+  {
+   "question": "On which mount was Jesus transfigured with shining glory, seen by Peter, James and John?",
+   "options": [
+    "Mount Sinai",
+    "A high mountain (the Mount of Transfiguration)",
+    "Mount Carmel",
+    "Mount Nebo"
+   ],
+   "answer": 1,
+   "reference": "Matthew 17:1-3",
+   "fact": "Jesus' face shone like the sun, and Moses and Elijah talked with Him."
+  },
+  {
+   "question": "What did the crowd wave and lay before Jesus at the triumphal entry?",
+   "options": [
+    "Coins and gold",
+    "Palm branches and cloaks",
+    "Flowers",
+    "Banners of Rome"
+   ],
+   "answer": 1,
+   "reference": "John 12:12-13",
+   "fact": "'Hosanna! Blessed is He who comes in the name of the LORD!' — Palm Sunday."
+  },
+  {
+   "question": "Where did Jesus pray in agony before His arrest?",
+   "options": [
+    "The Garden of Gethsemane",
+    "The temple courts",
+    "Bethany",
+    "Mount Zion"
+   ],
+   "answer": 0,
+   "reference": "Matthew 26:36",
+   "fact": "Jesus prayed, 'Not my will, but Yours be done' — the greatest surrender ever."
+  },
+  {
+   "question": "Who denied Jesus three times before the rooster crowed?",
+   "options": [
+    "Judas",
+    "Peter",
+    "Thomas",
+    "John"
+   ],
+   "answer": 1,
+   "reference": "Luke 22:54-62",
+   "fact": "Peter wept bitterly — but Jesus restored him later: 'Feed my sheep.'"
+  },
+  {
+   "question": "Which disciple doubted until he saw Jesus' wounds?",
+   "options": [
+    "Thomas",
+    "Philip",
+    "Matthew",
+    "James"
+   ],
+   "answer": 0,
+   "reference": "John 20:24-29",
+   "fact": "Thomas then declared, 'My Lord and my God!' — Jesus said, 'Blessed are those who believe without seeing.'"
+  },
+  {
+   "question": "What was the name of the place where Jesus was crucified?",
+   "options": [
+    "Gethsemane",
+    "Golgotha",
+    "Bethel",
+    "Emmaus"
+   ],
+   "answer": 1,
+   "reference": "John 19:17",
+   "fact": "Golgotha means 'the place of the skull' — where Jesus gave His life for us."
+  },
+  {
+   "question": "Who helped carry Jesus' cross on the way to Golgotha?",
+   "options": [
+    "Simon of Cyrene",
+    "Joseph of Arimathea",
+    "Nicodemus",
+    "Barabbas"
+   ],
+   "answer": 0,
+   "reference": "Matthew 27:32",
+   "fact": "Simon was forced to carry the cross — a reminder that following Jesus means carrying it with Him."
+  },
+  {
+   "question": "Which secret disciple laid Jesus' body in his own new tomb?",
+   "options": [
+    "Joseph of Arimathea",
+    "Peter",
+    "John the Baptist",
+    "Lazarus"
+   ],
+   "answer": 0,
+   "reference": "Matthew 27:57-60",
+   "fact": "A rich man's tomb, just as Isaiah prophesied centuries earlier."
+  },
+  {
+   "question": "On which day did Jesus rise from the dead?",
+   "options": [
+    "The third day",
+    "The seventh day",
+    "The next day",
+    "After 40 days"
+   ],
+   "answer": 0,
+   "reference": "Matthew 28:1-6",
+   "fact": "'He is not here; He is risen!' — the greatest news in all the world."
+  },
+  {
+   "question": "On the road to which village did the risen Jesus walk with two disciples who didn't recognize Him?",
+   "options": [
+    "Emmaus",
+    "Bethany",
+    "Jericho",
+    "Nazareth"
+   ],
+   "answer": 0,
+   "reference": "Luke 24:13-31",
+   "fact": "Their hearts burned as He explained the Scriptures — He was known in the breaking of bread."
+  },
+  {
+   "question": "How did Jesus leave His disciples at the ascension?",
+   "options": [
+    "He vanished in a crowd",
+    "He was taken up into a cloud",
+    "He sailed away",
+    "He walked to Bethel"
+   ],
+   "answer": 1,
+   "reference": "Acts 1:9",
+   "fact": "A cloud hid Him as He went up — and He promised to come again the same way!"
+  },
+  {
+   "question": "What great command did Jesus give before He ascended?",
+   "options": [
+    "Build big churches",
+    "Go and make disciples of all nations",
+    "Stay in Jerusalem forever",
+    "Collect taxes"
+   ],
+   "answer": 1,
+   "reference": "Matthew 28:19",
+   "fact": "The Great Commission is for every follower of Jesus — even children can share Him!"
+  },
+  {
+   "question": "Who was filled with the Holy Spirit at Pentecost in Jerusalem?",
+   "options": [
+    "Only the 12 apostles",
+    "About 120 believers gathered in one place",
+    "The whole city",
+    "The Roman guards"
+   ],
+   "answer": 1,
+   "reference": "Acts 2:1-4",
+   "fact": "Tongues of fire rested on them and they spoke in other languages — the Church was born!"
+  },
+  {
+   "question": "Which healed beggar walked and jumped, praising God at the temple gate?",
+   "options": [
+    "Lazarus",
+    "The man at the Beautiful Gate",
+    "Bartimaeus",
+    "Malchus"
+   ],
+   "answer": 1,
+   "reference": "Acts 3:2-8",
+   "fact": "Peter said, 'Silver and gold have I none; in the name of Jesus, walk!'"
+  },
+  {
+   "question": "Who was the first Christian martyr, stoned while praying for his enemies?",
+   "options": [
+    "James",
+    "Stephen",
+    "Peter",
+    "Philip"
+   ],
+   "answer": 1,
+   "reference": "Acts 7:59-60",
+   "fact": "Stephen forgave like Jesus: 'Lord, do not hold this sin against them.'"
+  },
+  {
+   "question": "Which evangelist explained Isaiah to the Ethiopian official on the desert road?",
+   "options": [
+    "Peter",
+    "Philip",
+    "Paul",
+    "Barnabas"
+   ],
+   "answer": 1,
+   "reference": "Acts 8:26-39",
+   "fact": "The official believed and was baptized — the gospel was spreading to Africa!"
+  },
+  {
+   "question": "What bright event stopped Saul (Paul) on the road to Damascus?",
+   "options": [
+    "A storm",
+    "A light from heaven and Jesus' voice",
+    "An earthquake",
+    "A crowd"
+   ],
+   "answer": 1,
+   "reference": "Acts 9:3-6",
+   "fact": "'Saul, Saul, why do you persecute me?' — the church's greatest enemy became its greatest missionary."
+  },
+  {
+   "question": "Who was the tentmaker missionary who wrote many letters of the New Testament?",
+   "options": [
+    "Peter",
+    "Paul",
+    "John",
+    "Luke"
+   ],
+   "answer": 1,
+   "reference": "Acts 18:3",
+   "fact": "Paul made tents to pay his way and preached wherever he went."
+  },
+  {
+   "question": "Who was raised from the dead by Peter in Joppa?",
+   "options": [
+    "Dorcas (Tabitha)",
+    "Lydia",
+    "Priscilla",
+    "Mary Magdalene"
+   ],
+   "answer": 0,
+   "reference": "Acts 9:36-42",
+   "fact": "Dorcas was full of good works — the widows showed Peter the clothes she had made."
+  },
+  {
+   "question": "Which Roman centurion received the Holy Spirit, showing God accepts everyone who believes?",
+   "options": [
+    "Cornelius",
+    "Pilate",
+    "Julius",
+    "Claudius"
+   ],
+   "answer": 0,
+   "reference": "Acts 10",
+   "fact": "Peter learned: 'God shows no favouritism' — the door opened for the whole world."
+  },
+  {
+   "question": "Where were believers in Jesus first called 'Christians'?",
+   "options": [
+    "Jerusalem",
+    "Antioch",
+    "Rome",
+    "Corinth"
+   ],
+   "answer": 1,
+   "reference": "Acts 11:26",
+   "fact": "The name means 'belonging to Christ' — and it began as a nickname in Antioch!"
+  },
+  {
+   "question": "Which prisoner was freed at night by an angel while the church prayed?",
+   "options": [
+    "Paul in Athens",
+    "Peter in Jerusalem",
+    "Silas in Philippi",
+    "John in Ephesus"
+   ],
+   "answer": 1,
+   "reference": "Acts 12:5-10",
+   "fact": "The iron gate opened by itself — prayer changes things!"
+  },
+  {
+   "question": "What did Paul and Silas do when they were chained in prison in Philippi?",
+   "options": [
+    "Cried all night",
+    "Prayed and sang hymns to God",
+    "Escaped at once",
+    "Blamed God"
+   ],
+   "answer": 1,
+   "reference": "Acts 16:25",
+   "fact": "God sent an earthquake, doors flew open — and the jailer and his whole family believed!"
+  },
+  {
+   "question": "In which city did Paul preach about the 'unknown God' at the Areopagus?",
+   "options": [
+    "Corinth",
+    "Athens",
+    "Ephesus",
+    "Colossae"
+   ],
+   "answer": 1,
+   "reference": "Acts 17:22-31",
+   "fact": "Paul turned an altar to an unknown God into a chance to preach the truth."
+  },
+  {
+   "question": "Which young pastor did Paul encourage with \"Let no one look down on your youth\"?",
+   "options": [
+    "Timothy",
+    "Titus",
+    "Silas",
+    "Mark"
+   ],
+   "answer": 0,
+   "reference": "1 Timothy 4:12",
+   "fact": "Timothy was young, yet Paul said: be an example in speech, conduct, love, faith and purity."
+  },
+  {
+   "question": "Which seller of purple cloth believed Paul's message in Philippi?",
+   "options": [
+    "Lydia",
+    "Damaris",
+    "Phoebe",
+    "Junia"
+   ],
+   "answer": 0,
+   "reference": "Acts 16:14",
+   "fact": "The Lord opened Lydia's heart; her home became a base for the gospel."
+  },
+  {
+   "question": "How many pieces of the armour of God does Ephesians list?",
+   "options": [
+    "Five",
+    "Six",
+    "Seven",
+    "Ten"
+   ],
+   "answer": 1,
+   "reference": "Ephesians 6:10-18",
+   "fact": "Truth, righteousness, peace, faith, salvation, and the Word of God — plus prayer!"
+  },
+  {
+   "question": "What does the fruit of the Spirit include as its first item?",
+   "options": [
+    "Joy",
+    "Love",
+    "Peace",
+    "Patience"
+   ],
+   "answer": 1,
+   "reference": "Galatians 5:22-23",
+   "fact": "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
+  },
+  {
+   "question": "What does the book of James compare faith without works to?",
+   "options": [
+    "A lamp without oil",
+    "A body without a spirit",
+    "Salt without taste",
+    "A house on sand"
+   ],
+   "answer": 1,
+   "reference": "James 2:26",
+   "fact": "Faith without works is dead — real faith always shows itself in action."
+  },
+  {
+   "question": "Which verse teaches that we can do all things through Christ?",
+   "options": [
+    "Philippians 4:13",
+    "John 3:16",
+    "Psalm 23:1",
+    "Romans 8:28"
+   ],
+   "answer": 0,
+   "reference": "Philippians 4:13",
+   "fact": "Paul wrote it from prison — contentment and strength come from Christ, not circumstances."
+  },
+  {
+   "question": "What does Romans 8:28 promise to those who love God?",
+   "options": [
+    "No troubles ever",
+    "All things work together for good",
+    "Riches and health",
+    "Instant answers"
+   ],
+   "answer": 1,
+   "reference": "Romans 8:28",
+   "fact": "God weaves every thread — even hard ones — into good for those who love Him."
+  },
+  {
+   "question": "Which two letters did John write about walking in light and love?",
+   "options": [
+    "1 & 2 John",
+    "James & Jude",
+    "1 & 2 Peter",
+    "Philemon & Titus"
+   ],
+   "answer": 0,
+   "reference": "1 John 1:5-7",
+   "fact": "'God is light; in Him there is no darkness at all.'"
+  },
+  {
+   "question": "What does 1 Corinthians 13 say remains when everything else fades?",
+   "options": [
+    "Faith, hope and love",
+    "Peace and joy",
+    "Wisdom and strength",
+    "Prophecy and tongues"
+   ],
+   "answer": 0,
+   "reference": "1 Corinthians 13:13",
+   "fact": "And the greatest of these is love — it never fails."
+  },
+  {
+   "question": "What did Jesus say is the greatest commandment of all?",
+   "options": [
+    "Give to the poor",
+    "Love the Lord your God with all your heart",
+    "Keep the Sabbath",
+    "Travel and preach"
+   ],
+   "answer": 1,
+   "reference": "Matthew 22:37-38",
+   "fact": "And the second is like it: love your neighbour as yourself."
+  },
+  {
+   "question": "Which book tells of God's endless love shown through Jesus, beginning 'In the beginning was the Word'?",
+   "options": [
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John"
+   ],
+   "answer": 3,
+   "reference": "John 1:1",
+   "fact": "'The Word became flesh and made His dwelling among us.'"
+  },
+  {
+   "question": "What did Peter write about the devil in his first letter?",
+   "options": [
+    "He is not real",
+    "He prowls like a roaring lion — resist him, standing firm in faith",
+    "He cannot be resisted",
+    "He only attacks pastors"
+   ],
+   "answer": 1,
+   "reference": "1 Peter 5:8-9",
+   "fact": "We don't fear him — we resist him, because greater is He who is in us!"
+  },
+  {
+   "question": "Which short letter asks forgiveness for a runaway servant who became a believer?",
+   "options": [
+    "Jude",
+    "Philemon",
+    "Titus",
+    "3 John"
+   ],
+   "answer": 1,
+   "reference": "Philemon",
+   "fact": "Paul asked Philemon to receive Onesimus 'no longer as a slave, but as a dear brother.'"
+  },
+  {
+   "question": "What does Hebrews say faith is?",
+   "options": [
+    "Wishing really hard",
+    "Confidence in what we hope for and assurance about what we do not see",
+    "A feeling",
+    "Following rules"
+   ],
+   "answer": 1,
+   "reference": "Hebrews 11:1",
+   "fact": "Chapter 11 lists hero after hero who pleased God by faith."
+  },
+  {
+   "question": "What promise does Revelation give about God and His people?",
+   "options": [
+    "He will wipe away every tear — no more death or crying",
+    "Life will be easier",
+    "Everyone will be rich",
+    "Jerusalem will grow"
+   ],
+   "answer": 0,
+   "reference": "Revelation 21:4",
+   "fact": "God Himself will dwell with His people — the story of the Bible ends in His presence."
+  },
+  {
+   "question": "In Psalm 23, what does the psalmist say he shall not want because?",
+   "options": [
+    "He is rich",
+    "The LORD is his shepherd",
+    "He has sheep",
+    "He lives in Jerusalem"
+   ],
+   "answer": 1,
+   "reference": "Psalm 23:1",
+   "fact": "'The LORD is my shepherd; I shall not want' — God cares for us like a shepherd."
+  },
+  {
+   "question": "What does Psalm 119:105 call God's Word?",
+   "options": [
+    "A hammer",
+    "A lamp to my feet and a light to my path",
+    "A sword",
+    "A river"
+   ],
+   "answer": 1,
+   "reference": "Psalm 119:105",
+   "fact": "God's Word shows us where to step, one step at a time."
+  },
+  {
+   "question": "What should we do with God's Word according to Psalm 119:11?",
+   "options": [
+    "Read it once a year",
+    "Hide it in our hearts so we won't sin against God",
+    "Only listen to it",
+    "Keep it in church"
+   ],
+   "answer": 1,
+   "reference": "Psalm 119:11",
+   "fact": "Memorizing Scripture helps us choose right when we're tempted."
+  }
+ ]
 }

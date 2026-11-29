@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cc3-sunday",
+    "title": "Sunday Service — full house",
+    "category": "Services",
+    "url": "/assets/images/cc3/service-congregation.webp",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "service"
+  },
+  {
+    "id": "cc3-chairs",
+    "title": "Ready for service — Main Auditorium",
+    "category": "Services",
+    "url": "/assets/images/cc3/service-chairs.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "service"
+  },
+  {
+    "id": "cc3-reachout",
+    "title": "ReachOut World — Rhapsody distribution",
+    "category": "Outreach",
+    "url": "/assets/images/cc3/reachout-world.webp",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "service"
+  },
+  {
+    "id": "cc3-prayer",
+    "title": "Prayer & Prophecy Service",
+    "category": "Services",
+    "url": "/assets/images/cc3/prayer-request.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "service"
+  },
+  {
+    "id": "cc3-teens-outreach",
+    "title": "Teens outreach",
+    "category": "Teens",
+    "url": "/assets/images/cc3/teens/teens-outreach.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  },
+  {
+    "id": "cc3-teens-worship",
+    "title": "Teens ICLC worship",
+    "category": "Teens",
+    "url": "/assets/images/cc3/teens/teens-iclc-worship.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  },
+  {
+    "id": "cc3-teens-group",
+    "title": "Teens group photo",
+    "category": "Teens",
+    "url": "/assets/images/cc3/teens/teens-group.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  },
+  {
+    "id": "cc3-youth-arena",
+    "title": "Youth Arena Crusade",
+    "category": "Youth",
+    "url": "/assets/images/cc3/youth/youth-arena-crusade.webp",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  },
+  {
+    "id": "cc3-youth-auditorium",
+    "title": "Youth Zone 3 Auditorium",
+    "category": "Youth",
+    "url": "/assets/images/cc3/youth/youth-zone3-auditorium.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  },
+  {
+    "id": "cc3-youth-choir",
+    "title": "Youth choir",
+    "category": "Youth",
+    "url": "/assets/images/cc3/youth/youth-choir.jpg",
+    "source": "https://web.facebook.com/cc3phzone3",
+    "sourceType": "local",
+    "type": "cover"
+  }
+]

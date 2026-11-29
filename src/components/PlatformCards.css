@@ -1,0 +1,176 @@
+/* LoveWorld platform cards — static, light; hover only on hover-capable devices */
+
+.pl-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(14, 27, 51, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #0e1b33;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pl-card:hover {
+  border-color: #c6a04a;
+  box-shadow: 0 10px 24px -14px rgba(14, 27, 51, 0.35);
+  transform: translateY(-2px);
+}
+
+.pl-card--featured {
+  border-color: #c6a04a;
+  box-shadow: 0 8px 20px -14px rgba(198, 160, 74, 0.55);
+}
+
+.pl-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pl-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eaf0f7;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Big artwork zone — full card width, logo displayed large (was a 38px thumbnail) */
+.pl-card__media {
+  height: 132px;
+  background: #fff;
+  border-bottom: 1px solid rgba(14, 27, 51, 0.07);
+  display: grid;
+  place-items: center;
+  padding: 14px 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pl-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0; /* grid items otherwise refuse to shrink below intrinsic size */
+  min-width: 0;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  transition: transform 0.25s ease;
+}
+
+.pl-card:hover .pl-card__img {
+  transform: scale(1.04);
+}
+
+.pl-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.pl-card__name {
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  flex: 1;
+}
+
+.pl-card__badge {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: #0e1b33;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pl-card__badge--live {
+  /* contrast: white text needs ≥4.5 — raw vermilion is 3.6 */
+  background: #b02c12;
+}
+
+.pl-card__badge--partner,
+.pl-card__badge--conference {
+  background: #c6a04a;
+  color: #0e1b33;
+}
+
+.pl-card__badge--free-app,
+.pl-card__badge--global {
+  background: #eaf0f7;
+  color: #0e1b33;
+}
+
+.pl-card__blurb {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #64748b;
+  flex: 1;
+}
+
+.pl-card__cta {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0e1b33;
+  border-bottom: 1.5px solid #c6a04a;
+  align-self: flex-start;
+  padding-bottom: 1px;
+}
+
+/* chip row (footer) */
+.pl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.pl-chip img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.pl-chip:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pl-card,
+  .pl-chip {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .pl-card:hover {
+    transform: none;
+  }
+}

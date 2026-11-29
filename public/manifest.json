@@ -1,0 +1,47 @@
+{
+  "name": "Christ Embassy Central Church 3",
+  "short_name": "CE Central 3",
+  "description": "God's Word. God's Presence. A Life of Impact. \u2014 Port Harcourt Zone 3",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF5",
+  "theme_color": "#10172B",
+  "icons": [
+    {
+      "src": "/assets/images/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan Your Visit",
+      "url": "/new-here"
+    },
+    {
+      "name": "Watch Live",
+      "url": "/online"
+    },
+    {
+      "name": "Cell Finder",
+      "url": "/cells"
+    },
+    {
+      "name": "Children Church",
+      "url": "/kids"
+    }
+  ]
+}

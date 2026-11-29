@@ -1,0 +1,102 @@
+{
+  "source": "Foundation School examinations — Section C (Examination Questions, 40% weight), per the Foundation School Manual",
+  "passRule": "Below 50% → retake classes, withdrawn from impending graduation. 50–99% → makeup class before graduation day.",
+  "quizzes": [
+    {
+      "moduleSlug": "new-creature",
+      "class": 1,
+      "title": "Class 1 Examination — The New Creature",
+      "questions": [
+        { "q": "What are the three things you received when you believed in Jesus and received Him as Lord?", "options": ["Eternal life, righteousness, fellowship with God", "Wealth, health, fame", "Talents, gifts, abilities", "Angels, visions, dreams"], "answer": 0, "ref": "1 Jn 5:11-12; Rom 5:18-19; 1 Jn 1:3" },
+        { "q": "According to 2 Corinthians 5:17, the New Creature is…", "options": ["A reformed version of the old man", "A new species without a past", "A forgiven sinner who will still sin", "An improved old creature"], "answer": 1, "ref": "2 Cor 5:17" },
+        { "q": "What are the two proofs of the certainty of your salvation?", "options": ["Feelings and dreams", "Church membership and tithing", "The Word of God and the witness of the Holy Spirit in our hearts", "Good works and prosperity"], "answer": 2, "ref": "Rom 10:9-10; Rom 8:16" },
+        { "q": "Salvation is received by…", "options": ["Works and sacrifice", "Grace through faith and confession", "Water only", "Church attendance"], "answer": 1, "ref": "Eph 2:8; Rom 10:9-10" },
+        { "q": "Failure and sickness are not of God, therefore the New Creature should…", "options": ["Accept them patiently", "Only accept the things that are of God — all good and perfect things", "Ignore both completely", "Pray only when convenient"], "answer": 1, "ref": "James 1:17" }
+      ]
+    },
+    {
+      "moduleSlug": "holy-spirit",
+      "class": 2,
+      "title": "Class 2 Examination — The Holy Spirit",
+      "questions": [
+        { "q": "Is the Ministry of the Holy Spirit optional for a successful Christian life?", "options": ["Yes — it is for ministers only", "No — it is not possible to live a successful Christian life without the Holy Spirit", "Yes — only for pastors", "It depends on the church"], "answer": 1, "ref": "Luke 24:49; Acts 2:1-4" },
+        { "q": "Before ascending, Jesus instructed the disciples to…", "options": ["Travel to Rome", "Tarry until they were endued with power from on high", "Fast for 40 days", "Write the Gospels"], "answer": 1, "ref": "Luke 24:49" },
+        { "q": "The Holy Spirit is…", "options": ["A force or wind", "The third Person of the Godhead who teaches, comforts and leads", "An angel", "A symbol of power"], "answer": 1, "ref": "John 14:17, 26; John 16:13" },
+        { "q": "Speaking in tongues…", "options": ["Has ceased today", "Edifies you and lets you speak mysteries to God", "Is only for apostles", "Is a sign of pride"], "answer": 1, "ref": "1 Cor 14:2-4; Jude 20" },
+        { "q": "One way to receive the Holy Spirit is to…", "options": ["Wait for a feeling", "Ask the Father, who gives the Holy Spirit to them that ask him", "Earn it by works", "Ignore it"], "answer": 1, "ref": "Luke 11:13; Acts 2:17; Acts 5:32; Gal 3:14" }
+      ]
+    },
+    {
+      "moduleSlug": "christian-doctrines",
+      "class": 3,
+      "title": "Class 3 Examination — Christian Doctrines",
+      "questions": [
+        { "q": "Where do Christian doctrines come from?", "options": ["Human beliefs and cultures", "The Scriptures — they are of God", "Traditions of elders", "Popular opinion"], "answer": 1, "ref": "Class 3; Heb 6:1-2" },
+        { "q": "Righteousness is…", "options": ["Good behaviour", "The nature of God imparted to your spirit at the new birth", "A feeling of innocence", "Church rites"], "answer": 1, "ref": "2 Cor 5:21; Rom 5:19" },
+        { "q": "Hebrews 6:1-2 lists which foundational doctrines?", "options": ["Repentance, faith, baptisms, laying on of hands, resurrection, eternal judgment", "Tithing, offering, giving, fasting", "Worship, praise, thanksgiving", "Marriage, work, business"], "answer": 0, "ref": "Heb 6:1-2" },
+        { "q": "Christian judgment (Romans 14:10; 1 Cor 3:11-16) is a judgment…", "options": ["For condemnation", "For reward", "For punishment", "For excommunication"], "answer": 1, "ref": "Rom 14:10; 1 Cor 3:11-16" },
+        { "q": "Deliverance, according to Colossians 1:12-13, means…", "options": ["He has delivered us from the power of darkness and translated us into the kingdom of His dear Son", "We still live under darkness", "Deliverance is impossible", "Only pastors can be delivered"], "answer": 0, "ref": "Col 1:12-13" }
+      ]
+    },
+    {
+      "moduleSlug": "evangelism-soulwinning",
+      "class": "4a",
+      "title": "Class 4a Examination — Evangelism & Soulwinning",
+      "questions": [
+        { "q": "When God saves you…", "options": ["Your work is finished", "He makes you His partner in saving others — the ministry of reconciliation", "You should wait to be sent", "Only ministers evangelise"], "answer": 1, "ref": "2 Cor 5:17-18" },
+        { "q": "The Great Commission “Go ye into all the world” is given to…", "options": ["Pastors only", "Evangelists only", "Every believer", "Missionaries abroad only"], "answer": 2, "ref": "Mark 16:15" },
+        { "q": "“They that turn many to righteousness…”", "options": ["shall be famous", "shall shine as the stars for ever and ever", "shall be wealthy", "shall rest from labour"], "answer": 1, "ref": "Daniel 12:3" },
+        { "q": "Which tool is prescribed as the everyday evangel tool?", "options": ["Rhapsody of Realities", "Newspapers", "Billboards only", "Concerts only"], "answer": 0, "ref": "Class 4a; Join This Chariot" },
+        { "q": "After winning a soul you should…", "options": ["Forget about them", "Record and follow them up (e.g. with SoulTracker), bring them to church and Foundation School", "Pray once and move on", "Wait for them to visit"], "answer": 1, "ref": "Class 4a — SoulTracker tutorial" }
+      ]
+    },
+    {
+      "moduleSlug": "cell-ministry",
+      "class": "4b",
+      "title": "Class 4b Examination — Introduction to Cell Ministry",
+      "questions": [
+        { "q": "The Cell Ministry ensures…", "options": ["Only leaders are cared for", "No member is left behind in the Church", "Meetings replace church", "Nothing important"], "answer": 1, "ref": "Class 4b" },
+        { "q": "How often does every Cell meet?", "options": ["Once a month", "Once a week", "Twice a year", "Daily at midnight"], "answer": 1, "ref": "Acts 2:46; Class 4b" },
+        { "q": "Participation in the Cell Ministry is…", "options": ["Optional for growth", "A prerequisite for a life of growth and service", "For new members only", "Discouraged"], "answer": 1, "ref": "Class 4b" },
+        { "q": "The Cell produces continuous growth through…", "options": ["Advertising", "Multiplication", "Migration", "Merging"], "answer": 1, "ref": "Class 4b" },
+        { "q": "The first New Testament pattern of house-to-house fellowship is seen in…", "options": ["Acts 2:46-47", "Genesis 1", "Matthew 5", "Revelation 21"], "answer": 0, "ref": "Acts 2:46-47" }
+      ]
+    },
+    {
+      "moduleSlug": "character-prosperity",
+      "class": 5,
+      "title": "Class 5 Examination — Christian Character and Prosperity",
+      "questions": [
+        { "q": "Building Christian character begins with…", "options": ["Renewing your mind with the Word (Romans 12:2)", "Changing friends", "Moving cities", "Fasting only"], "answer": 0, "ref": "Rom 12:2; Class 5" },
+        { "q": "“Evil communications corrupt good manners” teaches you to…", "options": ["Avoid wrong associations", "Judge everyone", "Live in isolation", "Never make friends"], "answer": 0, "ref": "1 Cor 15:33" },
+        { "q": "Biblical prosperity is…", "options": ["Only money", "The ability to use God's power to meet the needs of men — spirit, soul, body, finances", "Guaranteed luxury", "Only for ministers"], "answer": 1, "ref": "3 John 1:2" },
+        { "q": "Tithing, according to Malachi 3:10…", "options": ["Is obsolete", "Opens the windows of heaven", "Is optional for blessing", "Was only for priests"], "answer": 1, "ref": "Mal 3:10" },
+        { "q": "Partnership (e.g. Rhapsody, Healing Streams, InnerCity) makes you…", "options": ["A spectator", "A fellow-worker and partaker in the work of the ministry", "A financier only", "Exempt from service"], "answer": 1, "ref": "3 John 1:8; Class 5 assignment" }
+      ]
+    },
+    {
+      "moduleSlug": "the-church",
+      "class": 6,
+      "title": "Class 6 Examination — The Church",
+      "questions": [
+        { "q": "Which of these are reasons for the Church?", "options": ["God said so; Jesus went, showing us a pattern; it is the vehicle by which you function in the Body; it is the pillar and ground of the truth", "Tradition and culture", "Entertainment", "Social networking"], "answer": 0, "ref": "Heb 10:25; Luke 4:16; 1 Tim 3:15" },
+        { "q": "Jesus' custom regarding church attendance was…", "options": ["He never attended", "He went into the synagogue on the sabbath day, as His custom was", "He only preached outdoors", "He attended once a year"], "answer": 1, "ref": "Luke 4:16" },
+        { "q": "Hebrews 10:25 commands us not to…", "options": ["Forsake the assembling of ourselves together", "Sing in church", "Give offerings", "Attend cells"], "answer": 0, "ref": "Heb 10:25" },
+        { "q": "The Church is called…", "options": ["The pillar and ground of the truth", "A social club", "A building", "A Sunday event"], "answer": 0, "ref": "1 Tim 3:15" },
+        { "q": "In the Body of Christ, every member…", "options": ["Is a spectator", "Functions — gifts are discovered, developed and deployed", "Watches the ministers", "Is passive"], "answer": 1, "ref": "Eph 4:16" }
+      ]
+    },
+    {
+      "moduleSlug": "growth-church-growth",
+      "class": 7,
+      "title": "Class 7 Examination — Growth, Evangelism and Church Growth",
+      "questions": [
+        { "q": "“But grow in grace, and in the knowledge of our Lord and Saviour Jesus Christ” is found in…", "options": ["2 Peter 3:18", "John 3:16", "Psalm 23", "Genesis 1:1"], "answer": 0, "ref": "2 Pet 3:18" },
+        { "q": "Personal growth habits include…", "options": ["Daily Word intake, consistent prayer, fellowship and service", "Occasional church visits", "Yearly Bible reading", "Only listening to music"], "answer": 0, "ref": "1 Pet 2:2; Jude 20; Heb 10:25" },
+        { "q": "Foundation School Excellence requires the conversion of…", "options": ["Every viable first timer into a Foundation School graduate", "Only the wealthy", "Only the young", "Only leaders' families"], "answer": 0, "ref": "FS Manual — Excellence Program" },
+        { "q": "Church growth via the Foundation School includes…", "options": ["Magnifying the Foundation School from the pulpit, packaged orientation, available materials, live testifiers and partnership sign-ups", "Reducing classes", "Hiding the school", "Longer waiting periods"], "answer": 0, "ref": "FS Manual — Excellence Program" },
+        { "q": "As each member grows and supplies their part, the result is…", "options": ["Increase of the body, edifying itself in love", "Confusion", "Competition", "Stagnation"], "answer": 0, "ref": "Eph 4:15-16" }
+      ]
+    }
+  ]
+}
