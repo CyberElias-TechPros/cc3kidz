@@ -1,0 +1,7 @@
+{
+  "cohorts": [
+    { "id": "cohort-a", "label": "Cohort A — Nov 2026", "status": "active", "note": "In session" },
+    { "id": "cohort-b", "label": "Cohort B — Dec 2026", "status": "upcoming", "note": "Registration open — approved students are placed here" },
+    { "id": "graduates-oct-2026", "label": "Graduates — Oct 2026", "status": "graduated", "note": "18 graduates commissioned" }
+  ]
+}

@@ -49,3 +49,19 @@ Companion to the 10-item audit (`FULL_SITE_AUDIT.md`). This closes the audit's F
 | axe (6 surfaces: portal, class, exam, certificate, admin, lesson+quiz) | **0 violations** (2 color-contrast *incomplete* on admin/kids = axe-undecidable decorative styling, consistent with prior audits) |
 | vitest | 14/14 pass |
 | Screenshots | portal, class viewer, exam, certificate, admin (incl. expanded student grid), kids lesson quiz — all reviewed |
+
+## Follow-up completion phase (same day)
+
+| Item | Status |
+|---|---|
+| TS strict | **0 errors** — CI now enforces `tsc --noEmit` (TODO removed): null-guards (`env!`), `emailVerified` on PG login path, `OUTREACH` badge union + CSS, `trackConversion` import, `cache!`/`NODE_ENV` narrowing |
+| Prisma parity | `FoundationProgress.kind` + `@@unique([userId, moduleSlug, kind])`; new `GamificationProgress` model; mirrors are kind-aware |
+| Nav doors | header nav **wraps** (`flex-wrap`, compact 13px items) instead of clipping — all items visible at 1280/1024 on main/teens/youth (was 60/47/39%); burger + drawer below 1280; drawer grouped (Menu / Quick actions / churches / contact), Escape closes, body-scroll locked, `aria-current` on desktop + drawer links; KidsNav Escape too |
+| Salvation pathway | **`/salvation`** — Word-based plan of salvation (KJV), prayer of faith, 4-step follow-up road (house → Foundation School → cell → Rhapsody); linked from home hero, all 3 footers, Foundation School hero; in sitemap (0.9) |
+| Certificate verification | `GET /api/foundation/certificate/verify?no=CC3FS-…` (public) + `/foundation-school/verify` lookup page — recomputes eligibility exactly as issuance does; returns name/programme/standing only |
+| Cohorts | live cohort board on admin dashboard (from `foundationCohorts.json`), per-registration cohort dropdown, auto-place into the upcoming cohort on approve |
+| Notifications | approve/graduate push in-app notifications (phone-match to member account) + best-effort email via the Resend abstraction |
+| Exam depth | Section C pools doubled to **10 questions per class** (manual-faithful, with references); shuffled per attempt |
+| Sliders | ChurchSlider + HeroSlider: touch swipe + arrow-key navigation, focusable |
+| Tap targets | slider dots to 24px hit areas (visible dot painted smaller via `content-box`) — home/teens/cells/group now **CLEAN** on target-size except the third-party leaflet marker |
+| Actions | `checkout`/`setup-node` bumped to v5 (Node 20 deprecation annotation) |

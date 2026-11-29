@@ -37,7 +37,7 @@ export async function createVisit(data: any){
   try{ require('./persist').scheduleFlush('visits') }catch{}
   const prisma = p()
   if (prisma) {
-    prisma.visit.create({ data:{ name: rec.name, phone: rec.phone, email: rec.email, date: rec.date, visitors: rec.visitors ?? 1, firstTime: rec.firstTime, children: !!rec.children, note: rec.note } as any }).catch(e=>console.warn('[dal] visit prisma create failed', e?.message))
+    prisma.visit.create({ data:{ name: rec.name, phone: rec.phone, email: rec.email, date: rec.date, visitors: rec.visitors ?? 1, firstTime: rec.firstTime, children: !!rec.children, note: rec.note } as any }).catch((e: any)=>console.warn('[dal] visit prisma create failed', e?.message))
   }
   return rec
 }
@@ -74,7 +74,7 @@ export async function createEventReg(data: any){
   store.eventRegs.push(rec as any)
   try{ require('./persist').scheduleFlush('eventRegs') }catch{}
   const prisma = p()
-  if (prisma) prisma.eventReg.create({ data:{ eventSlug: rec.eventSlug, name: rec.name, phone: rec.phone, email: rec.email, attendees: rec.attendees ?? 1, member: rec.member||'visitor', ticket: rec.ticket } as any }).catch(e=>console.warn('[dal] eventReg prisma', e?.message))
+  if (prisma) prisma.eventReg.create({ data:{ eventSlug: rec.eventSlug, name: rec.name, phone: rec.phone, email: rec.email, attendees: rec.attendees ?? 1, member: rec.member||'visitor', ticket: rec.ticket } as any }).catch((e: any)=>console.warn('[dal] eventReg prisma', e?.message))
   return rec
 }
 

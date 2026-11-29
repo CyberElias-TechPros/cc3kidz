@@ -22,6 +22,7 @@ const teensFooter = {
     { label: 'Our Story', href: '/about' },
   ],
   connect: [
+    { label: 'New Life in Christ', href: '/salvation' },
     { label: 'Contact', href: '/teens/connect' },
     { label: 'Parents & Consent', href: '/teens/parents' },
     { label: 'Cells & Groups', href: '/cells' },
@@ -47,6 +48,7 @@ const youthFooter = {
     { label: 'Our Story', href: '/about' },
   ],
   connect: [
+    { label: 'New Life in Christ', href: '/salvation' },
     { label: 'Contact', href: '/youth/connect' },
     { label: 'Community', href: '/youth/community' },
     { label: 'Creators Connect', href: '/youth/creators-connect' },

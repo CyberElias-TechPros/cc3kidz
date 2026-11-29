@@ -64,6 +64,7 @@ export const site = {
       { label: 'Our History', href: '/about#history' }
     ],
     connect: [
+      { label: 'New Life in Christ', href: '/salvation' },
       { label: "I'm New", href: '/new-here' },
       { label: 'Services', href: '/services' },
       { label: 'Cells & Groups', href: '/cells' },

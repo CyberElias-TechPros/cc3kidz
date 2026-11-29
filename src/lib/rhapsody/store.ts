@@ -36,7 +36,7 @@ function loadAudience(audience: AudienceId): Devotional[] {
           const raw2 = fs.readFileSync(alt, 'utf8')
           const arr2 = JSON.parse(raw2) as Devotional[]
           if (!cache) cache = {} as any
-          cache[audience] = arr2
+          cache![audience] = arr2
           return arr2
         }
       }
@@ -45,7 +45,7 @@ function loadAudience(audience: AudienceId): Devotional[] {
     const raw = fs.readFileSync(file, 'utf8')
     const arr = JSON.parse(raw) as Devotional[]
     if (!cache) cache = {} as any
-    cache[audience] = arr
+    cache![audience] = arr
     return arr
   } catch {
     return []

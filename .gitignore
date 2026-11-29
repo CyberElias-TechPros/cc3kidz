@@ -38,3 +38,8 @@ public/kids
 tsconfig.tsbuildinfo
 image-search/
 /data/
+
+# scratch audit evidence
+shots/
+audit-all.mjs
+re-audit.mjs
