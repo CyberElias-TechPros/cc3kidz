@@ -5,6 +5,7 @@ import Link from 'next/link'
 import services from '@/data/services.json'
 import events from '@/data/events.json'
 import MemberGivingCard from './_givingCard'
+import SoulReportCard from './_soulReportCard'
 import cells from '@/data/cells.json'
 
 export const metadata = { title: 'Member Dashboard', robots: { index: false, follow: false } }
@@ -78,6 +79,7 @@ export default async function MemberDashboard() {
       <div className="card p-5 mt-4">
         <h3 className="font-display font-extrabold">Giving & Partnership — POP</h3>
         <p className="text-sm text-muted">Bank transfer with POP — tracked to verification & receipt.</p>
+        <div className="mt-3"><SoulReportCard /></div>
         <div className="mt-3"><MemberGivingCard /></div>
         <Link href="/give" className="mt-3 btn btn--navy w-full justify-center !py-2 text-xs">Give Now · Upload POP</Link>
       </div>

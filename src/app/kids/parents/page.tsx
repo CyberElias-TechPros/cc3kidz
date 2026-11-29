@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import DecisionForm from '@/components/DecisionForm'
 export const metadata = { title: "Parents' Corner — CE Central Church 3 Children's Church", description: 'Service times, safety, registration and FAQs — plus help with leading your child to Christ.', alternates: { canonical: '/kids/parents' } }
 export default function Page(){
   return <>
@@ -15,9 +16,10 @@ export default function Page(){
         <li>🙏 Bring them on Sunday — our teachers will greet them personally and help them grow.</li>
       </ul>
       <div className="btn-row" style={{marginTop:'1rem'}}>
-        <Link className="btn btn--primary" href="/kids/contact">Tell us — my child received Jesus</Link>
+        <Link className="btn btn--primary" href="#decide">Tell us — my child received Jesus ↓</Link>
         <Link className="btn btn--secondary" href="/salvation">Read the full salvation page</Link>
       </div>
+      <DecisionForm source="kids-parent" />
     </div></section>
     <section className="section"><div className="container"><div className="registration-panel"><div><h2>Register your child</h2><p>We&apos;d love to prepare a place for your family. Fill the contact form and choose &quot;Children&apos;s Registration&quot;.</p><div className="btn-row"><Link className="btn btn--primary" href="/kids/contact">Register now</Link><Link className="btn btn--secondary" href="/safeguarding">Safeguarding policy</Link></div></div><div className="big-emoji">🎉</div></div></div></section>
   </>

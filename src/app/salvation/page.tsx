@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import DecisionForm from '@/components/DecisionForm'
 
 export const metadata: Metadata = {
   title: 'New Life in Christ — Begin Today',
@@ -85,14 +86,11 @@ export default function SalvationPage() {
                 Saviour. Thank You, Father, for saving me — I am born again! Amen.”
               </blockquote>
               <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-                <strong>If you prayed this prayer, welcome to the family of God!</strong> Tell someone
-                today — bring the good news to church with you this Sunday and let us celebrate with
-                you and help you take the next steps.
+                <strong>If you prayed this prayer, welcome to the family of God!</strong> Tell us right
+                now — record your decision below and a pastor will walk with you from this day. Heaven
+                rejoices over one soul that repents, and so do we.
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/new-here" className="btn btn--navy">I prayed this — plan my visit</Link>
-                <Link href="/foundation-school" className="btn btn--gold">Start Foundation School</Link>
-              </div>
+              <DecisionForm />
             </div>
           </div>
 

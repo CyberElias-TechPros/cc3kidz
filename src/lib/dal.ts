@@ -42,6 +42,15 @@ export async function createVisit(data: any){
   return rec
 }
 
+export async function createConvert(data: any){
+  const rec = { id: data.id || uid(), status: 'new', ageGroup: 'adult', source: 'salvation-page', ...data }
+  store.converts.push(rec as any)
+  try{ require('./persist').scheduleFlush('converts') }catch{}
+  const prisma = p()
+  if (prisma) prisma.convert.create({ data:{ name: rec.name, phone: rec.phone||null, email: rec.email||null, ageGroup: rec.ageGroup, source: rec.source, note: rec.note||null, status: rec.status, assignedTo: rec.assignedTo||null, reporterId: rec.reporterId||null } as any }).catch((e: any)=>console.warn('[dal] convert prisma create failed', e?.message))
+  return rec
+}
+
 export async function createPrayer(data: any){
   const rec = { id: data.id || uid(), ...data }
   store.prayers.push(rec as any)
