@@ -2,7 +2,10 @@
 // Usage: node scripts/smoke.mjs [baseUrl] (default http://127.0.0.1:3000)
 import { chromium } from 'playwright'
 const base = process.argv[2] || 'http://127.0.0.1:3000'
-const browser = await chromium.launch({ args: ['--no-sandbox'] })
+const browser = await chromium.launch({
+  args: ['--no-sandbox', ...(process.env.CHROMIUM_PATH ? [] : [])],
+  ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+})
 const page = await browser.newPage()
 let failed = 0
 const check = async (name, fn) => {
