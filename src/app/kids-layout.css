@@ -39,7 +39,7 @@
 /* FEATURE GRID — 3 cards, Haze circle, no yellow */
 .kl-feature-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem; }
 @media(max-width:900px){ .kl-feature-grid{grid-template-columns:1fr} }
-.kl-feature-card{ position:relative; background:#fff; border:1px solid rgba(14,27,51,0.08); border-radius:16px; padding:1.6rem 1.4rem; overflow:hidden; box-shadow:0 8px 24px -12px rgba(14,27,51,0.08); transition: transform .3s, box-shadow .3s, border-color .3s; }
+.kl-feature-card{ position:relative; background:#fff; border:1px solid rgba(14,27,51,0.08); border-radius:16px; padding:1.6rem 1.4rem; overflow:hidden; box-shadow:0 8px 24px -12px rgba(14,27,51,0.08); transition: transform .3s var(--ease-glory), box-shadow .3s var(--ease-glory), border-color .3s var(--ease-glory); }
 
 .kl-feature-card:hover{ transform:translateY(-3px); box-shadow:0 16px 36px -16px rgba(14,27,51,0.14); border-color: rgba(198,160,74,0.45); background: linear-gradient(180deg, #ffffff, #FBF5E6); }
 .kl-feature-card__icon{ width:40px; height:40px; display:grid; place-items:center; background: var(--kl-navy); color: var(--kl-gold); border-radius:10px; border:1px solid rgba(14,27,51,0.06); margin-bottom:1rem; }

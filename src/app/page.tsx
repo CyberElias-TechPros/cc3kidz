@@ -3,6 +3,7 @@ import Image from 'next/image'
 import './kids-layout.css'
 import { site } from '@/lib/site'
 import { SectionHeading } from '@/components/Section'
+import VerseLine from '@/components/VerseLine'
 import NewsletterForm from '@/components/forms/NewsletterForm'
 import { nextServiceDate } from '@/lib/dates'
 import services from '@/data/services.json'
@@ -88,6 +89,7 @@ export default function Home() {
           <div className="kl-services__sticky">
             <span className="eyebrow" style={{background:'#fff',border:'1.5px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.8rem'}}>Our Week in the Word</span>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'clamp(1.8rem,3vw,2.4rem)',lineHeight:0.95,marginTop:'0.7rem'}}>Service Times</h2>
+            <VerseLine quote="For where two or three are gathered together in my name, there am I in the midst of them." reference="Matthew 18:20" />
             <p style={{color:'#5b6b80',fontSize:'0.92rem',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
             <Link href="/services" style={{display:'inline-flex',marginTop:'1.2rem',fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full schedule →</Link>
             <p style={{ color: '#5b6b80', fontSize: '0.85rem', marginTop: '1rem', maxWidth: '36ch', lineHeight: 1.6 }}>We hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness. Blessed be God!</p>
@@ -116,7 +118,7 @@ export default function Home() {
               </Link>
             ))}
             <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.9rem' }}>
-              <Link href="/new-here" className="btn btn--navy" style={{ borderRadius: '999px', fontSize: '0.82rem' }}>New here? Plan your visit →</Link>
+              <Link href="/new-here" className="btn btn--navy btn--stamp" style={{ fontSize: '0.82rem' }}>New here? Plan your visit →</Link>
               <Link href="/online" className="btn" style={{ background: '#fff', border: '1.5px solid #0E1B33', borderRadius: '999px', fontSize: '0.82rem' }}>Can&apos;t come? Join the stream →</Link>
             </div>
           </div>
@@ -128,17 +130,18 @@ export default function Home() {
         <div className="container-cc">
           <div style={{ marginBottom: '1.2rem' }}>
             <SectionHeading eyebrow="Grow" title="Grounded. Established. Growing." desc="The Word must be personal — Foundation School grounds the new creation; a cell makes the family real, wherever you live." />
+            <VerseLine quote="So then faith cometh by hearing, and hearing by the word of God." reference="Romans 10:17" />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(340px,100%),1fr))', gap: '0.8rem' }}>
             <Link href="/foundation-school" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #C6A04A' }}>
               <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Foundation School — Classes 1–7</h3>
               <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>The ordained pathway for every new creation — study online at your pace, track your standing, and graduate grounded in the Word.</p>
-              <span className="btn btn--navy" style={{ display: 'inline-flex', marginTop: '0.8rem', borderRadius: '999px', fontSize: '0.82rem' }}>Enroll →</span>
+              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: '0.82rem' }}>Enroll →</span>
             </Link>
             <Link href="/cells" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #0E1B33' }}>
               <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Join a Cell — no one walks alone</h3>
               <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>92 vibrant cells in 6 churches — one family in Christ. In a cell near you, the Word becomes personal: study, care and growth.</p>
-              <span className="btn btn--navy" style={{ display: 'inline-flex', marginTop: '0.8rem', borderRadius: '999px', fontSize: '0.82rem' }}>Find a cell →</span>
+              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: '0.82rem' }}>Find a cell →</span>
             </Link>
           </div>
         </div>
@@ -214,7 +217,7 @@ export default function Home() {
         <div className="container-cc">
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',gap:'1rem',flexWrap:'wrap',marginBottom:'1.5rem'}}>
             <SectionHeading eyebrow="Life at CC3" title="Be Nurtured. Serve. Shine." desc="From first visit to family — take your place, function in your divine assignment, and shine ever brighter with joy, excellence and the power of the Spirit." />
-            <Link href="/ministries" className="btn" style={{background:'#fff',border:'1.5px solid #0E1B33',borderRadius:'999px'}}>Directory →</Link>
+            <Link href="/ministries" className="btn btn--stamp" style={{background:'#fff',border:'1.5px solid #0E1B33'}}>Directory →</Link>
           </div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(150px,100%),1fr))',gap:'0.5rem',margin:'0 0 1rem'}}>
             {[
@@ -262,6 +265,7 @@ export default function Home() {
         <div className="container-cc">
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',gap:'1rem',flexWrap:'wrap',marginBottom:'1.2rem'}}>
             <SectionHeading eyebrow="Testimonies" title="What God Is Doing Here" />
+            <VerseLine quote="The LORD hath done great things for us; whereof we are glad." reference="Psalm 126:3" />
             <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap'}}>
               <Link href="/testimonies" className="btn btn--navy" style={{borderRadius:'999px'}}>Read all testimonies</Link>
               <Link href="/testimonies#submit" className="btn" style={{background:'#fff',border:'1.5px solid #0E1B33',borderRadius:'999px'}}>Share yours</Link>
@@ -303,7 +307,7 @@ export default function Home() {
               <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.7rem',lineHeight:1,marginTop:'0.6rem'}}>Dear Guest, You Are Most Welcome!</h2>
               <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
               <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem',flexWrap:'wrap'}}>
-                <Link href="/pastors" className="btn btn--navy" style={{borderRadius:'999px',boxShadow:'4px 4px 0 #080f1f'}}>Meet our pastors</Link>
+                <Link href="/pastors" className="btn btn--navy btn--stamp">Meet our pastors</Link>
                 <Link href="/new-here" className="btn" style={{background:'#fff',border:'1px solid #0E1B33',borderRadius:'999px'}}>Plan your visit</Link>
               </div>
             </div>

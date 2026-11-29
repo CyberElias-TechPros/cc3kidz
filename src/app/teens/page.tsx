@@ -7,6 +7,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 import ChurchSlider, { type ChurchSlide } from '@/components/ChurchSlider'
 import { getTodayDevotional } from '@/lib/rhapsody/store'
 import PlatformStrip from '@/components/PlatformStrip'
+import VerseLine from '@/components/VerseLine'
 import { platformsFor } from '@/data/loveworld-platforms'
 import { announcements, serviceTimes } from '@/lib/site'
 
@@ -185,6 +186,7 @@ export default function TeensPage() {
             <div>
               <span className="lw-pill" style={{ color: 'var(--ce-coral-ink)', background: 'rgba(255,122,89,.08)', borderColor: 'rgba(255,122,89,.18)' }}>Upcoming • Global • Zonal</span>
               <h2 className="lw-h2" style={{ fontSize: 'clamp(1.4rem,3vw,1.9rem)' }}>Gather. Grow. <span className="gold">Go.</span></h2>
+              <VerseLine quote="Behold, how good and how pleasant it is for brethren to dwell together in unity!" reference="Psalm 133:1" />
             </div>
             <Link href="/teens/events" className="btn-lw" style={{ background: '#fff', border: '1px solid rgba(14,27,51,.08)', color: 'var(--ce-navy)', fontSize: '.74rem' }}>All events →</Link>
           </div>
