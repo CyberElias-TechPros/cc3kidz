@@ -16,17 +16,18 @@ import { ScrollReveal, KineticHeading } from '@/components/effects/KineticText'
 import ServiceCountdown from '@/components/ServiceCountdown'
 import AnnouncementBar from '@/components/AnnouncementBar'
 import PlatformHub from '@/components/PlatformHub'
+import { getTodayDevotional } from '@/lib/rhapsody/store'
 import { announcements } from '@/lib/site'
 
 export default function Home() {
   const next = nextServiceDate('Sunday', '8:00 AM')
+  const todayWord = getTodayDevotional('adults')
   // Local CC3 images — stable, no fbcdn expiry/broken optimizer
   const coverUrl = '/assets/images/cc3/service-congregation.webp'
   const sundayServiceUrl = '/assets/images/cc3/service-congregation.webp'
   const wordWorshipUrl = '/assets/images/cc3/service-chairs.jpg'
   const praiseUrl = '/assets/images/cc3/reachout-world.webp'
   const fellowshipUrl = '/assets/images/main-family.webp'
-  const worshipEncounterUrl = '/assets/images/cc3/service-congregation.webp'
   const outreachUrl = '/assets/images/cc3/reachout-world.webp'
   const familyUrl = '/assets/images/main-family.webp'
   const teensUrl = '/assets/images/cc3/service-congregation.webp'
@@ -53,9 +54,8 @@ export default function Home() {
             <p className="kl-hero__text">A LoveWorld family at Rumuokwuta — raised in the efficacious Word, led by the Spirit, manifesting the grace and glory of God in righteousness. Glory!</p>
             <p className="text-gold-ink font-extrabold tracking-[0.10em] uppercase text-[0.88rem] mt-3 italic">God&apos;s Word. His Presence. The Glorious Life.</p>
             <div className="kl-hero__cta">
-              <Link href="/new-here" className="btn btn--navy">Experience the Word this Sunday</Link>
-              <Link href="/online" className="btn btn--ghost">Join Our Live Stream →</Link>
-              <Link href="/salvation" className="btn btn--ghost !text-gold-ink">New Life in Christ</Link>
+              <Link href="/salvation" className="btn" style={{ background: '#C6A04A', color: '#0E1B33', fontWeight: 800, boxShadow: '4px 4px 0 #080f1f' }}>New Life in Christ</Link>
+              <Link href="/new-here" className="btn btn--ghost">Experience the Word this Sunday</Link>
             </div>
             <div className="kl-hero__hairline" />
           </div>
@@ -68,44 +68,16 @@ export default function Home() {
       {/* Announcement — moved after hero per request (was site-top Upcoming bar) */}
       <AnnouncementBar items={announcements as any} />
 
-      {/* WELCOME — kept as cards per choice */}
-      <section className="section" style={{background:'#fff'}}>
+      {/* TODAY'S WORD — the day's actual Rhapsody edition leads the homepage */}
+      <section className="section" style={{ background: '#fff', paddingTop: '1.2rem', paddingBottom: '0.6rem' }}>
         <div className="container-cc">
-          <div style={{textAlign:'center',maxWidth:'720px',margin:'0 auto 2.2rem'}}>
-            <span className="eyebrow" style={{background:'#fff',border:'1.5px solid rgba(14,27,51,0.08)',borderRadius:'999px',padding:'0.4rem 0.9rem',display:'inline-flex',gap:'0.5rem'}}>
-              <span style={{width:8,height:8,borderRadius:'50%',background:'#C6A04A',boxShadow:'0 0 0 4px #EAF0F7',display:'inline-block'}}/> Welcome — You Belong Here
-            </span>
-            <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,fontSize:'clamp(1.8rem,3.5vw,2.6rem)',lineHeight:1.05,marginTop:'0.9rem',color:'#0E1B33'}}>
-              A Family of Love, the Fullness of the Word, and Your Place of Increase.
-            </h2>
-            <p style={{color:'#5b6b80',marginTop:'0.6rem'}}>At Central Church 3 we hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness, living the victorious life in Christ. Blessed be God!</p>
-          </div>
-          <div className="kl-feature-grid">
-            {[
-              {t:'The Word',d:'The infallible Word that builds your spirit, fortifies your faith and causes you to reign in life — Sunday Service, Midweek & Monday Prayer & Prophecy, Foundation School. Hallelujah!',a:'gold', icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
-              )},
-              {t:'Fellowship',d:'92 vibrant cells in 6 churches — one family in Christ where no one walks alone; every life counts for the Gospel. Glory!',a:'vermilion', icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              )},
-              {t:'Mission & Service',d:'Choir, media, ushering, soul-winning — discover the anointing on your life and fulfil your divine assignment with excellence.',a:'navy', icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-              )},
-            ].map(c=>(
-              <article key={c.t} className="kl-feature-card">
-                <div className={`kl-feature-card__icon kl-feature-card__icon--${c.a}`}>{c.icon}</div>
-                <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',letterSpacing:'-0.01em'}}>{c.t}</h3>
-                <p style={{fontSize:'0.9rem',color:'#5b6b80',marginTop:'0.4rem',lineHeight:1.6}}>{c.d}</p>
-              </article>
-            ))}
-          </div>
-          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'0.5rem',marginTop:'1.6rem',background:'#0E1B33',borderRadius:'16px',padding:'1rem 0.6rem',color:'#fff',boxShadow:'0 12px 32px -12px rgba(14,27,51,0.25)'}}>
-            {[{n:'6',l:'churches · one group'},{n:'3',l:'weekly services'},{n:'100%',l:'LoveWorld family'}].map(s=>(
-              <div key={s.l} style={{textAlign:'center',padding:'0.3rem',borderRight:'1px solid rgba(255,255,255,0.1)'}}>
-                <div style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#C6A04A',fontSize:'1.5rem'}}>{s.n}</div>
-                <div style={{fontSize:'0.66rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'rgba(255,255,255,0.6)'}}>{s.l}</div>
-              </div>
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', padding: '1.1rem 1.2rem', background: '#EAF0F7', borderRadius: '18px', borderLeft: '4px solid #C6A04A' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — Rhapsody of Realities · {todayWord?.date ?? ''}</div>
+              <div style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', fontSize: '1.25rem', marginTop: '.25rem' }}>{todayWord?.title}</div>
+              <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 130)}…”</div>
+            </div>
+            <Link href={todayWord ? `/rhapsody/${todayWord.slug}` : '/rhapsody'} className="btn btn--navy" style={{ borderRadius: '999px', flexShrink: 0 }}>Read today →</Link>
           </div>
         </div>
       </section>
@@ -118,6 +90,15 @@ export default function Home() {
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'clamp(1.8rem,3vw,2.4rem)',lineHeight:0.95,marginTop:'0.7rem'}}>Service Times</h2>
             <p style={{color:'#5b6b80',fontSize:'0.92rem',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
             <Link href="/services" style={{display:'inline-flex',marginTop:'1.2rem',fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full schedule →</Link>
+            <p style={{ color: '#5b6b80', fontSize: '0.85rem', marginTop: '1rem', maxWidth: '36ch', lineHeight: 1.6 }}>We hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness. Blessed be God!</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.4rem', marginTop: '1rem', background: '#0E1B33', borderRadius: '14px', padding: '0.8rem 0.4rem', color: '#fff' }}>
+              {[{ n: '6', l: 'churches · one group' }, { n: '92', l: 'vibrant cells' }, { n: '3', l: 'weekly services' }].map(st => (
+                <div key={st.l} style={{ textAlign: 'center', padding: '0.2rem', borderRight: '1px solid rgba(255,255,255,0.1)' }}>
+                  <div style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#C6A04A', fontSize: '1.3rem' }}>{st.n}</div>
+                  <div style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{st.l}</div>
+                </div>
+              ))}
+            </div>
             <div className="kl-services__image">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={sundayServiceUrl} alt="CC3 Sunday Service — Port Harcourt Zone 3" referrerPolicy="no-referrer" />
@@ -134,32 +115,31 @@ export default function Home() {
                 <span className="kl-service-row__arrow">→</span>
               </Link>
             ))}
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.9rem' }}>
+              <Link href="/new-here" className="btn btn--navy" style={{ borderRadius: '999px', fontSize: '0.82rem' }}>New here? Plan your visit →</Link>
+              <Link href="/online" className="btn" style={{ background: '#fff', border: '1.5px solid #0E1B33', borderRadius: '999px', fontSize: '0.82rem' }}>Can&apos;t come? Join the stream →</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FEATURED MESSAGE — Worship Encounter real image */}
-      <section className="section" style={{background:'#EAF0F7'}}>
+      {/* GROW — Foundation School + Cells: the grounding pathway */}
+      <section className="section" style={{ background: '#F8FAFC' }}>
         <div className="container-cc">
-          <div className="kl-lesson">
-            <div className="kl-lesson__media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={worshipEncounterUrl} alt="CC3 Worship Encounter — Sunday Service" referrerPolicy="no-referrer" />
-            </div>
-            <div>
-              <span className="eyebrow" style={{background:'rgba(255,255,255,0.1)',borderColor:'rgba(255,255,255,0.2)',color:'#C6A04A',borderRadius:'999px',padding:'0.35rem 0.7rem'}}>Sunday Service · 8AM</span>
-              <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#fff',fontSize:'clamp(1.6rem,3vw,2.3rem)',lineHeight:1,marginTop:'0.7rem'}}>Faith That Prevails</h2>
-              <p style={{color:'rgba(255,255,255,0.78)',marginTop:'0.5rem',fontSize:'0.9rem'}}>Faith is not a mystery — it is the lifestyle of the new creation. Learn how the Word builds prevailing, ever-increasing faith that reigns. Glory!</p>
-              <div style={{background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.15)',borderRadius:'14px',padding:'0.8rem 0.9rem',marginTop:'0.9rem'}}>
-                <div style={{fontSize:'0.66rem',fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#C6A04A'}}>Scripture</div>
-                <blockquote style={{fontFamily:'var(--font-display),serif',fontWeight:700,marginTop:'0.2rem'}}>“Now faith is the substance of things hoped for…”</blockquote>
-                <cite style={{fontStyle:'normal',fontSize:'0.66rem',color:'rgba(255,255,255,0.6)'}}>Hebrews 11:1 · Romans 10:17</cite>
-              </div>
-              <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem'}}>
-                <Link href="/media/faith-that-prevails" className="btn" style={{background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',fontWeight:800,boxShadow:'4px 4px 0 #080f1f'}}>Watch message</Link>
-                <Link href="/new-here" className="btn" style={{background:'transparent',color:'#fff',border:'1.5px solid rgba(255,255,255,0.4)',borderRadius:'999px'}}>Visit Sunday</Link>
-              </div>
-            </div>
+          <div style={{ marginBottom: '1.2rem' }}>
+            <SectionHeading eyebrow="Grow" title="Grounded. Established. Growing." desc="The Word must be personal — Foundation School grounds the new creation; a cell makes the family real, wherever you live." />
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(340px,100%),1fr))', gap: '0.8rem' }}>
+            <Link href="/foundation-school" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #C6A04A' }}>
+              <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Foundation School — Classes 1–7</h3>
+              <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>The ordained pathway for every new creation — study online at your pace, track your standing, and graduate grounded in the Word.</p>
+              <span className="btn btn--navy" style={{ display: 'inline-flex', marginTop: '0.8rem', borderRadius: '999px', fontSize: '0.82rem' }}>Enroll →</span>
+            </Link>
+            <Link href="/cells" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #0E1B33' }}>
+              <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Join a Cell — no one walks alone</h3>
+              <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>92 vibrant cells in 6 churches — one family in Christ. In a cell near you, the Word becomes personal: study, care and growth.</p>
+              <span className="btn btn--navy" style={{ display: 'inline-flex', marginTop: '0.8rem', borderRadius: '999px', fontSize: '0.82rem' }}>Find a cell →</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -277,31 +257,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PASTORS WELCOME */}
-      <section className="section" style={{background:'#fff'}}>
-        <div className="container-cc">
-          <div className="kl-parents">
-            <div>
-              <span className="eyebrow" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.7rem'}}>Pastors, you&apos;re welcome</span>
-              <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.7rem',lineHeight:1,marginTop:'0.6rem'}}>Dear Guest, You Are Most Welcome!</h2>
-              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
-              <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem',flexWrap:'wrap'}}>
-                <Link href="/pastors" className="btn btn--navy" style={{borderRadius:'999px',boxShadow:'4px 4px 0 #080f1f'}}>Meet our pastors</Link>
-                <Link href="/new-here" className="btn" style={{background:'#fff',border:'1px solid #0E1B33',borderRadius:'999px'}}>Plan your visit</Link>
-              </div>
-            </div>
-            <div className="kl-parents__note">
-              <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33'}}>What you&apos;ll find</h3>
-              <ul style={{marginTop:'0.5rem',display:'flex',flexDirection:'column',gap:'0.3rem'}}>
-                {['Warm welcome at the entrance — ushers guide you to your seat.','Vibrant worship, prayer and the Word for about 3 hours on Sunday.','Children & Teens churches run during main service.','Parking off NTA Road — Opposite Patcoin, Rumuokwuta.'].map(li=>(
-                  <li key={li} style={{display:'flex',gap:'0.5rem',fontSize:'0.82rem',color:'#4a3a5c',padding:'0.2rem 0'}}><span style={{color:'#C6A04A'}}>✓</span>{li}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* TESTIMONIES — light editorial */}
       <section className="section" style={{background:'#EAF0F7'}}>
         <div className="container-cc">
@@ -338,6 +293,31 @@ export default function Home() {
         viewAllHref="/platforms"
         style={{ background: '#F8FAFC' }}
       />
+
+      {/* PASTORS WELCOME */}
+      <section className="section" style={{background:'#fff'}}>
+        <div className="container-cc">
+          <div className="kl-parents">
+            <div>
+              <span className="eyebrow" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.7rem'}}>Pastors, you&apos;re welcome</span>
+              <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.7rem',lineHeight:1,marginTop:'0.6rem'}}>Dear Guest, You Are Most Welcome!</h2>
+              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
+              <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem',flexWrap:'wrap'}}>
+                <Link href="/pastors" className="btn btn--navy" style={{borderRadius:'999px',boxShadow:'4px 4px 0 #080f1f'}}>Meet our pastors</Link>
+                <Link href="/new-here" className="btn" style={{background:'#fff',border:'1px solid #0E1B33',borderRadius:'999px'}}>Plan your visit</Link>
+              </div>
+            </div>
+            <div className="kl-parents__note">
+              <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33'}}>What you&apos;ll find</h3>
+              <ul style={{marginTop:'0.5rem',display:'flex',flexDirection:'column',gap:'0.3rem'}}>
+                {['Warm welcome at the entrance — ushers guide you to your seat.','Vibrant worship, prayer and the Word for about 3 hours on Sunday.','Children & Teens churches run during main service.','Parking off NTA Road — Opposite Patcoin, Rumuokwuta.'].map(li=>(
+                  <li key={li} style={{display:'flex',gap:'0.5rem',fontSize:'0.82rem',color:'#4a3a5c',padding:'0.2rem 0'}}><span style={{color:'#C6A04A'}}>✓</span>{li}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* FINAL CTA */}
       <section className="section" style={{background:'#fff'}}>
