@@ -103,3 +103,21 @@ If I were to rank the work before you — this is the order:
 | Platforms curated correctly | Platform cards verified against official URLs; WhatsApp = published church line |
 | Partnership arms | `partnerships.json`, `partnershipArms.json` — per-arm accounts, POP verification flow |
 | Safeguarding | two-leader rule, photography opt-out register, guardian consent, WhatsApp-to-church-line routing |
+
+---
+
+## The 4-site review (second pass) — executed
+
+Asked again, looking at all four homes through the same lens, five things rose to the top — and all five are now done (PR #5):
+
+| # | Finding | Change | Where |
+|---|---|---|---|
+| 1 | The Word did not lead the teen/youth homes — programmes did | **Today's Word** strip with the actual edition of the day (real repo devotional data, never invented, never dated): TeeVo on the teens home, Rhapsody on the youth home; kids already led with the daily Kiddies devotional, and the featured lesson now rotates through the whole library daily | `src/app/teens/page.tsx`, `src/app/youth/page.tsx`, `src/app/kids/page.tsx` |
+| 2 | The children's site had **zero** salvation links — a child who wants Jesus has no door | **"Jesus and Me"** on the Parents' Corner: a prayer a parent and child can say together, next steps, celebrate-and-follow-up via /kids/contact, link to /salvation; **New Life in Christ** added to the kids footer | `src/app/kids/parents/page.tsx`, `src/app/kids/KidsFooter.tsx` |
+| 3 | Grounding and prayer were one drawer away only on the main site | Foundation School strip on teens + youth homes; **Watch Live — CeFlix** and **Prayer & Counselling** quick actions in the teens/youth drawer | `src/components/Header.tsx`, both homes |
+| 4 | Distractions: a duplicate serve section, two teens galleries, a 15-card platform wall, a cross glyph used as decoration | Serve sections merged into one pathway (with journey chips); one "in pictures" gallery (inside Gather); grid trimmed to 6 with a new **/platforms** directory page (every official platform, per site, sitemap included); ✝ removed from the salvation CTA | `src/app/page.tsx`, `src/app/platforms/page.tsx`, `src/app/teens/page.tsx` |
+| 5 | Souls won = testimonies that build faith | Youth R.I.S.E. outreach block now invites **"Share a testimony →"**; the main home already leads with the Healing testimony (confirmed, kept) | `src/app/youth/page.tsx` |
+
+Contrast tones of the new strips were darkened to AA-passing values; /platforms, /teens, /youth, /kids and /kids/parents audit CLEAN (wcag2a/2aa/21aa/22aa), and the main home's accepted residue dropped from six nodes to four (third-party embeds).
+
+*"So then faith cometh by hearing, and hearing by the word of God."* — Romans 10:17. Let the Word lead the front door of every home; give even the smallest saint the door to Jesus; keep the paths to grounding and prayer one tap away; remove whatever does not serve those aims. That is the whole review, and now it is built — decently, and in order.
