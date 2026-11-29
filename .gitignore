@@ -37,3 +37,4 @@ public/kids
 .turbo
 tsconfig.tsbuildinfo
 image-search/
+data/
