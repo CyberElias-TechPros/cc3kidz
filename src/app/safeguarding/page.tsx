@@ -15,7 +15,7 @@ export default function SafeguardingPage() {
         <div className="container-cc prose-cc max-w-3xl space-y-6">
           <div className="card p-6">
             <h2 className="text-xl">Child Protection Policy</h2>
-            <p>Only vetted, approved personnel serve in Children's/Teens ministry. Two-adult rule, sign-in/sign-out, authorised pickup, incident reporting. Full policy available at church office.</p>
+            <p>Only vetted, approved personnel serve in Children’s/Teens ministry. Two-adult rule, sign-in/sign-out, authorised pickup, incident reporting. Full policy available at church office.</p>
           </div>
           <div className="card p-6">
             <h2 className="text-xl">Reporting concerns</h2>

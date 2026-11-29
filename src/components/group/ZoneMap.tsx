@@ -77,7 +77,7 @@ export function ZoneMap() {
       <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
         <div className="h-[360px] lg:h-[420px] bg-sand relative">
           {/* leaflet css */}
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+          
           <DynamicMap />
         </div>
         <div className="p-5 bg-white">

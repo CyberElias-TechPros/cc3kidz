@@ -64,7 +64,7 @@ export default async function ChurchPage({ params }: { params: Promise<{ slug: s
 
             <div className="card p-6">
               <h3 className="font-display font-extrabold">About this church</h3>
-              <p className="text-sm leading-7 text-slate-600 mt-2">Part of CC3 Group (PH Zone 3) — under the Loveworld Nation. We are a Christ Embassy church raising champions for Christ in {c.area}. Join us for vibrant worship, deep teaching of God's Word, and a family where you belong.</p>
+              <p className="text-sm leading-7 text-slate-600 mt-2">Part of CC3 Group (PH Zone 3) — under the Loveworld Nation. We are a Christ Embassy church raising champions for Christ in {c.area}. Join us for vibrant worship, deep teaching of God’s Word, and a family where you belong.</p>
               <div className="mt-3 flex gap-2 text-xs">
                 <span className="rounded-full bg-gold/15 px-3 py-1">{c.cells} cells</span>
                 <span className="rounded-full border border-black/10 px-3 py-1">{c.city}</span>

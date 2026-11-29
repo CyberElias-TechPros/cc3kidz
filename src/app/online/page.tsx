@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Countdown from '@/components/Countdown'
 import { nextServiceDate } from '@/lib/dates'
 import { LiveSchedule } from '@/components/group/LiveSchedule'
@@ -35,7 +36,7 @@ export default function OnlinePage() {
             </div>
             <div className="p-5 bg-white flex flex-wrap gap-2">
               <a href="/give#loveWorld-tv" className="btn btn--navy">Join Next Live Service</a>
-              <a href="/services" className="btn btn--ghost">Service Schedule</a>
+              <Link href="/services" className="btn btn--ghost">Service Schedule</Link>
               <a href="/give" className="btn btn--gold">Sponsor Airtime</a>
             </div>
           </div>
@@ -57,7 +58,7 @@ export default function OnlinePage() {
                 <a href="/prayer" className="btn btn--ghost justify-center">Prayer Request</a>
                 <a href="/testimonies" className="btn btn--ghost justify-center">Testimony</a>
                 <a href="/give" className="btn btn--ghost justify-center">Giving</a>
-                <a href="/media" className="btn btn--ghost justify-center">Sermon Notes</a>
+                <Link href="/media" className="btn btn--ghost justify-center">Sermon Notes</Link>
               </div>
             </div>
             <div className="card p-6 bg-gold/10 border-gold/20">

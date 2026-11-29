@@ -121,7 +121,7 @@ export default function TeensPage() {
               <div style={{ marginTop: '.6rem', fontSize: '.68rem', opacity: .8 }}>TeeVo Club: teen-led outreach in secondary schools — leader + assistant + executives, guided by your Pastor.</div>
             </div>
             <div className="lw-teevo__art">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              
               <img src="/assets/images/cc3/teens/teens-tap.jpg" alt="LoveWorld Teens Ministry — Teens Advance Partners" />
               <div className="lw-teevo__caption">
                 <b>Wonders Conference</b> — annual Teens Rhapsody Wonders: miracles, Word &amp; joy. <a href="https://www.teevotogo.org/trwc/" target="_blank" rel="noreferrer" style={{ color: 'var(--ce-navy)', fontWeight: 800, textDecoration: 'underline' }}>teevotogo.org</a>

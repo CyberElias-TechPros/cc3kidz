@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getChurchBySlug } from '@/lib/churches'
 import { ChurchHeader } from '@/components/church/ChurchHeader'
@@ -55,10 +56,10 @@ export default async function ChurchLayout({ children, params }: { children: Rea
           <div>
             <div className="text-xs font-bold tracking-widest uppercase text-white/50">CC3 Group Family</div>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><a href="/group" className="text-white/80 hover:text-white hover:underline">Group Directory (6 Churches)</a></li>
-              <li><a href="/pastors" className="text-white/80 hover:text-white hover:underline">Pastors & Leadership</a></li>
-              <li><a href="/cells" className="text-white/80 hover:text-white hover:underline">Cell Finder</a></li>
-              <li><a href="/" className="text-white/80 hover:text-white hover:underline">Central Church 3 Home</a></li>
+              <li><Link href="/group" className="text-white/80 hover:text-white hover:underline">Group Directory (6 Churches)</Link></li>
+              <li><Link href="/pastors" className="text-white/80 hover:text-white hover:underline">Pastors & Leadership</Link></li>
+              <li><Link href="/cells" className="text-white/80 hover:text-white hover:underline">Cell Finder</Link></li>
+              <li><Link href="/" className="text-white/80 hover:text-white hover:underline">Central Church 3 Home</Link></li>
             </ul>
             <div className="mt-4 text-xs text-white/40">© {new Date().getFullYear()} Christ Embassy Central Church 3 · Port Harcourt Zone 3</div>
           </div>

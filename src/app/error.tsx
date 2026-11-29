@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import Link from 'next/link'
 export default function Error({ error, reset }: { error: Error & { digest?: string }, reset: ()=>void }){
   useEffect(()=>{
     // structured log + best-effort Sentry forward
@@ -16,7 +17,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       {error.digest && <p className="text-xs text-muted mt-1">Ref: {error.digest}</p>}
       <div className="mt-4 flex gap-2 justify-center">
         <button onClick={()=>reset()} className="btn btn--navy">Try again</button>
-        <a href="/" className="btn btn--ghost">Home</a>
+        <Link href="/" className="btn btn--ghost">Home</Link>
       </div>
       <div className="mt-3 text-xs text-muted">If this persists, contact church office. Error logged.</div>
     </div></section>
