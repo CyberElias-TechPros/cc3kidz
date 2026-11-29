@@ -110,3 +110,31 @@ Verified strong: Zod 400s with field-level messages on every POST; CSRF origin-c
 | 10 | /offline diet (strip to text+links) | S |
 
 *All evidence from live runs this session; screenshots in `docs/nav-audit/`; sweep JSONL retained in /tmp (regenerable via `sweep.mjs`/`portals.mjs` at repo root — scratch files, not committed).*
+
+---
+
+## Implementation results (commit f88ff1c)
+
+| Item | Before | After (verified live) |
+|------|--------|----------------------|
+| Contrast (wcag2aa, 26 representative pages) | ~130 nodes | **6 — all emoji false-positives** (axe reads container color; glyphs render as emoji) |
+| select-name | 23 / 16 pages | **0** |
+| label (date input) | 1 | **0** |
+| Soft-404 (200 + not-found UI) | all dynamic routes | **real 404 status** (dynamicParams=false) |
+| Per-slug titles | generic "Event/Message · …" | **unique** (events, media, kids lessons, 3× rhapsody) |
+| Portal h1 / titles / noindex | 0 h1s, generic, indexable | **h1:1 each, per-tab titles, noindex all portals + auth pages** |
+| Canonicals | ~20 missing | **17 more pages covered** |
+| Leaflet | unpkg CSP violations | **self-hosted, console clean** |
+| Gallery | 10 dead fbcdn hotlinks | **10 local real photos** |
+| Kids events images | 4 broken paths | **all 200** |
+| Slider hygiene | autoplay always | **reduced-motion + visibility + hover/focus pause + manual controls** |
+| 600ms forever-poll | FloatingHelpButton | **bounded checks + ResizeObserver** |
+| Analytics rate limit | 20/min (429 spam) | **240/min** (12 rapid beacons all 200) |
+| analytics GET | public | **admin-only** |
+| API envelopes | 5 inconsistent | **{ok:true} everywhere** |
+| Auth forms | no autocomplete | **email/current-password/new-password/name/tel** |
+| Kids hamburger @375 | x=401 off-screen | **x=299 reachable, menu opens** |
+| Reduced-motion gates | 3 bare stylesheets | **all covered** |
+| /offline | 2128 KB | **1908 KB (prefetch off; remainder = shared shell)** |
+
+Remaining known items (deliberate): 9 target-size nodes (structural, P3), kids-quiz loading state has no h1 during fetch (artifact), /offline residual weight is the shared app shell (SW serves it from cache in real offline use).
