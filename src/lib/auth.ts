@@ -80,7 +80,7 @@ export async function verifyUser(email: string, password: string) {
           const g: any = globalThis as any
           g.__cc3.users.push({ id: pu.id, name: pu.name, email: pu.email, phone: pu.phone||undefined, password: pu.passwordHash, role: pu.role as Role, cellId: (pu as any).cellId, department: (pu as any).department, createdAt: pu.createdAt.toISOString() })
         }
-        return { id: pu.id, name: pu.name, email: pu.email, phone: pu.phone, password: pu.passwordHash, role: pu.role as Role, emailVerified: true, cellId: (pu as any).cellId, department: (pu as any).department, createdAt: pu.createdAt.toISOString() }
+        return { id: pu.id, name: pu.name, email: pu.email, phone: pu.phone ?? undefined, password: pu.passwordHash, role: pu.role as Role, emailVerified: true, cellId: (pu as any).cellId, department: (pu as any).department, createdAt: pu.createdAt.toISOString() }
       }
     }
   }catch{}
