@@ -55,7 +55,7 @@ export default function Home() {
             <div className="kl-hero__cta">
               <Link href="/new-here" className="btn btn--navy">Experience the Word this Sunday</Link>
               <Link href="/online" className="btn btn--ghost">Join Our Live Stream →</Link>
-              <Link href="/salvation" className="btn btn--ghost !text-gold-ink">New Life in Christ ✝</Link>
+              <Link href="/salvation" className="btn btn--ghost !text-gold-ink">New Life in Christ</Link>
             </div>
             <div className="kl-hero__hairline" />
           </div>
@@ -233,8 +233,20 @@ export default function Home() {
       <section className="section" style={{background:'#fff', borderTop:'1px solid rgba(14,27,51,0.06)'}}>
         <div className="container-cc">
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',gap:'1rem',flexWrap:'wrap',marginBottom:'1.5rem'}}>
-            <SectionHeading eyebrow="Life at CC3" title="Join a Service Unit" desc="Take your place and function in your divine assignment — with joy, excellence and the power of the Spirit." />
+            <SectionHeading eyebrow="Life at CC3" title="Be Nurtured. Serve. Shine." desc="From first visit to family — take your place, function in your divine assignment, and shine ever brighter with joy, excellence and the power of the Spirit." />
             <Link href="/ministries" className="btn" style={{background:'#fff',border:'1.5px solid #0E1B33',borderRadius:'999px'}}>Directory →</Link>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(150px,100%),1fr))',gap:'0.5rem',margin:'0 0 1rem'}}>
+            {[
+              {l:'Plan a visit',h:'/new-here'},
+              {l:'Join a cell',h:'/cells'},
+              {l:'Foundation School',h:'/foundation-school'},
+              {l:'New Life in Christ',h:'/salvation'},
+            ].map(a=>(
+              <Link key={a.l} href={a.h} style={{display:'flex',gap:'0.5rem',alignItems:'center',padding:'0.55rem 0.65rem',background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'12px',fontSize:'0.8rem',fontWeight:600,color:'#0E1B33',textDecoration:'none'}}>
+                <span style={{width:8,height:8,borderRadius:'50%',background:'#C6A04A',flexShrink:0}}/>{a.l}
+              </Link>
+            ))}
           </div>
           <div className="kl-bento">
             <div className="kl-bento__ministries">
@@ -261,39 +273,6 @@ export default function Home() {
           </div>
           <div style={{textAlign:'center',marginTop:'1.2rem'}}>
             <Link href="/gallery" style={{fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full gallery →</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* NEXT STEPS */}
-      <section className="section" style={{background:'#EAF0F7'}}>
-        <div className="container-cc">
-          <div className="kl-panel">
-            <div className="kl-panel__content">
-              <span className="eyebrow" style={{background:'#fff',border:'1.5px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.7rem',display:'inline-flex',gap:'0.4rem'}}>
-                <span style={{width:7,height:7,borderRadius:'50%',background:'#C6A04A',boxShadow:'0 0 0 4px #fff',display:'inline-block'}}/> Your Journey in Christ
-              </span>
-              <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.9rem',lineHeight:1,marginTop:'0.6rem'}}>Be Nurtured. Serve. Shine.</h2>
-              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem'}}>From first visit to family — a pathway where you are nurtured in the Word, perfected for ministry, and established in righteousness to shine ever brighter.</p>
-              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(140px,100%),1fr))',gap:'0.5rem',margin:'1rem 0'}}>
-                {[
-                  {l:'Plan a visit',h:'/new-here',c:'#fff',i:'◼'},
-                  {l:'Join a cell',h:'/cells',c:'#fff',i:'⬢'},
-                  {l:'Foundation School',h:'/foundation-school',c:'#FEF2F0',i:'⬣'},
-                  {l:'Serve in Church',h:'/ministries',c:'#fff',i:'✦'},
-                ].map(a=>(
-                  <Link key={a.l} href={a.h} style={{display:'flex',gap:'0.5rem',alignItems:'center',padding:'0.55rem 0.65rem',background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'12px',fontSize:'0.8rem',fontWeight:600,color:'#0E1B33',textDecoration:'none'}}>
-                    <span style={{width:26,height:26,borderRadius:'8px',background:a.c,border:'1px solid rgba(14,27,51,0.06)',display:'grid',placeItems:'center',fontSize:'0.65rem'}}>{a.i}</span>{a.l}
-                  </Link>
-                ))}
-              </div>
-              <Link href="/new-here" className="btn btn--navy" style={{borderRadius:'999px',boxShadow:'4px 4px 0 #080f1f'}}>Plan your visit →</Link>
-            </div>
-            <div className="kl-panel__media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={familyUrl} alt="CC3 congregation family" referrerPolicy="no-referrer" />
-              <span style={{position:'absolute',bottom:'1rem',left:'1rem',background:'#0E1B33',color:'#fff',border:'1px solid #fff',borderRadius:'10px',padding:'0.35rem 0.6rem',fontSize:'0.68rem',fontWeight:700,boxShadow:'3px 3px 0 #fff'}}>◆ Sunday 8AM · All welcome</span>
-            </div>
           </div>
         </div>
       </section>
@@ -355,7 +334,8 @@ export default function Home() {
         title="One Church Family — Every Platform You Need"
         sub="From the daily Rhapsody to Healing Streams, PCDL, KingsChat and ReachOut World — the official ministry platforms of Believers' LoveWorld, for your daily walk and global impact."
         audience="main"
-        max={15}
+        max={6}
+        viewAllHref="/platforms"
         style={{ background: '#F8FAFC' }}
       />
 
