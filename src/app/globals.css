@@ -91,6 +91,21 @@ strong, b { font-weight: 700; }
   color: var(--gold-ink, #8f6e2a);
 }
 
+/* ============================================================
+   CANONICAL MINISTRY PALETTE — one foundation, three voices
+   Navy  #0E1B33 → ink #080F1F : the depth of the Word (Ps 42:7)
+   Gold  #C6A04A               : glory — reserved for the things of
+                                 the Spirit (Col 1:27); as TEXT on
+                                 light, only --gold-ink (#7a5c00/#8f6e2a)
+   White / ivory               : righteousness (2 Cor 5:21)
+   Teens accents, by meaning:
+     gold  = the Word (TeeVo/Rhapsody CTAs) — the loudest voice
+     coral = Go (outreach, soul-winning, events) — text as #B4533B
+     teal  = Gather (cells, clubs, community)
+     violet= Grow (study, mentorship, creativity)
+   The salvation door never wears an accent — always gold on navy.
+   ============================================================ */
+
 .text-gold-ink {
   color: var(--gold-ink);
 }
