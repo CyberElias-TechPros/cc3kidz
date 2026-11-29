@@ -10,7 +10,7 @@
 /* Swiss Hero */
 .youth-swiss-hero {
   position: relative;
-  background: #0E1B33;
+  background: linear-gradient(180deg, #0E1B33 0%, #0A1226 55%, #080F1F 100%);
   color: #fff;
   overflow: hidden;
   min-height: 460px;
@@ -24,7 +24,7 @@
 }
 .youth-swiss-hero__overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, #0E1B33 0%, #0E1B33 38%, rgba(15,23,42,0.15) 70%, transparent 100%);
+  background: linear-gradient(90deg, #0E1B33 0%, #0E1B33 38%, rgba(8,15,31,0.15) 70%, transparent 100%);
 }
 .youth-swiss-hero__inner {
   position: relative; z-index: 1;

@@ -137,7 +137,7 @@
 .kl-parents__note{ background:#EAF0F7; border:1.5px solid rgba(14,27,51,0.08); border-radius:16px; padding:1.2rem 1.3rem; box-shadow:0 8px 24px -12px rgba(14,27,51,0.1); }
 
 /* FINAL CTA — dark Navy, Vermilion glow only, Navy-ink shadow */
-.kl-final{ position:relative; overflow:hidden; border-radius:24px; padding:clamp(2.2rem,5vw,3.5rem) clamp(1.3rem,3vw,2.5rem); text-align:center; color:#fff; background: radial-gradient(600px 380px at 88% 88%, rgba(232,76,48,0.16), transparent 60%), linear-gradient(135deg,#080f1f 0%, #0E1B33 55%, #132040 100%); border:1.5px solid #080f1f; box-shadow:6px 6px 0 var(--kl-navy-ink); }
+.kl-final{ position:relative; overflow:hidden; border-radius:24px; padding:clamp(2.2rem,5vw,3.5rem) clamp(1.3rem,3vw,2.5rem); text-align:center; color:#fff; background: radial-gradient(600px 380px at 88% 88%, rgba(198,160,74,0.10), transparent 60%), linear-gradient(135deg,#0E1B33 0%, #080f1f 100%); border:1.5px solid #080f1f; box-shadow:6px 6px 0 var(--kl-navy-ink); }
 
 /* Event grid legacy hidden — editorial used */
 .kl-event-grid{ display:none; }

@@ -276,7 +276,7 @@ export default function Home() {
               <figure key={t.w} style={{background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'20px',padding:'1.4rem',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
                 <div style={{width:32,height:2,background:'#C6A04A',borderRadius:999}} />
                 <blockquote style={{fontFamily:'var(--font-display),serif',fontWeight:700,fontSize:'1.02rem',lineHeight:1.35,color:'#0E1B33',marginTop:'0.4rem'}}>“{t.q}”</blockquote>
-                <figcaption style={{marginTop:'auto',fontSize:'0.76rem',fontWeight:700,color:'#5b6b80'}}>{t.w} · <span style={{color:'#C6A04A'}}>{t.c}</span> · {t.d}</figcaption>
+                <figcaption style={{marginTop:'auto',fontSize:'0.76rem',fontWeight:700,color:'#5b6b80'}}>{t.w} · <span style={{color:'#7a5c00'}}>{t.c}</span> · {t.d}</figcaption>
               </figure>
             ))}
           </div>
@@ -339,7 +339,7 @@ export default function Home() {
       <section className="section" style={{background:'#fff'}}>
         <div className="container-cc kl-contact-grid">
           <div>
-            <div style={{fontSize:'0.7rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#C6A04A'}}>Contact & Location</div>
+            <div style={{fontSize:'0.7rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#7a5c00'}}>Contact & Location</div>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.6rem',marginTop:'0.4rem'}}>Find us in Port Harcourt</h2>
             <p style={{color:'#5b6b80',marginTop:'0.4rem',fontSize:'0.9rem'}}>{site.address}</p>
             <div style={{display:'flex',gap:'0.5rem',marginTop:'0.9rem'}}>
