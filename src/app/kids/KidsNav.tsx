@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const NAV = [
   { label: 'Home', href: '/kids', page: '/kids' },
@@ -27,6 +27,13 @@ const MOBILE = [
 export default function KidsNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
   const isActive = (href: string) => pathname === href || (href !== '/kids' && pathname?.startsWith(href))
 
   return (

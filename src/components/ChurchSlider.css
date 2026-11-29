@@ -126,19 +126,20 @@
 }
 
 .church-slider__dot {
-  width: 8px;
-  height: 8px;
+  /* WCAG 2.5.8: 24px hit area; the visible 8px dot is painted inside via content-box */
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 0;
+  border: 8px solid transparent;
   padding: 0;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.45) content-box;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .church-slider__dot.on {
-  background: #c6a66b;
-  transform: scale(1.15);
+  background: #c6a66b content-box;
+  transform: scale(1.05);
 }
 
 /* mobile — minimize heavy effects: no arrows, tighter captions */

@@ -22,7 +22,7 @@ export default function sitemap(): Entry[] {
   const routes = [
     ['', 1], ['/about', 0.8], ['/pastors', 0.7], ['/services', 0.9], ['/group', 0.7], ['/ministries', 0.8],
     ['/cells', 0.8], ['/events', 0.9], ['/media', 0.8], ['/testimonies', 0.6], ['/prayer', 0.7], ['/new-here', 0.9],
-    ['/foundation-school', 0.7], ['/outreach', 0.6], ['/give', 0.9], ['/contact', 0.8], ['/online', 0.8],
+    ['/foundation-school', 0.7], ['/salvation', 0.9], ['/outreach', 0.6], ['/give', 0.9], ['/contact', 0.8], ['/online', 0.8],
     ['/gallery', 0.5], ['/resources', 0.5], ['/calendar', 0.6], ['/faq', 0.5], ['/safeguarding', 0.6],
     ['/impact', 0.6], ['/search', 0.3], ['/news', 0.6], ['/rhapsody', 0.9],
     ['/teens', 0.9], ['/teens/about', 0.6], ['/teens/church', 0.7], ['/teens/word', 0.6], ['/teens/activities', 0.6],

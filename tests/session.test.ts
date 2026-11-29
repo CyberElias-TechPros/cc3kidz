@@ -15,8 +15,8 @@ describe('session HMAC', () => {
   })
   it('rejects legacy unsigned in prod', () => {
     const orig = process.env.NODE_ENV
-    process.env.NODE_ENV = 'production'
+    ;(process.env as any).NODE_ENV = 'production'
     expect(verifySessionCookie('u123')).toBe(null)
-    process.env.NODE_ENV = orig
+    ;(process.env as any).NODE_ENV = orig
   })
 })

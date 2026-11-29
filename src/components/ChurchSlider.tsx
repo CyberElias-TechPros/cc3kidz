@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useIsMobile } from '@/components/effects/useIsMobile'
 import './ChurchSlider.css'
 
@@ -60,6 +60,21 @@ export default function ChurchSlider({
   const go = useCallback((k: number) => setI(((k % n) + n) % n), [n])
   const active = slides[i]
 
+  // obey the hand: touch swipe + arrow keys change slides
+  const touchX = useRef<number | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null || n < 2) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    touchX.current = null
+    if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1)
+  }
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (n < 2) return
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1) }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1) }
+  }
+
   return (
     <div
       className={`church-slider ${className}`}
@@ -69,6 +84,10 @@ export default function ChurchSlider({
       aria-label={active?.alt || 'Photo carousel'}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onKeyDown={onKeyDown}
+      tabIndex={0}
     >
       {slides.map((s, k) => (
         // eslint-disable-next-line @next/next/no-img-element

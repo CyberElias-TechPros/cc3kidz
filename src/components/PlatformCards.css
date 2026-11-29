@@ -111,6 +111,11 @@
   color: #0e1b33;
 }
 
+.pl-card__badge--outreach {
+  /* evangelism/outreach thrust — emerald, AA on white text */
+  background: #0f7a3d;
+}
+
 .pl-card__blurb {
   font-size: 0.74rem;
   line-height: 1.5;

@@ -20,7 +20,7 @@ export type Platform = {
   icon: string
   audience: PlatformAudience[]
   featured?: boolean
-  badge?: 'LIVE' | 'PARTNER' | 'FREE APP' | 'GLOBAL' | 'CONFERENCE'
+  badge?: 'LIVE' | 'PARTNER' | 'FREE APP' | 'GLOBAL' | 'CONFERENCE' | 'OUTREACH'
   cta?: string
   urlVerified?: boolean
   /** footer-chip priority for this platform's primary scope (1 = first) */

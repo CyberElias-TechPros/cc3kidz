@@ -36,8 +36,42 @@ export async function PATCH(req: Request){
   const statusByAction: Record<string, string> = { approve: 'active', graduate: 'graduated', reopen: 'pending' }
   const nextStatus = statusByAction[b.action] ?? b.status
   if (nextStatus && ['pending','active','graduated'].includes(nextStatus)) t.status = nextStatus
+  if (typeof b.cohort === 'string' && b.cohort.length <= 80) t.cohort = b.cohort
+  // approving a registration places the student in the next cohort when none is set
+  if (b.action === 'approve' && !t.cohort) {
+    try {
+      const cohorts = require('@/data/foundationCohorts.json').cohorts
+      t.cohort = cohorts.find((c: any) => c.status === 'upcoming')?.id || cohorts[0]?.id
+    } catch {}
+  }
   t.statusUpdatedAt = new Date().toISOString()
   try{require('@/lib/persist').scheduleFlush('foundationRegs')}catch{}
+
+  // follow-up: notify the student in-app when the registration belongs to a member
+  // account (matched by phone), plus best-effort email when an address exists.
+  try {
+    const { getUsers } = await import('@/lib/auth')
+    const matched = b.action === 'approve' || b.action === 'graduate'
+      ? getUsers().find((u: any) => u.phone && u.phone.replace(/\D/g, '').slice(-9) === String(t.phone || '').replace(/\D/g, '').slice(-9))
+      : null
+    if (matched) {
+      const copy: Record<string, { title: string; body: string }> = {
+        approve: { title: 'Foundation School — you are in!', body: 'Your registration has been approved and your placement in the next class confirmed. Sign in and open Foundation School to begin Classes 1-7.' },
+        graduate: { title: 'Foundation School — congratulations, graduate!', body: 'All classes, assignments and examinations are complete. Your certificate is ready in the member portal.' },
+      }
+      const msg = copy[b.action]
+      if (msg) {
+        const uid = require('@/lib/store').uid
+        store.notifications.push({ id: uid(), userId: matched.id, title: msg.title, body: msg.body, href: '/member/foundation', read: false, createdAt: new Date().toISOString() })
+        try{require('@/lib/persist').scheduleFlush('notifications')}catch{}
+        if (matched.email) {
+          const { sendEmail } = await import('@/lib/email')
+          sendEmail({ to: matched.email, subject: msg.title, text: msg.body }).catch(() => {})
+        }
+      }
+    }
+  } catch {}
+
   await logAudit(req, `foundation.${b.action ?? 'status'}:${t.status}`, 'FoundationReg', t.id)
   return jsonOk({ registration:t })
 }

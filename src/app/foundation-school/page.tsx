@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import FoundationForm from '@/components/forms/FoundationForm'
 import modules from '@/data/foundationModules.json'
 export const metadata = {
@@ -11,6 +12,8 @@ export default function FoundationSchoolPage() {
           <div className="eyebrow !text-gold">Growth in the Word &middot; Discipleship</div>
           <h1 className="font-display font-black text-[2.4rem] leading-none mt-2">Foundation School</h1>
           <p className="text-slate-200 mt-3 max-w-2xl leading-7">Raised, established and perfected in the Word — the ordained pathway for every new creation in Christ to be grounded, grow, and function gloriously in the household of faith. Glory to God!</p>
+          <p className="mt-2 text-xs"><Link href="/foundation-school/verify" className="text-slate-300 underline">Graduate? Third parties can verify a certificate here →</Link></p>
+          <p className="mt-3 text-sm"><Link href="/salvation" className="text-gold font-bold underline">Not born again yet? Begin a new life in Christ today →</Link></p>
         </div>
       </section>
       <section className="section">

@@ -55,6 +55,7 @@ export default function Home() {
             <div className="kl-hero__cta">
               <Link href="/new-here" className="btn btn--navy">Experience the Word this Sunday</Link>
               <Link href="/online" className="btn btn--ghost">Join Our Live Stream →</Link>
+              <Link href="/salvation" className="btn btn--ghost !text-gold-ink">New Life in Christ ✝</Link>
             </div>
             <div className="kl-hero__hairline" />
           </div>

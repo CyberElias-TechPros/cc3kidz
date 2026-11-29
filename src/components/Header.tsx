@@ -73,6 +73,18 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname])
 
+  // Escape closes the drawer; lock body scroll while it is open
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
   const current = getChurch(pathname)
   const isTeens = current === '/teens'
   const isYouth = current === '/youth'
@@ -125,7 +137,7 @@ export default function Header() {
             className="h-11 w-11 md:h-14 md:w-14 object-contain flex-shrink-0"
             style={{ filter: 'drop-shadow(0 1px 2px rgba(14,27,51,0.10))' }}
           />
-          <div className="leading-tight">
+          <div className="leading-tight max-w-[170px] xl:max-w-[210px]">
             <div className="brand-title font-display font-extrabold text-[0.95rem] tracking-tight text-navy">{brand.title}</div>
             <div className="brand-sub text-[0.70rem] font-semibold tracking-[0.12em] uppercase text-muted">{brand.sub}</div>
             <div className="hidden md:block text-[0.62rem] font-bold tracking-[0.14em] uppercase text-[#6f5315] leading-none mt-0.5">{brand.sub2}</div>
@@ -133,7 +145,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav — contextual */}
-        <nav className="hidden lg:flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <nav className="hidden xl:flex flex-wrap items-center gap-x-0.5 gap-y-0.5" aria-label="Primary">
           {navItems.map(l => {
             const isActive = l.href === '/teens' || l.href === '/youth' || l.href === '/'
               ? pathname === l.href
@@ -142,7 +154,8 @@ export default function Header() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`px-3 py-2 text-sm font-medium transition border-b-2 whitespace-nowrap ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-2.5 py-2 text-[13px] font-medium transition border-b-2 whitespace-nowrap ${
                   isActive
                     ? 'text-navy border-gold'
                     : 'text-charcoal border-transparent hover:text-navy hover:border-black/10'
@@ -168,7 +181,7 @@ export default function Header() {
           </div>
           {isTeens ? (
             <>
-              <Link href="/teens/connect" className="btn btn--ghost !py-2 !px-4 text-sm">
+              <Link href="/teens/connect" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Contact
               </Link>
@@ -176,7 +189,7 @@ export default function Header() {
             </>
           ) : isYouth ? (
             <>
-              <Link href="/youth/connect" className="btn btn--ghost !py-2 !px-4 text-sm">
+              <Link href="/youth/connect" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Contact
               </Link>
@@ -184,7 +197,7 @@ export default function Header() {
             </>
           ) : (
             <>
-              <Link href="/online" className="btn btn--ghost !py-2 !px-4 text-sm">
+              <Link href="/online" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Watch Live
               </Link>
@@ -202,7 +215,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 px-4 py-2 text-sm font-bold text-navy hover:border-gold hover:bg-gold-faint transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 px-4 py-2 text-sm font-bold text-navy hover:border-gold hover:bg-gold-faint transition-colors whitespace-nowrap"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
@@ -216,7 +229,7 @@ export default function Header() {
           onClick={() => setOpen(v => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="lg:hidden h-10 w-10 grid place-items-center rounded-lg border border-black/10 bg-white"
+          className="xl:hidden h-10 w-10 grid place-items-center rounded-lg border border-black/10 bg-white"
         >
           <span className="space-y-1.5">
             <span className={`block h-0.5 w-5 bg-navy transition ${open ? 'translate-y-2 rotate-45' : ''}`} />
@@ -228,19 +241,25 @@ export default function Header() {
 
       {/* mobile drawer */}
       {open && (
-        <div className="lg:hidden border-t border-black/5 bg-white">
+        <div className="xl:hidden border-t border-black/5 bg-white max-h-[calc(100vh-72px)] overflow-y-auto">
           <div className="container-cc py-4 flex flex-col gap-1">
-            {navItems.map(l => (
+            <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-1 pb-1">Menu</div>
+            {navItems.map(l => {
+              const active = pathname === l.href || (l.href !== '/' && pathname?.startsWith(l.href))
+              return (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={active ? 'page' : undefined}
                 className={`px-4 py-3 rounded-lg text-[0.95rem] font-medium ${
-                  pathname === l.href || (l.href !== '/' && pathname?.startsWith(l.href)) ? 'bg-navy text-white' : 'bg-black/[0.03] text-charcoal'
+                  active ? 'bg-navy text-white' : 'bg-black/[0.03] text-charcoal'
                 }`}
               >
                 {l.label}
               </Link>
-            ))}
+              )
+            })}
+            <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-1 pt-3 pb-1">Quick actions</div>
             <div className="flex gap-2 pt-3 border-t border-black/5 mt-2">
               {otherChurches.map(c => (
                 <Link key={c.href} href={c.href} className="flex-1 btn btn--ghost justify-center text-sm">

@@ -42,7 +42,7 @@ function getEnv(){
       SENTRY_DSN: process.env.SENTRY_DSN || undefined,
     } as any
   }
-  return _parsed
+  return _parsed! // try/catch always assigns; the failure path installs safe defaults
 }
 
 export const env = getEnv()

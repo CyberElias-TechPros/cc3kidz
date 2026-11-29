@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, useCallback } from 'react'
 import modules from '@/data/foundationModules.json'
+import cohortsData from '@/data/foundationCohorts.json'
 
 type Cls = typeof modules.classes[number]
 const CLASSES = modules.classes as Cls[]
@@ -48,6 +49,13 @@ export default function AdminFoundation() {
     load()
   }
 
+  const assignCohort = async (id: string, cohort: string) => {
+    setBusyId(id)
+    await fetch('/api/foundation', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, cohort }) }).catch(() => {})
+    setBusyId(null)
+    load()
+  }
+
   const statusBadge = (status?: string) => {
     const s = status || 'pending'
     const map: Record<string, string> = {
@@ -74,6 +82,25 @@ export default function AdminFoundation() {
       </div>
 
       <div className="card p-6">
+        <h3 className="font-display font-extrabold">Cohorts</h3>
+        <p className="text-xs text-muted mt-1">Approving a registration places the student in the next cohort — assign or move students with the cohort dropdown in the registrations table below.</p>
+        <div className="mt-3 grid sm:grid-cols-3 gap-3 text-sm">
+          {cohortsData.cohorts.map(co => {
+            const students = regs.filter((r: any) => r.cohort === co.id && (r.status || 'pending') !== 'graduated').length
+            const grads = regs.filter((r: any) => r.cohort === co.id && r.status === 'graduated').length
+            return (
+              <div key={co.id} className={`rounded-xl border p-3 ${co.status === 'active' ? 'border-emerald-300 bg-emerald-50' : co.status === 'graduated' ? 'border-gold/40 bg-gold/10' : 'border-black/10 bg-white'}`}>
+                <div className="font-semibold">{co.label}</div>
+                <div className="text-xs text-muted mt-1">{co.status === 'graduated' ? `${grads} graduates recorded` : `${students} students placed`}</div>
+                <div className="text-[11px] text-muted mt-1">{co.note}</div>
+                <div className="text-[11px] mt-1.5 font-semibold text-navy">Graduation ceremony: {co.status === 'graduated' ? 'held' : 'to be announced'}</div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="card p-6">
         <h3 className="font-display font-extrabold">Registrations — approve &amp; graduate</h3>
         <p className="text-xs text-muted mt-1">New registrations arrive as <em>pending</em>. Approve to place the student in the next class; graduate when all 7 classes, assignments and exams are complete (exams ≥ 50%).</p>
         <div className="mt-3 overflow-x-auto">
@@ -91,7 +118,18 @@ export default function AdminFoundation() {
                     <td className="py-2 pr-3 font-semibold">{r.name}</td>
                     <td className="py-2 pr-3 text-xs text-muted">{r.email}{r.phone ? ` · ${r.phone}` : ''}</td>
                     <td className="py-2 pr-3 text-xs text-muted">{r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-GB') : '—'}</td>
-                    <td className="py-2 pr-3">{statusBadge(r.status)}</td>
+                    <td className="py-2 pr-3">
+                      {statusBadge(r.status)}
+                      <select
+                        aria-label={`Cohort for ${r.name}`}
+                        value={r.cohort || ''}
+                        onChange={e => assignCohort(r.id, e.target.value)}
+                        className="block mt-1 rounded-lg border border-black/10 px-2 py-1 text-[11px] bg-white"
+                      >
+                        <option value="">— no cohort —</option>
+                        {cohortsData.cohorts.map(co => <option key={co.id} value={co.id}>{co.label}</option>)}
+                      </select>
+                    </td>
                     <td className="py-2">
                       <span className="flex gap-1.5">
                         {(r.status || 'pending') === 'pending' && (

@@ -1,4 +1,5 @@
 'use client'
+import { trackConversion } from '@/components/AnalyticsBeacon'
 import { useState } from 'react'
 
 export default function PlanVisitForm() {

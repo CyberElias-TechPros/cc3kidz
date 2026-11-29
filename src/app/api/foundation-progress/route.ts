@@ -49,7 +49,7 @@ export async function POST(req: Request){
     try{
       const { getPrisma } = await import('@/lib/prisma')
       const prisma = getPrisma()
-      if (prisma) prisma.foundationProgress.upsert({ where:{ userId_moduleSlug:{ userId:user.id, moduleSlug } } as any, update:{ completed: !!completed, score }, create:{ userId:user.id, moduleSlug, completed: !!completed, score } }).catch(()=>{})
+      if (prisma) prisma.foundationProgress.upsert({ where:{ userId_moduleSlug_kind:{ userId:user.id, moduleSlug, kind: kind || 'module' } } as any, update:{ completed: !!completed, score, kind }, create:{ userId:user.id, moduleSlug, kind: kind || 'module', completed: !!completed, score } }).catch(()=>{})
     }catch{}
     return jsonOk({ progress: existing })
   } else {
@@ -59,7 +59,7 @@ export async function POST(req: Request){
     try{
       const { getPrisma } = await import('@/lib/prisma')
       const prisma = getPrisma()
-      if (prisma) prisma.foundationProgress.create({ data:{ userId:user.id, moduleSlug, completed: !!completed, score } as any }).catch(()=>{})
+      if (prisma) prisma.foundationProgress.create({ data:{ userId:user.id, moduleSlug, kind: kind || 'module', completed: !!completed, score } as any }).catch(()=>{})
     }catch{}
     return jsonOk({ progress: rec })
   }

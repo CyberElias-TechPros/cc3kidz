@@ -166,11 +166,24 @@ model FoundationProgress {
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   moduleSlug String
+  // record kind per the Foundation School Manual assessment structure:
+  // module (studied) | attendance (30%) | assignment (30%) | exam (40%, score 0-100)
+  kind       String   @default("module")
   completed  Boolean  @default(false)
   score      Int?
   updatedAt  DateTime @updatedAt
-  @@unique([userId, moduleSlug])
+  @@unique([userId, moduleSlug, kind])
 }
+
+/// Server mirror of the Rhapsody gamification engine (client is fast path).
+/// One snapshot per signed-in user or anonymous device key.
+model GamificationProgress {
+  id        String   @id @default(cuid())
+  key       String   @unique // "user:<id>" or "device:<gid>"
+  progress  Json
+  updatedAt DateTime @updatedAt
+}
+
 
 model GivingFund {
   id          String   @id @default(cuid())
