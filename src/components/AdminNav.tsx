@@ -10,6 +10,7 @@ const links = [
   { href: '/admin/people', label: 'People & Visitors' },
   { href: '/admin/cells', label: 'Cells' },
   { href: '/admin/prayer', label: 'Prayer' },
+  { href: '/admin/converts', label: 'Souls & Follow-up' },
   { href: '/admin/foundation', label: 'Foundation School' },
   { href: '/admin/volunteers', label: 'Volunteers' },
   { href: '/admin/giving', label: 'Giving' },

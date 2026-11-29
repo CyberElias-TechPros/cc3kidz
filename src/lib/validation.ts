@@ -18,6 +18,22 @@ export const prayerSchema = z.object({
   confidential: z.boolean().optional().default(true),
   followUp: z.boolean().optional().default(false),
 })
+export const convertSchema = z.object({
+  name: z.string().min(2).max(80),
+  phone: z.string().min(7).max(20),
+  email: z.string().email().max(120).optional().or(z.literal('')),
+  ageGroup: z.enum(['adult','youth','teen','child']),
+  source: z.enum(['salvation-page','member-report','kids-parent']).default('salvation-page'),
+  note: z.string().max(500).optional().or(z.literal('')),
+  guardianName: z.string().max(80).optional().or(z.literal('')),
+  guardianContact: z.string().max(80).optional().or(z.literal('')),
+})
+export const convertPatchSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(['new','contacted','visited','placed','enrolled','grounded']).optional(),
+  assignedTo: z.string().max(80).optional(),
+})
+
 export const testimonySchema = z.object({
   name: z.string().min(2).max(80),
   title: z.string().min(5).max(120),

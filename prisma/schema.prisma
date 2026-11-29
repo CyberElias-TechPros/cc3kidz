@@ -40,6 +40,23 @@ model User {
   auditLogs          AuditLog[]
 }
 
+model Convert {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String?
+  email       String?
+  ageGroup    String   @default("adult") // adult | youth | teen | child
+  source      String   @default("salvation-page") // salvation-page | member-report | kids-parent
+  note        String?
+  status      String   @default("new") // new | contacted | visited | placed | enrolled | grounded
+  assignedTo  String?
+  reporterId  String?
+  decisionDate DateTime @default(now())
+  createdAt   DateTime @default(now())
+  @@index([status])
+  @@index([createdAt])
+}
+
 model Visit {
   id        String   @id @default(cuid())
   name      String
