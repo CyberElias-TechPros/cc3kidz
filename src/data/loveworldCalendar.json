@@ -1,0 +1,35 @@
+{
+  "note": "Global ministry programmes of Christ Embassy / LoveWorld Inc. Dates as publicly announced on official LoveWorld channels; new editions through 2027 are announced progressively. Times are confirmed close to each broadcast — always verify via the official platforms below.",
+  "sources": [
+    { "name": "Hello Loveworld", "url": "http://helloloveworld.org" },
+    { "name": "Pastor Chris Online", "url": "http://pastorchris.online" },
+    { "name": "Healing Streams", "url": "http://healingstreams.org" },
+    { "name": "KingsChat", "url": "https://www.kingschat.com" }
+  ],
+  "confirmed": [
+    { "title": "IPPC in Your City", "start": "2026-12-02", "end": "2026-12-05", "kind": "Conference", "note": "Local editions of the International Pastors' and Partners' Conference programme" },
+    { "title": "December Global Communion Service", "start": "2026-12-06", "kind": "Communion", "with": "Pastor Chris", "note": "Time and details via Pastor Chris Online" },
+    { "title": "December 7th Royal Thanksgiving Service", "start": "2026-12-07", "kind": "Thanksgiving" },
+    { "title": "End of the Year Thanksgiving", "start": "2026-12-13", "kind": "Thanksgiving" },
+    { "title": "Christmas Eve Praise Service", "start": "2026-12-24", "kind": "Praise", "with": "Pastor Chris" },
+    { "title": "Sons of Ministry Conference", "start": "2026-12-27", "end": "2026-12-29", "kind": "Conference" },
+    { "title": "Global Prayer and Fasting", "start": "2026-12-29", "end": "2026-12-31", "kind": "Prayer" },
+    { "title": "New Year's Eve Service", "start": "2026-12-31", "kind": "Watch Night", "with": "Pastor Chris", "note": "Annual watch-night / crossover service, typically broadcast from evening into midnight WAT (GMT+1)" },
+    { "title": "IPPC in Your City — Second Option", "start": "2027-01-06", "end": "2027-01-09", "kind": "Conference" },
+    { "title": "IPPC in Your City — Third Option", "start": "2027-01-13", "end": "2027-01-16", "kind": "Conference" },
+    { "title": "Global Service", "start": "2027-01-17", "kind": "Global Service", "with": "Pastor Chris" },
+    { "title": "Global Prayer and Fasting", "start": "2027-01-19", "end": "2027-01-21", "kind": "Prayer" },
+    { "title": "Your Loveworld Specials — Season 13, Phase 1", "start": "2027-02-03", "end": "2027-02-05", "kind": "Teaching" },
+    { "title": "MBTC 18", "start": "2027-02-08", "end": "2027-02-12", "kind": "Training" },
+    { "title": "Praise Night", "start": "2027-02-21", "kind": "Praise", "with": "Pastor Chris" },
+    { "title": "Global Prayer and Fasting", "start": "2027-02-23", "end": "2027-02-25", "kind": "Prayer" }
+  ],
+  "recurring": [
+    { "title": "Global Communion Service", "pattern": "First Sunday of every month", "with": "Pastor Chris", "note": "Typically afternoon/evening WAT (GMT+1)" },
+    { "title": "Healing Streams Live Healing Services", "pattern": "Periodic multi-day global broadcasts", "note": "Commonly around spring (March), mid-year (July) and autumn (October) — exact editions announced on the Healing Streams platform" },
+    { "title": "Your Loveworld Specials", "pattern": "Multi-day teaching and prayer seasons in phases across the year" },
+    { "title": "Global Day of Prayer & Global Prayer and Fasting", "pattern": "Periodic multi-day editions announced on the LoveWorld schedule" },
+    { "title": "Praise Nights with Pastor Chris", "pattern": "Periodic special worship broadcasts" },
+    { "title": "IPPC, LoveWorld Expo & ministry conferences", "pattern": "Flagship gatherings, typically second half of the year", "note": "Exact 2027 dates announced via official LoveWorld channels" }
+  ]
+}
