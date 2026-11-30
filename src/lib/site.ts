@@ -1,3 +1,15 @@
+import groupChurches from '@/data/groupChurches.json'
+
+// Nav items may be a flat link (href) or a grouped dropdown (children).
+// Groups carry no landing href — the panel lists their doors; close on Escape/navigation.
+export type NavChild = { label: string; href: string; note?: string }
+export type NavItem = { label: string; href?: string; children?: NavChild[] }
+
+const groupChildren: NavChild[] = [
+  { label: 'Family overview — CC3 Group', href: '/group' },
+  ...(groupChurches as any[]).map(c => ({ label: c.shortName as string, href: `/churches/${c.slug}` as string, note: (c.area as string).split('—')[0].trim() })),
+]
+
 export const site = {
   name: 'Christ Embassy Central Church 3',
   shortName: 'CE Central Church 3',
@@ -35,15 +47,19 @@ export const site = {
   },
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Pastors', href: '/pastors' },
+    { label: 'About', children: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Pastors', href: '/pastors' },
+    ] },
     { label: 'Services', href: '/services' },
-    { label: 'Group', href: '/group' },
-    { label: 'Cells', href: '/cells' },
-    { label: 'Events', href: '/events' },
+    { label: 'Group', children: groupChildren },
+    { label: 'Community', children: [
+      { label: 'Cells & Groups', href: '/cells' },
+      { label: 'Events', href: '/events' },
+    ] },
     { label: 'Media', href: '/media' },
     { label: "I'm New", href: '/new-here' }
-  ],
+  ] as NavItem[],
   quickActions: [
     { label: 'Watch Live', href: '/online' },
     { label: 'Give', href: '/give', variant: 'gold' as const },

@@ -3904,3 +3904,82 @@ button.gallery-card {
     scroll-behavior: auto !important;
   }
 }
+
+/* Grouped navbar dropdowns — grouped related items (Learn / Fun) */
+.nav-drop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-drop > summary {
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-drop > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-drop > summary:hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.nav-drop > summary.is-active {
+  background: var(--purple);
+  color: #fff;
+}
+
+.nav-drop[open] > summary {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.nav-drop-panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 60;
+  min-width: 15rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgba(31, 22, 64, 0.18);
+  padding: 0.35rem;
+}
+
+.nav-drop-panel a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.7rem;
+  font-size: 0.87rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nav-drop-panel a:hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.nav-drop-panel a.is-active {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* Grouped mobile menu headings */
+.mobile-menu__heading {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.9rem 0.4rem 0.2rem;
+}
