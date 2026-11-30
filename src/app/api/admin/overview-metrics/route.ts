@@ -27,6 +27,11 @@ export async function GET(req: Request) {
   const streak7 = store.gamification.filter((g: any) => g?.progress?.streak >= 7).length
   const inCell = members.filter((u: any) => u.cellId).length
 
+  // no family member waits unseen: self-registered accounts waiting for the church office
+  // (same 48h ageing courtesy as the souls board)
+  const pendingActivations = users.filter((u: any) => u.emailVerified === false)
+  const actAgeing = pendingActivations.filter((u: any) => hoursBetween(u.createdAt, new Date().toISOString()) > 48).length
+
   // funnel: how far souls have travelled — reached(N) = souls at stage ≥ N
   const reached = CONVERT_STAGES.map((_, i) => converts.filter(c => CONVERT_STAGES.indexOf(c.status) >= i).length)
   const funnel = CONVERT_STAGES.slice(0, -1).map((s, i) => ({
@@ -41,6 +46,7 @@ export async function GET(req: Request) {
       contactedIn48: { value: measured.length ? Math.round((contactedIn48 / measured.length) * 100) : null, contactedIn48, measured: measured.length, ageing },
       streak7: { value: members.length ? Math.round((streak7 / members.length) * 100) : null, streak7, members: members.length },
       inCell: { value: members.length ? Math.round((inCell / members.length) * 100) : null, inCell, members: members.length },
+      activations: { pending: pendingActivations.length, ageing: actAgeing },
     },
     funnel,
     totalDecisions: converts.length,

@@ -4,7 +4,7 @@ import { getUsers } from '@/lib/auth'
 export async function GET(req: Request){
   const { error: e } = requireRole(req as any, ['admin','superadmin'])
   if (e) return e
-  const users = getUsers().map(u=> ({ id:u.id, name:u.name, email:u.email, phone:u.phone, role:u.role, cellId:u.cellId, department:u.department, createdAt:u.createdAt }))
+  const users = getUsers().map(u=> ({ id:u.id, name:u.name, email:u.email, phone:u.phone, role:u.role, cellId:u.cellId, department:u.department, emailVerified: u.emailVerified, createdAt:u.createdAt }))
   return Response.json({ users, count: users.length })
 }
 

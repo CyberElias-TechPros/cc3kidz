@@ -30,16 +30,17 @@ export default function AdminOverview() {
         <p className="text-sm text-slate-200 mt-2">Live Phase 2/3 metrics + publishing workflow: Draft → Review → Approval → Published</p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { o: 'No decision goes unattended', kr: 'Contacted within 48h', v: stats?.metrics?.kr?.contactedIn48, href: '/admin/converts', note: stats?.metrics?.kr?.contactedIn48?.ageing ? `${stats.metrics.kr.contactedIn48.ageing} soul(s) waiting past 48h` : null },
-          { o: 'The Word is a daily habit', kr: 'Members with a 7+ day streak', v: stats?.metrics?.kr?.streak7, href: '/member', note: null },
-          { o: 'No one walks alone', kr: 'Members connected to a cell', v: stats?.metrics?.kr?.inCell, href: '/admin/cells', note: null },
+          { o: 'No decision goes unattended', kr: 'Contacted within 48h', v: stats?.metrics?.kr?.contactedIn48, unit: '%', href: '/admin/converts', note: stats?.metrics?.kr?.contactedIn48?.ageing ? `${stats.metrics.kr.contactedIn48.ageing} soul(s) waiting past 48h` : null },
+          { o: 'The Word is a daily habit', kr: 'Members with a 7+ day streak', v: stats?.metrics?.kr?.streak7, unit: '%', href: '/member', note: null },
+          { o: 'No one walks alone', kr: 'Members connected to a cell', v: stats?.metrics?.kr?.inCell, unit: '%', href: '/admin/cells', note: null },
+          { o: 'No family member waits unseen', kr: 'Registrations awaiting activation', v: { value: stats?.metrics?.kr?.activations?.pending ?? null }, unit: '', href: '/admin/settings', note: stats?.metrics?.kr?.activations?.ageing ? `${stats.metrics.kr.activations.ageing} waiting past 48h` : null },
         ].map(k => (
           <a key={k.o} href={k.href} className="card p-5 block">
             <div className="text-xs font-bold tracking-wide text-gold uppercase">{k.o}</div>
             <div className="text-sm text-muted mt-1">{k.kr}</div>
-            <div className="font-display font-black text-3xl mt-2">{k.v?.value ?? '—'}<span className="text-base text-muted">%</span></div>
+            <div className="font-display font-black text-3xl mt-2">{k.v?.value ?? '—'}<span className="text-base text-muted">{k.unit ?? '%'}</span></div>
             {k.note && <div className="mt-1 text-xs font-bold text-red-700">{k.note}</div>}
             <div className="mt-1 text-[0.68rem] text-muted">Measured, not assumed — the shepherd counts the sheep.</div>
           </a>

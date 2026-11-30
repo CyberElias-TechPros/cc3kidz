@@ -5,11 +5,17 @@ import { useEffect, useState } from 'react'
 export default function SettingsPage() {
   const [logs,setLogs]=useState<any[]>([])
   const [users,setUsers]=useState<any[]>([])
+  const pending = users.filter((u:any)=> u.emailVerified===false)
+  const isOld=(u:any)=> (Date.now()-new Date(u.createdAt).getTime()) > 48*3600*1000
+  const loadUsers=()=> fetch('/api/admin/users').then(r=>r.json()).then(j=> setUsers(j.users||[])).catch(()=> setUsers([]))
+  const activate=async(id:string)=>{
+    await fetch('/api/admin/users',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,emailVerified:true})})
+    loadUsers()
+  }
   useEffect(()=>{
     fetch('/api/audit-log?limit=50').then(r=>r.json()).then(j=> setLogs(j.logs||[])).catch(()=>{})
     fetch('/api/auth/me').then(r=>r.json()).catch(()=>{})
-    // users list via auth/me? expose limited admin list
-    fetch('/api/admin/users').then(r=>r.json()).then(j=> setUsers(j.users||[])).catch(()=> setUsers([]))
+    loadUsers()
   },[])
   return (
     <div className="space-y-6">
@@ -32,9 +38,37 @@ export default function SettingsPage() {
         </div>
       </div>
       <div className="card p-6">
-        <h3 className="font-display font-extrabold">Users (admin view)</h3>
-        <p className="text-xs text-muted">Seed: member@cc3.local / leader@cc3.local / admin@cc3.local. Promote via Admin API or Postgres directly.</p>
-        <div className="mt-3 rounded-xl border border-black/10 p-3 text-xs text-muted">{users.length? `${users.length} users` : 'User list endpoint needs admin auth — see /api/admin/users (create to expose). Showing audit logs below instead.'} </div>
+        <h3 className="font-display font-extrabold">Users & account activation</h3>
+        <p className="text-xs text-muted">Self-registered accounts wait here until the church office activates them — no family member waits unseen. Ageing alert fires past 48 hours.</p>
+        {pending.length > 0 && (
+          <div className="mt-3 rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-bold text-red-800" role="status">
+            {pending.length} account{pending.length===1?'':'s'} awaiting activation{isOld(pending[0]) ? ' — some past 48h' : ''}. Please make the welcome call, then activate below.
+          </div>
+        )}
+        <div className="mt-3 card p-0 overflow-hidden">
+          <table className="w-full text-xs">
+            <thead className="bg-navy text-white"><tr><th className="text-left px-3 py-2">Name</th><th className="text-left px-3 py-2">Email</th><th className="text-left px-3 py-2">Role</th><th className="text-left px-3 py-2">Status</th><th className="text-left px-3 py-2">Action</th></tr></thead>
+            <tbody className="text-slate-600">
+              {users.length===0 && <tr><td colSpan={5} className="px-3 py-4 text-center text-muted">User list needs admin auth — sign in as admin to view.</td></tr>}
+              {users.map((u:any)=>(
+                <tr key={u.id} className="border-t">
+                  <td className="px-3 py-2 font-semibold">{u.name}</td>
+                  <td className="px-3 py-2">{u.email}</td>
+                  <td className="px-3 py-2 capitalize">{u.role}</td>
+                  <td className="px-3 py-2">
+                    {u.emailVerified
+                      ? <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 font-bold">Active</span>
+                      : <span className={`rounded-full px-2 py-0.5 font-bold ${isOld(u)?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}`}>Awaiting activation{isOld(u)?' — 48h+':''}</span>}
+                  </td>
+                  <td className="px-3 py-2">
+                    {!u.emailVerified && <button onClick={()=>activate(u.id)} className="rounded-full bg-navy text-white px-3 py-1 text-[0.65rem] font-bold">Activate</button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted mt-2">{users.length} users · Role changes via the Admin API (PATCH /api/admin/users — superadmin-gated for superadmin).</p>
       </div>
       <div className="card p-6">
         <h3 className="font-display font-extrabold">System & Audit</h3>

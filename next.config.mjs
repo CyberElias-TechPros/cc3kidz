@@ -16,6 +16,9 @@ const nextConfig = {
       // Preserve old /group/* — redirect to canonical /churches/*
       { source: '/group/secretariat', destination: '/churches/central-church-3', permanent: true },
       { source: '/group/:slug', destination: '/churches/:slug', permanent: true },
+      // bare directory door → the family listing (route audit: combine /group + /churches);
+      // per-church pages stay canonical at /churches/{slug}
+      { source: '/churches', destination: '/group', permanent: false },
       // Old church slugs → canonical (renamed to Ozuoba etc.)
       { source: '/group/central-church-3-orazi', destination: '/group/ozuoba-church', permanent: true },
       { source: '/churches/central-church-3-orazi', destination: '/churches/ozuoba-church', permanent: true },
