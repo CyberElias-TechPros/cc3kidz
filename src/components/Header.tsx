@@ -2,8 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { site } from '@/lib/site'
-import groupChurches from '@/data/groupChurches.json'
+import { site, type NavItem } from '@/lib/site'
 
 const churches = [
   { href: '/', label: 'Main Church', short: 'Main', sub: 'Central Church 3' },
@@ -12,33 +11,45 @@ const churches = [
   { href: '/youth', label: 'Youth Church', short: 'Youth', sub: 'Ages 20–35' },
 ]
 
-const teensNav = [
+const teensNav: NavItem[] = [
   { href: '/teens', label: 'Home' },
   { href: '/teens/about', label: 'About' },
   { href: '/teens/church', label: 'Teens Church' },
-  { href: '/teens/rhapsody', label: 'TeeVo Daily' },
-  { href: '/teens/word', label: 'Word Centre' },
-  { href: '/teens/activities', label: 'Ministry' },
-  { href: '/teens/events', label: 'Events' },
-  { href: '/teens/gallery', label: 'Gallery' },
-  { href: '/teens/resources', label: 'Media' },
+  { label: 'The Word', children: [
+    { href: '/teens/rhapsody', label: 'TeeVo Daily' },
+    { href: '/teens/word', label: 'Word Centre' },
+  ] },
+  { label: 'Church Life', children: [
+    { href: '/teens/activities', label: 'Ministry' },
+    { href: '/teens/events', label: 'Events' },
+  ] },
+  { label: 'Media', children: [
+    { href: '/teens/gallery', label: 'Gallery' },
+    { href: '/teens/resources', label: 'Media & Resources' },
+  ] },
   { href: '/teens/parents', label: 'Parents' },
   { href: '/teens/connect', label: 'Contact' },
 ]
 
-const youthNav = [
+const youthNav: NavItem[] = [
   { href: '/youth', label: 'Home' },
   { href: '/youth/about', label: 'About' },
   { href: '/youth/church', label: 'Youth Church' },
-  { href: '/youth/rhapsody', label: 'Rhapsody Daily' },
-  { href: '/youth/word', label: 'Word & Spirit' },
-  { href: '/youth/rise', label: 'Outreach' },
-  { href: '/youth/creators-connect', label: 'Creators' },
-  { href: '/youth/graduate-network', label: 'Graduates' },
-  { href: '/youth/growth', label: 'Growth' },
-  { href: '/youth/community', label: 'Community' },
+  { label: 'The Word', children: [
+    { href: '/youth/rhapsody', label: 'Rhapsody Daily' },
+    { href: '/youth/word', label: 'Word & Spirit' },
+  ] },
+  { label: 'Church Life', children: [
+    { href: '/youth/rise', label: 'Outreach' },
+    { href: '/youth/events', label: 'Events' },
+  ] },
+  { label: 'Belong', children: [
+    { href: '/youth/growth', label: 'Growth' },
+    { href: '/youth/community', label: 'Community' },
+    { href: '/youth/creators-connect', label: 'Creators Connect' },
+    { href: '/youth/graduate-network', label: 'Graduate Network' },
+  ] },
   { href: '/youth/media', label: 'Media' },
-  { href: '/youth/events', label: 'Events' },
   { href: '/youth/connect', label: 'Contact' },
 ]
 
@@ -145,20 +156,15 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop nav — contextual */}
+        {/* Desktop nav — contextual; grouped items render as native <details> dropdowns
+            (keyboard/touch friendly, close on Escape and on navigation via the pathname key) */}
         <nav className="hidden xl:flex flex-wrap items-center gap-x-0.5 gap-y-0.5" aria-label="Primary">
           {navItems.map(l => {
-            const isActive = l.href === '/teens' || l.href === '/youth' || l.href === '/'
-              ? pathname === l.href
-              : pathname === l.href || pathname?.startsWith(l.href + '/') || pathname?.startsWith(l.href)
-            if (l.href === '/group') {
-              // Group dropdown — the whole family reachable from every main-site page,
-              // including each per-church site (/churches/{slug}); closes on navigation (key)
-              // and on Escape.
-              const groupActive = pathname === '/group' || pathname?.startsWith('/group/') || pathname?.startsWith('/churches')
+            if (l.children?.length) {
+              const groupActive = l.children.some(c => pathname === c.href || pathname?.startsWith(c.href + '/'))
               return (
                 <details
-                  key={pathname}
+                  key={`${pathname}-${l.label}`}
                   className="relative"
                   onKeyDown={e => { if (e.key === 'Escape') e.currentTarget.open = false }}
                 >
@@ -174,20 +180,17 @@ export default function Header() {
                   </summary>
                   <div className="absolute left-0 top-full pt-2 z-50 w-72">
                     <div className="rounded-xl border border-black/10 bg-white shadow-lg overflow-hidden">
-                      <Link href="/group" className="block px-4 py-3 text-sm font-bold text-navy hover:bg-sand transition border-b border-black/5">
-                        Family overview — CC3 Group
-                      </Link>
-                      {groupChurches.map(gc => {
-                        const churchActive = pathname === `/churches/${gc.slug}` || pathname === `/group/${gc.slug}`
+                      {l.children.map(c => {
+                        const childActive = pathname === c.href || pathname?.startsWith(c.href + '/')
                         return (
                           <Link
-                            key={gc.slug}
-                            href={`/churches/${gc.slug}`}
-                            aria-current={churchActive ? 'page' : undefined}
-                            className={`flex justify-between items-center gap-2 px-4 py-2.5 text-sm hover:bg-sand transition ${churchActive ? 'font-bold text-navy bg-sand/60' : 'text-charcoal'}`}
+                            key={c.href}
+                            href={c.href}
+                            aria-current={childActive ? 'page' : undefined}
+                            className={`flex justify-between items-center gap-2 px-4 py-2.5 text-sm hover:bg-sand transition ${childActive ? 'font-bold text-navy bg-sand/60' : 'text-charcoal'}`}
                           >
-                            <span>{gc.shortName}</span>
-                            <span className="text-[0.65rem] text-muted text-right leading-tight">{gc.area.split('—')[0]}</span>
+                            <span>{c.label}</span>
+                            {c.note && <span className="text-[0.65rem] text-muted text-right leading-tight">{c.note}</span>}
                           </Link>
                         )
                       })}
@@ -196,10 +199,14 @@ export default function Header() {
                 </details>
               )
             }
+            const href = l.href ?? '/'
+            const isActive = href === '/teens' || href === '/youth' || href === '/'
+              ? pathname === href
+              : pathname === href || pathname?.startsWith(href + '/') || pathname?.startsWith(href)
             return (
               <Link
-                key={l.href}
-                href={l.href}
+                key={href}
+                href={href}
                 aria-current={isActive ? 'page' : undefined}
                 className={`px-2.5 py-2 text-[13px] font-medium transition border-b-2 whitespace-nowrap ${
                   isActive
@@ -264,11 +271,33 @@ export default function Header() {
           <div className="container-cc py-4 flex flex-col gap-1">
             <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-1 pb-1">Menu</div>
             {navItems.map(l => {
-              const active = pathname === l.href || (l.href !== '/' && pathname?.startsWith(l.href))
+              if (l.children?.length) {
+                return (
+                  <div key={`drawer-${l.label}`} className="flex flex-col gap-1">
+                    <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-4 pt-3 pb-1">{l.label}</div>
+                    {l.children.map(c => {
+                      const childActive = pathname === c.href || pathname?.startsWith(c.href + '/')
+                      return (
+                        <Link
+                          key={`drawer-${c.href}`}
+                          href={c.href}
+                          aria-current={childActive ? 'page' : undefined}
+                          className={`ml-3 px-4 py-2.5 rounded-lg text-[0.85rem] transition ${childActive ? 'bg-navy text-white font-bold' : 'text-charcoal bg-black/[0.02] hover:bg-black/[0.05]'}`}
+                        >
+                          {c.label}
+                          {c.note && <span className="block text-[0.62rem] text-muted">{c.note}</span>}
+                        </Link>
+                      )
+                    })}
+                  </div>
+                )
+              }
+              const href = l.href ?? '/'
+              const active = pathname === href || (href !== '/' && pathname?.startsWith(href))
               return (
-              <div key={l.href} className={l.href === '/group' ? 'contents' : undefined}>
                 <Link
-                  href={l.href}
+                  key={`drawer-${href}`}
+                  href={href}
                   aria-current={active ? 'page' : undefined}
                   className={`px-4 py-3 rounded-lg text-[0.95rem] font-medium ${
                     active ? 'bg-navy text-white' : 'bg-black/[0.03] text-charcoal'
@@ -276,22 +305,6 @@ export default function Header() {
                 >
                   {l.label}
                 </Link>
-                {l.href === '/group' && (
-                  <>
-                    <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-4 pt-2 pb-1">Our churches</div>
-                    {groupChurches.map(gc => (
-                      <Link
-                        key={`drawer-${gc.slug}`}
-                        href={`/churches/${gc.slug}`}
-                        className="ml-3 px-4 py-2.5 rounded-lg text-[0.85rem] text-charcoal bg-black/[0.02] hover:bg-black/[0.05] transition"
-                      >
-                        {gc.shortName}
-                        <span className="block text-[0.62rem] text-muted">{gc.area.split('—')[0]}</span>
-                      </Link>
-                    ))}
-                  </>
-                )}
-              </div>
               )
             })}
             <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-1 pt-3 pb-1">Quick actions</div>
