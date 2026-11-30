@@ -120,19 +120,26 @@ And one process gift: your team already works in clean merges and green CI — t
 
 | # | Item | Owner voices | Effort | Status |
 |---|---|---|---|---|
-| 1 | **The daily-Word trigger** — opt-in notification/email "Today's Word — {title}" linking to the edition; encouragement-toned streak surfaced on the member home | Eyal, Lenny, Biddle, Norton | M | **not built** (the infra — notifications, email, gamification — all exists; only the trigger is missing) |
-| 2 | **Follow-up funnel dashboard** — stage-to-stage conversion, median + worst time-in-stage, ageing alert on the converts board | Cagan, Norton, Lenny | M | **not built** (counts exist; the pastoral chart doesn't) |
-| 3 | **The salvation door on `/new-here`** — gold, above the fold, before parking instructions | Zhuo | S | **not built** (verified: zero salvation links on the page) |
-| 4 | **Post-registration next-steps screen** — "you're family now" + checklist (this Sunday / find a cell / start Foundation School) | Zhuo, Torres | S | **not built** |
-| 5 | **Testimony share loop** — share a published testimony to WhatsApp/social | Lenny, Biddle | S | **not built** |
-| 6 | **The three OKRs live on the admin overview** — contacted-48h, streak-7 rate, cell-within-21d | Norton, Cagan | M | **not built** |
-| 7 | **Route audit** — score the 123 routes; retire/merge the doors nobody walks through | Doshi | M | **not started** |
-| 8 | **Member onboarding checklist as the member home's first card** — personalized next step until all three are done | Torres, Zhuo | M | **not built** |
-| 9 | **Five-day sprint on the trigger assumption** — before building item 1 | Knapp | S | **process** |
-| 10 | **The DHM + ethics page** — one page in `docs/` stating delight/hard-to-copy/stewardship and the Hooked ethics line | Biddle, Eyal | S | **not built** |
+| 1 | **The daily-Word trigger** — opt-in notification/email "Today's Word — {title}" linking to the edition; encouragement-toned streak surfaced on the member home | Eyal, Lenny, Biddle, Norton | M | **BUILT** ✓ (`/api/preferences` opt-in + lazy-cron heartbeat `src/lib/daily-word.ts` + member-home Word card with streak & toggle) |
+| 2 | **Follow-up funnel dashboard** — stage-to-stage conversion, median + worst time-in-stage, ageing alert on the converts board | Cagan, Norton, Lenny | M | **BUILT** ✓ (history[] + firstContactAt captured; funnel row + 48h ageing chips on the board; conversion rates in `/api/admin/overview-metrics`) |
+| 3 | **The salvation door on `/new-here`** — gold, above the fold, before parking instructions | Zhuo | S | **BUILT** ✓ (gold-bordered door right under the headline: "Something is happening in your life") |
+| 4 | **Post-registration next-steps screen** — "you're family now" + checklist (this Sunday / find a cell / start Foundation School) | Zhuo, Torres | S | **BUILT** ✓ (the road: Christ → cell → Foundation School → Sunday, on the success screen) |
+| 5 | **Testimony share loop** — share a published testimony to WhatsApp/social | Lenny, Biddle | S | **BUILT** ✓ (WhatsApp share with quoted excerpt + copy-link on published cards) |
+| 6 | **The three OKRs live on the admin overview** — contacted-48h, streak-7 rate, cell-connected rate | Norton, Cagan | M | **BUILT** ✓ (`/api/admin/overview-metrics` + three KR cards; ageing count on KR1) |
+| 7 | **Route audit** — score the 130 routes; retire/merge the doors nobody walks through | Doshi | M | **AUDITED** ✓ (`docs/ROUTE_AUDIT.md`: tiers per door, −4-to-−7 merge recommendations, freeze on new routes; deletions need pastor sign-off) |
+| 8 | **Member onboarding checklist as the member home's first card** — personalized next step until all three are done | Torres, Zhuo | M | **BUILT** ✓ (server-computed from cell membership + Foundation progress; links for the rest) |
+| 9 | **Five-day sprint on the trigger assumption** — before building item 1 | Knapp | S | **PLANNED** ✓ (Mon–Fri protocol in `docs/PRODUCT_DHM_ETHICS.md`; the trigger shipped opt-in so the sprint validates rather than blocks) |
+| 10 | **The DHM + ethics page** — one page in `docs/` stating delight/hard-to-copy/stewardship and the Hooked ethics line | Biddle, Eyal | S | **BUILT** ✓ (`docs/PRODUCT_DHM_ETHICS.md`) |
 
 **The framework tools, mapped honestly** (the second half of the prompt): this repo already runs its planning stack in-repo — `docs/*.md` are the PRDs and shape docs; GitHub PRs + green CI are the execution tracker and definition of done; the roundtable documents are the review rituals. FigJam/Miro equivalents live in the ASCII tables of `docs/FULL_SITE_AUDIT.md`; Linear/Jira equivalents are the consensus tables in these roundtables. Nothing external is needed; the discipline is the tool.
 
 **If Pastor Chris reviews this document:** items 3 and 4 go first — the seeking visitor must meet the door, the new member must be embraced. Then 1 — feed the sheep on schedule. Then 2 and 6 — count the sheep because you love them. The sprint (9) decides how, this week.
 
 *"Feed the flock of God which is among you, taking the oversight thereof, not by constraint, but willingly; not for filthy lucre, but of a ready mind." — 1 Peter 5:2 (KJV)*
+
+
+---
+
+## Execution note (same session)
+
+All ten consensus items executed on branch `arena/ef4e301e-cc3kidz`. KR2's denominator and method are documented conservatively in `/api/admin/overview-metrics` (device-only gamification snapshots don't count). The daily-Word trigger ships strictly opt-in per the ethics page; the heartbeat delivers nothing until a member asks.

@@ -37,6 +37,15 @@ export default function RegisterPage() {
               Welcome, {s.name.split(' ')[0]}! Your account is <strong>pending activation</strong> — the church office verifies new registrations, usually within a day. You&apos;ll be able to sign in once activated.
             </p>
             <p className="text-xs text-muted mt-2">Questions? Call +234 905 862 8386 or use the <Link className="underline text-navy" href="/contact">contact form</Link>.</p>
+            <div className="mt-5 rounded-xl border border-gold/40 bg-gold/5 p-4 text-left">
+              <div className="font-display font-extrabold text-navy">You are not &ldquo;done&rdquo; — you are family. Here is your road:</div>
+              <ol className="mt-2 space-y-2 text-sm text-slate-700 list-decimal list-inside">
+                <li><Link href="/salvation" className="font-bold text-navy underline">Begin with Christ</Link> — if you haven&apos;t yet received Him, start here.</li>
+                <li><Link href="/cells" className="font-bold text-navy underline">Join a cell near you</Link> — the family becomes real in a home, not a crowd.</li>
+                <li><Link href="/foundation-school" className="font-bold text-navy underline">Start Foundation School</Link> — Classes 1–7 ground you in the Word.</li>
+                <li><Link href="/services" className="font-bold text-navy underline">Come this Sunday</Link> — 8AM · 30B Rumuokwuta/NTA Road. Come with expectation.</li>
+              </ol>
+            </div>
             <Link href="/" className="btn btn--navy mt-4 inline-flex">Back to home</Link>
           </div>
         ) : (

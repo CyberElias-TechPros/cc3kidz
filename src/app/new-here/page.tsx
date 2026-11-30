@@ -15,6 +15,13 @@ export default function NewHerePage() {
               <div className="text-xs font-semibold tracking-wide text-muted">First time? · 30B Rumuokwuta/NTA Road</div>
               <h1 className="font-display font-extrabold text-[2.4rem] md:text-[2.8rem] leading-none tracking-tight mt-2 text-navy">Plan Your Visit</h1>
               <p className="mt-3 text-[1.02rem] leading-7 text-slate-600 max-w-2xl">Come as you are — encounter the Word, experience His presence, and be raised to maturity in Christ. Giving your life a meaning.</p>
+              <div className="mt-4 rounded-xl border-2 border-gold bg-gold/10 p-4 flex flex-wrap items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="font-display font-extrabold text-navy">Something is happening in your life — and you know it.</div>
+                  <div className="text-sm text-slate-600 mt-1">You don&apos;t have to wait for Sunday. You can receive Jesus Christ right now, wherever you are.</div>
+                </div>
+                <a href="/salvation" className="btn btn--gold whitespace-nowrap">New Life in Christ — begin now →</a>
+              </div>
             </div>
           </div>
         </div>

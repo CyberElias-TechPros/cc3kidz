@@ -11,6 +11,7 @@ export type AttendanceReport = { id: string; cellId: string; churchId?: string; 
 export type DeptAttendance = { id: string; departmentId: string; date: string; present: number; late?: number; absent?: number; activity?: string; note?: string; leaderId?: string; createdAt: string }
 export type FoundationProgress = { id: string; userId: string; moduleSlug: string; completed: boolean; score?: number; kind?: 'module'|'attendance'|'assignment'|'exam'; updatedAt: string }
 export type GamificationRecord = { key: string; progress: any; updatedAt: string }
+export type Preference = { userId: string; dailyWord: boolean; lastDelivered?: string; updatedAt: string }
 export type GivingStatus = 'pending'|'verified'|'rejected'
 export type GivingTransaction = { id: string; userId?: string; fundSlug: string; fundName: string; amount: number; currency: string; reference?: string; popUrl?: string; note?: string; status: GivingStatus; receiptNo?: string; createdAt: string; verifiedAt?: string }
 export type Notification = { id: string; userId?: string; title: string; body: string; href?: string; read: boolean; createdAt: string }
@@ -33,6 +34,7 @@ g.__cc3.giving = g.__cc3.giving || []
 g.__cc3.notifications = g.__cc3.notifications || []
 g.__cc3.auditLog = g.__cc3.auditLog || []
 g.__cc3.gamification = g.__cc3.gamification || []
+g.__cc3.preferences = g.__cc3.preferences || []
 
 // Persist to .data/db.json when running without Postgres (dev fallback)
 if (typeof process !== 'undefined' && !process.env.DATABASE_URL){
@@ -54,6 +56,7 @@ if (typeof process !== 'undefined' && !process.env.DATABASE_URL){
     mergeIntoGlobal('giving', g.__cc3.giving)
     mergeIntoGlobal('notifications', g.__cc3.notifications)
     mergeIntoGlobal('gamification', g.__cc3.gamification)
+    mergeIntoGlobal('preferences', g.__cc3.preferences)
   } catch {}
 }
 
@@ -73,6 +76,7 @@ export const store = g.__cc3 as {
   giving: GivingTransaction[]
   notifications: Notification[]
   gamification: GamificationRecord[]
+  preferences: Preference[]
   auditLog: any[]
 }
 

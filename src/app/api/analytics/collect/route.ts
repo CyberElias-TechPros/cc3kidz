@@ -34,6 +34,9 @@ function persist(s: any) {
 
 export async function POST(req: Request) {
   const rl = enforceRate(req, 'analytics'); if (rl) return rl
+  // lazy-cron heartbeat: the first pageview after a date change delivers today's Word
+  // to opted-in members (see src/lib/daily-word.ts) — fire-and-forget, never blocks the hit
+  try { require('@/lib/daily-word').maybeRunDailyWord().catch(() => {}) } catch {}
   const body = (await req.json().catch(() => null)) as Hit | null
   if (!body) return Response.json({ ok: false }, { status: 400 })
   const path = typeof body.path === 'string' ? body.path.slice(0, 120) : null

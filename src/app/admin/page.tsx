@@ -15,9 +15,10 @@ export default function AdminOverview() {
       fetch('/api/events/register').then(r => r.json()),
       fetch('/api/attendance').then(r => r.json()),
       fetch('/api/dept-attendance').then(r => r.json()),
-      fetch('/api/foundation-progress?all=1').then(r => r.json())
-    ]).then(([visits, prayer, testimony, volunteer, regs, att, dept, foundation]) => {
-      setStats({ visits: visits.visits?.length || 0, prayer: prayer.count || 0, testimony: testimony.testimonies?.length || 0, pending: testimony.pending || 0, volunteer: volunteer.volunteers?.length || 0, regs: regs.registrations?.length || 0, attendance: att.count||0, deptAttendance: dept.count||0, foundationEligible: (foundation.progress||[]).filter((p:any)=>p.completed).length })
+      fetch('/api/foundation-progress?all=1').then(r => r.json()),
+      fetch('/api/admin/overview-metrics').then(r => r.json()).catch(() => ({}))
+    ]).then(([visits, prayer, testimony, volunteer, regs, att, dept, foundation, metrics]) => {
+      setStats({ visits: visits.visits?.length || 0, prayer: prayer.count || 0, testimony: testimony.testimonies?.length || 0, pending: testimony.pending || 0, volunteer: volunteer.volunteers?.length || 0, regs: regs.registrations?.length || 0, attendance: att.count||0, deptAttendance: dept.count||0, foundationEligible: (foundation.progress||[]).filter((p:any)=>p.completed).length, metrics })
     })
   }, [])
 
@@ -27,6 +28,22 @@ export default function AdminOverview() {
         <div className="eyebrow !text-gold">Overview</div>
         <h1 className="font-display font-black text-2xl mt-2">Dashboard — pending tasks</h1>
         <p className="text-sm text-slate-200 mt-2">Live Phase 2/3 metrics + publishing workflow: Draft → Review → Approval → Published</p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-4">
+        {[
+          { o: 'No decision goes unattended', kr: 'Contacted within 48h', v: stats?.metrics?.kr?.contactedIn48, href: '/admin/converts', note: stats?.metrics?.kr?.contactedIn48?.ageing ? `${stats.metrics.kr.contactedIn48.ageing} soul(s) waiting past 48h` : null },
+          { o: 'The Word is a daily habit', kr: 'Members with a 7+ day streak', v: stats?.metrics?.kr?.streak7, href: '/member', note: null },
+          { o: 'No one walks alone', kr: 'Members connected to a cell', v: stats?.metrics?.kr?.inCell, href: '/admin/cells', note: null },
+        ].map(k => (
+          <a key={k.o} href={k.href} className="card p-5 block">
+            <div className="text-xs font-bold tracking-wide text-gold uppercase">{k.o}</div>
+            <div className="text-sm text-muted mt-1">{k.kr}</div>
+            <div className="font-display font-black text-3xl mt-2">{k.v?.value ?? '—'}<span className="text-base text-muted">%</span></div>
+            {k.note && <div className="mt-1 text-xs font-bold text-red-700">{k.note}</div>}
+            <div className="mt-1 text-[0.68rem] text-muted">Measured, not assumed — the shepherd counts the sheep.</div>
+          </a>
+        ))}
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

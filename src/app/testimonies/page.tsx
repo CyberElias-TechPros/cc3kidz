@@ -85,6 +85,23 @@ export default function TestimoniesPage() {
                   <div className="text-sm font-semibold text-navy mt-3">
                     {t.name} · <span className="text-muted font-normal">{t.date?.slice(0, 10)}</span>
                   </div>
+                  {(t as any).status === 'published' && (
+                    <div className="flex gap-3 mt-3 pt-3 border-t border-black/5">
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`“${String(t.body).slice(0, 140)}…” — ${t.name}\nWhat God is doing at CC3: https://cecc3.vercel.app/testimonies`)}`}
+                        target="_blank" rel="noreferrer"
+                        className="text-xs font-bold text-emerald-700 underline"
+                      >
+                        Share on WhatsApp ↗
+                      </a>
+                      <button
+                        onClick={() => { navigator.clipboard?.writeText(window.location.origin + '/testimonies'); }}
+                        className="text-xs font-bold text-navy underline"
+                      >
+                        Copy link
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
               {filtered.length === 0 && <div className="bg-white border border-black/5 rounded-xl p-8 text-center text-sm text-muted">No testimonies in this category — be the first to share.</div>}

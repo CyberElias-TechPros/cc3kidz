@@ -29,8 +29,13 @@ export async function PATCH(req: Request) {
   // pipeline moves forward only — a soul is never demoted
   if (data.status) {
     if (!isForwardMove(t.status, data.status)) return jsonError('The pipeline only moves forward — a soul cannot be demoted.', 400)
+    const now = new Date().toISOString()
+    // pastoral instrumentation: when the soul first leaves 'new', remember it —
+    // 'contacted within 48 hours' is measured, not assumed
+    if (t.status === 'new' && data.status !== 'new' && !t.firstContactAt) t.firstContactAt = now
     t.status = data.status
-    t.statusUpdatedAt = new Date().toISOString()
+    t.statusUpdatedAt = now
+    t.history = [...(t.history || []), { status: data.status, at: now }]
   }
   if (typeof data.assignedTo === 'string') {
     t.assignedTo = data.assignedTo
