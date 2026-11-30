@@ -16,7 +16,9 @@ export async function POST(req: Request){
   email=data.email.trim().toLowerCase()
   const exists=store.newsletters.find(n=>n.email.toLowerCase()===email)
   if(!exists) await createNewsletter(email)
-  return jsonOk({ message:'Subscribed — welcome to CE Central Church 3 family!' })
+  return jsonOk(exists
+    ? { already: true, message: "You're already on the list — every edition lands in your inbox. Welcome to the family!" }
+    : { message: 'Subscribed — welcome to CE Central Church 3 family!' })
 }
 export async function GET(req: Request){
   const { error: e } = requireRole(req as any, ['admin','superadmin'])

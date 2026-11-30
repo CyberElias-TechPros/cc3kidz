@@ -19,6 +19,7 @@ Each door scored 0–3 on the only two questions that matter: **Does it lead to 
 **1s — watch (merge candidates):** `/faq` overlaps `/new-here`'s Q&A; `/news` vs `/media` vs `/events` — three announcement-ish doors; `/impact` vs `/testimonies` — overlapping "what God is doing" purpose; `/search` utility is thin while the site is well-structured.
 **0s — flagged:** none orphaned outright, but `/group` and `/churches` largely duplicate the footer's church-directory role; consider one combined "Our Family of Churches" page.
 **Recommendation:** merge `/faq` into `/new-here`; fold `/news` into `/media`; give `/impact` a distinct definition (numbers + stories + reports) or merge into `/testimonies`; combine `/group`+`/churches`. Net: −4 doors, zero loss.
+**Update:** bare `/churches` now redirects to `/group` (no 404 door); per-church pages `/churches/{slug}` remain live. The full merge stays a future sprint item.
 
 ### Children (17) · Teens (16) · Youth (17)
 **Core 3s:** each home, church page, word/rhapsody hub, connect, parents (kids), activities/events, rise/community (youth).
