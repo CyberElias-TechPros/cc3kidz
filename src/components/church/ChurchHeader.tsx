@@ -75,7 +75,7 @@ export function ChurchHeader({ church }: { church: any }) {
           </div>
           <div className="hidden md:block rounded-xl bg-gold text-navy p-3 text-center">
             <div className="font-black text-lg leading-none">Join</div>
-            <div className="text-navy/70 text-xs mt-1 leading-tight">This<br/>Sunday 8AM</div>
+            <div className="text-navy text-xs mt-1 leading-tight">This<br/>Sunday 8AM</div>
           </div>
         </div>
       </div>

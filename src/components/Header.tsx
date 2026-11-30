@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { site } from '@/lib/site'
+import groupChurches from '@/data/groupChurches.json'
 
 const churches = [
   { href: '/', label: 'Main Church', short: 'Main', sub: 'Central Church 3' },
@@ -150,6 +151,51 @@ export default function Header() {
             const isActive = l.href === '/teens' || l.href === '/youth' || l.href === '/'
               ? pathname === l.href
               : pathname === l.href || pathname?.startsWith(l.href + '/') || pathname?.startsWith(l.href)
+            if (l.href === '/group') {
+              // Group dropdown — the whole family reachable from every main-site page,
+              // including each per-church site (/churches/{slug}); closes on navigation (key)
+              // and on Escape.
+              const groupActive = pathname === '/group' || pathname?.startsWith('/group/') || pathname?.startsWith('/churches')
+              return (
+                <details
+                  key={pathname}
+                  className="relative"
+                  onKeyDown={e => { if (e.key === 'Escape') e.currentTarget.open = false }}
+                >
+                  <summary
+                    aria-current={groupActive ? 'page' : undefined}
+                    className={`px-2.5 py-2 text-[13px] font-medium transition border-b-2 whitespace-nowrap cursor-pointer list-none [&::-webkit-details-marker]:hidden ${
+                      groupActive
+                        ? 'text-navy border-gold'
+                        : 'text-charcoal border-transparent hover:text-navy hover:border-black/10'
+                    }`}
+                  >
+                    {l.label} <span aria-hidden="true" className="text-[10px] align-middle">▾</span>
+                  </summary>
+                  <div className="absolute left-0 top-full pt-2 z-50 w-72">
+                    <div className="rounded-xl border border-black/10 bg-white shadow-lg overflow-hidden">
+                      <Link href="/group" className="block px-4 py-3 text-sm font-bold text-navy hover:bg-sand transition border-b border-black/5">
+                        Family overview — CC3 Group
+                      </Link>
+                      {groupChurches.map(gc => {
+                        const churchActive = pathname === `/churches/${gc.slug}` || pathname === `/group/${gc.slug}`
+                        return (
+                          <Link
+                            key={gc.slug}
+                            href={`/churches/${gc.slug}`}
+                            aria-current={churchActive ? 'page' : undefined}
+                            className={`flex justify-between items-center gap-2 px-4 py-2.5 text-sm hover:bg-sand transition ${churchActive ? 'font-bold text-navy bg-sand/60' : 'text-charcoal'}`}
+                          >
+                            <span>{gc.shortName}</span>
+                            <span className="text-[0.65rem] text-muted text-right leading-tight">{gc.area.split('—')[0]}</span>
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </details>
+              )
+            }
             return (
               <Link
                 key={l.href}
@@ -220,16 +266,32 @@ export default function Header() {
             {navItems.map(l => {
               const active = pathname === l.href || (l.href !== '/' && pathname?.startsWith(l.href))
               return (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={active ? 'page' : undefined}
-                className={`px-4 py-3 rounded-lg text-[0.95rem] font-medium ${
-                  active ? 'bg-navy text-white' : 'bg-black/[0.03] text-charcoal'
-                }`}
-              >
-                {l.label}
-              </Link>
+              <div key={l.href} className={l.href === '/group' ? 'contents' : undefined}>
+                <Link
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-4 py-3 rounded-lg text-[0.95rem] font-medium ${
+                    active ? 'bg-navy text-white' : 'bg-black/[0.03] text-charcoal'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+                {l.href === '/group' && (
+                  <>
+                    <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-4 pt-2 pb-1">Our churches</div>
+                    {groupChurches.map(gc => (
+                      <Link
+                        key={`drawer-${gc.slug}`}
+                        href={`/churches/${gc.slug}`}
+                        className="ml-3 px-4 py-2.5 rounded-lg text-[0.85rem] text-charcoal bg-black/[0.02] hover:bg-black/[0.05] transition"
+                      >
+                        {gc.shortName}
+                        <span className="block text-[0.62rem] text-muted">{gc.area.split('—')[0]}</span>
+                      </Link>
+                    ))}
+                  </>
+                )}
+              </div>
               )
             })}
             <div className="text-[0.62rem] font-bold tracking-[0.14em] uppercase text-muted px-1 pt-3 pb-1">Quick actions</div>

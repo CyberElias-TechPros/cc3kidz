@@ -61,7 +61,7 @@ export default async function ChurchLayout({ children, params }: { children: Rea
               <li><Link href="/cells" className="text-white/80 hover:text-white hover:underline">Cell Finder</Link></li>
               <li><Link href="/" className="text-white/80 hover:text-white hover:underline">Central Church 3 Home</Link></li>
             </ul>
-            <div className="mt-4 text-xs text-white/40">© {new Date().getFullYear()} Christ Embassy Central Church 3 · Port Harcourt Zone 3</div>
+            <div className="mt-4 text-xs text-white/60">© {new Date().getFullYear()} Christ Embassy Central Church 3 · Port Harcourt Zone 3</div>
           </div>
         </div>
       </footer>
