@@ -105,7 +105,7 @@ export default function KidsHome() {
             <div className="lesson-feature">
               <div className="lesson-feature__media">
                 <img src={featured.cover ? `/kids/assets/images/lessons/${featured.slug ?? 'noahs-ark'}.webp` : '/kids/assets/images/lessons/noahs-ark.webp'} alt={featured.title} />
-                <span className="sticker sticker--yellow lesson-feature__sticker">⭐ Today&apos;s lesson</span>
+                <span className="sticker sticker--yellow lesson-feature__sticker" aria-hidden="true">⭐ Today&apos;s lesson</span>
               </div>
               <div className="lesson-feature__content">
                 <span className="eyebrow">Today&apos;s lesson — a new one every day</span>
@@ -143,7 +143,7 @@ export default function KidsHome() {
             <div className="lesson-feature" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '1.2rem', maxWidth: 760, margin: '0 auto', padding: '2rem 1.5rem' }}>
               <div className="lesson-feature__media" style={{ background: 'transparent', display: 'grid', placeItems: 'center', minHeight: 0, width: '100%', maxWidth: 520, border: '1.5px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '1.2rem' }}>
                 <div style={{ textAlign: 'center', padding: '0.4rem' }}>
-                  <div style={{ fontSize: '2rem' }}>⭐</div>
+                  <div style={{ fontSize: '2rem' }} aria-hidden="true">⭐</div>
                   <div className="eyebrow eyebrow--yellow" style={{ marginTop: 8 }}>Kiddies Rhapsody — Today</div>
                   <div style={{ fontWeight: 800, fontSize: '1.1rem', marginTop: 6 }}>{kiddiesToday.title}</div>
                   <div style={{ fontSize: '.8rem', color: 'var(--ink-soft)', marginTop: 4 }}>{kiddiesToday.scriptureReference} · {kiddiesToday.date}</div>
@@ -176,11 +176,11 @@ export default function KidsHome() {
               <h2>Play, learn and grow!</h2>
               <p>Our favourite corner — made for curious kids who love a good story and a tricky question. Now with daily Kiddies Rhapsody + quiz + XP!</p>
               <div className="activity-list">
-                <Link href="/kids/rhapsody"><span className="ico accent-yellow">📖</span> Kiddies Rhapsody Daily</Link>
-                <Link href="/kids/kids-corner#quiz"><span className="ico accent-blue">🎯</span> Bible Quiz</Link>
-                <Link href="/kids/kids-corner#verse"><span className="ico accent-purple">⭐</span> Memory Verse</Link>
-                <Link href="/kids/kids-corner#whoami"><span className="ico accent-yellow">🔎</span> Who Am I?</Link>
-                <Link href="/kids/kids-corner#colouring"><span className="ico accent-pink">🎨</span> Colouring</Link>
+                <Link href="/kids/rhapsody"><span className="ico accent-yellow" aria-hidden="true">📖</span> Kiddies Rhapsody Daily</Link>
+                <Link href="/kids/kids-corner#quiz"><span className="ico accent-blue" aria-hidden="true">🎯</span> Bible Quiz</Link>
+                <Link href="/kids/kids-corner#verse"><span className="ico accent-purple" aria-hidden="true">⭐</span> Memory Verse</Link>
+                <Link href="/kids/kids-corner#whoami"><span className="ico accent-yellow" aria-hidden="true">🔎</span> Who Am I?</Link>
+                <Link href="/kids/kids-corner#colouring"><span className="ico accent-pink" aria-hidden="true">🎨</span> Colouring</Link>
               </div>
               <Link className="btn btn--primary" href="/kids/kids-corner">Enter Kids Corner</Link>
             </div>

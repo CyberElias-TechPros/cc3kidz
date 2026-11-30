@@ -55,7 +55,7 @@ export default function ChurchSlider({
     if (!autoplay || isMobile || paused || reducedMotion || n < 2) return
     const t = setInterval(() => setI(v => (v + 1) % n), interval)
     return () => clearInterval(t)
-  }, [autoplay, isMobile, paused, reducedMotion, n, interval])
+  }, [autoplay, isMobile, paused, reducedMotion, n, interval, i])
 
   const go = useCallback((k: number) => setI(((k % n) + n) % n), [n])
   const active = slides[i]

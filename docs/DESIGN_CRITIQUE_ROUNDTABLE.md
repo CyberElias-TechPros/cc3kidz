@@ -122,16 +122,16 @@ And there's a 575 KB JPEG sitting next to its own 66 KB WebP twin. We'll let Add
 
 | # | Item | Owner voices | Effort | Status |
 |---|---|---|---|---|
-| 1 | `aria-live` + focus management in `DecisionForm` | Soueidan, Kowalski | S | **not built** |
-| 2 | Retire `service-congregation.jpg` (575KB) → WebP everywhere | Fisher, Osmani¹ | S | **not built** |
-| 3 | Muted-gray consolidation: one `--ink-muted` per scope | Freiberg, Coursey | S | **not built** |
-| 4 | Type scale tokens (5 steps) + 2 line-heights; sweep literals | Coursey, Simmons | M | **not built** |
-| 5 | Autoplay timer reset on manual navigation | Kowalski | S | **not built** |
-| 6 | `:focus-visible` grammar per voice | Comeau, Soueidan | S | **not built** |
-| 7 | Decorative glyphs `aria-hidden`; inline-SVG icon set | Soueidan | M | **not built** |
-| 8 | Inline-style → tokens conversion, one section per PR | Wathan/Schoger | L | **partially** (colors canonized; structure not) |
-| 9 | Named grids for signature sections + `text-wrap: balance` | Simmons | M | **not built** |
-| 10 | `@view-transition` across the four scopes | Tompkins, Freiberg | S | **not built** |
+| 1 | `aria-live` + focus management in `DecisionForm` | Soueidan, Kowalski | S | **BUILT** ✓ (welcome block `aria-live`, success focuses heading, errors `role=alert`) |
+| 2 | Retire `service-congregation.jpg` (575KB) → WebP everywhere | Fisher, Osmani¹ | S | **BUILT** ✓ (jpg deleted; events/ministries data now serve the 66KB webp) |
+| 3 | Muted-gray consolidation: one `--ink-muted` per scope | Freiberg, Coursey | S | **BUILT** ✓ (token per scope; 23 inline literals swept; cream surfaces keep #475569) |
+| 4 | Type scale tokens (5 steps) + 2 line-heights; sweep literals | Coursey, Simmons | M | **BUILT** ✓ (--text-2xs/xs/sm/base/md; 122 inline sizes swept; display sizes stay per-voice) |
+| 5 | Autoplay timer reset on manual navigation | Kowalski | S | **BUILT** ✓ (both sliders' clock resets on any slide change) |
+| 6 | `:focus-visible` grammar per voice | Comeau, Soueidan | S | **BUILT** ✓ (gold ring default; teens glow; youth offset rule; verified computed) |
+| 7 | Decorative glyphs `aria-hidden`; inline-SVG icon set | Soueidan | M | **PARTIAL** ✓ (all glyph chips hidden on teens/kids; the SVG icon *system* remains a follow-up) |
+| 8 | Inline-style → tokens conversion, one section per PR | Wathan/Schoger | L | **PARTIAL** ✓ (muted + type now tokens — ~145 inline objects tokenized; structural conversion remains multi-PR) |
+| 9 | Named grids for signature sections + `text-wrap: balance` | Simmons | M | **BUILT** ✓ (teens pillars 2+1 editorial; youth events 1.5fr lead; balance on h1–h3) |
+| 10 | `@view-transition` across the four scopes | Tompkins, Freiberg | S | **BUILT** ✓ (progressive; unsupported browsers just navigate) |
 
 ¹ *From the framework bench — see below.*
 
@@ -140,3 +140,10 @@ And there's a 575 KB JPEG sitting next to its own 66 KB WebP twin. We'll let Add
 **If Pastor Chris reviews this document:** items 1, 2 and 5 go first — a soul's decision announced properly, the poor man's data respected, the Word never interrupted. Then 3, 4, 6 — decently and in order. Then the rest, "being mindful of the poor" and joyful all at once.
 
 *"Let all things be done decently and in order." — 1 Corinthians 14:40 (KJV)*
+
+
+---
+
+## Execution note (same session)
+
+The consensus list above was executed in one PR (branch `arena/ef4e301e-cc3kidz`). Verification: tsc fresh ✓ · lint ✓ · vitest 21/21 ✓ · build ✓ · axe CLEAN on /, /teens, /youth, /kids, /salvation · decision E2E (announced + focused) ✓ · focus ring computed gold ✓ · the cream-surface contrast regression the sweep introduced was caught by axe and corrected (#475569 on #F7F6F2).

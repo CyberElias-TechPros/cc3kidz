@@ -1,5 +1,5 @@
 /* LoveWorld Teens — CE Teens Church CC3 • Christ Embassy focused */
-.teens-scope{
+.teens-scope{--ink-muted:#64748B;
   --ce-navy:#0E1B33;
   --ce-navy2:#122a55;
   --ce-ink:#080F1F;
@@ -43,6 +43,8 @@
 .lw-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ce-navy);background:rgba(107,91,255,.08);border:1px solid rgba(107,91,255,.14);padding:.32rem .55rem;border-radius:999px} /* navy text on violet tint — violet text was marginal on tinted bg */
 .lw-h2{margin-top:.6rem;font-family:var(--font-display), serif;font-weight:900;line-height:.9;letter-spacing:-.03em;color:var(--ce-navy);font-size:clamp(1.6rem,4vw,2.2rem)}
 .lw-h2 .gold{color:var(--gold-ink)} /* gold text sits on white sections — ink variant passes AA */
+.lw-pillars > article:last-child { grid-column: 1 / -1; } /* the Magazine: 2+1 editorial rhythm */
+@media (max-width: 760px){ .lw-pillars { grid-template-columns: 1fr; } .lw-pillars > article:last-child { grid-column: auto; } }
 .lw-card{background:#fff;border:1px solid rgba(14,27,51,.06);border-radius:18px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;box-shadow:0 10px 24px -18px rgba(0,0,0,.12);transition:transform .25s var(--ease-glory, cubic-bezier(.22,.61,.36,1)),box-shadow .25s var(--ease-glory, cubic-bezier(.22,.61,.36,1))}
 .lw-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(0,0,0,.16)}
 .lw-card__icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--ce-navy);color:var(--ce-gold);font-size:.9rem}
@@ -87,3 +89,6 @@
 /* small-text breathing room in teen cards */
 .lw-card p { word-spacing: 0.05em; line-height: 1.65; }
 .lw-proof, .lw-event__meta, .lw-pill, .lw-teevo__badge { word-spacing: 0.06em; }
+
+/* Magazine focus: the gold glow answers the keyboard */
+.teens-scope :focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px rgba(198,160,74,.4); border-radius: 6px; }

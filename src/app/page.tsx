@@ -74,9 +74,9 @@ export default function Home() {
         <div className="container-cc">
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', padding: '1.1rem 1.2rem', background: '#EAF0F7', borderRadius: '18px', borderLeft: '4px solid #C6A04A' }}>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — Rhapsody of Realities · {todayWord?.date ?? ''}</div>
+              <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — Rhapsody of Realities · {todayWord?.date ?? ''}</div>
               <div style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', fontSize: '1.25rem', marginTop: '.25rem' }}>{todayWord?.title}</div>
-              <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 130)}…”</div>
+              <div style={{ fontSize: 'var(--text-sm)', color: '#475569', marginTop: '.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 130)}…”</div>
             </div>
             <Link href={todayWord ? `/rhapsody/${todayWord.slug}` : '/rhapsody'} className="btn btn--navy" style={{ borderRadius: '999px', flexShrink: 0 }}>Read today →</Link>
           </div>
@@ -90,9 +90,9 @@ export default function Home() {
             <span className="eyebrow" style={{background:'#fff',border:'1.5px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.8rem'}}>Our Week in the Word</span>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'clamp(1.8rem,3vw,2.4rem)',lineHeight:0.95,marginTop:'0.7rem'}}>Service Times</h2>
             <VerseLine quote="For where two or three are gathered together in my name, there am I in the midst of them." reference="Matthew 18:20" />
-            <p style={{color:'#5b6b80',fontSize:'0.92rem',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
-            <Link href="/services" style={{display:'inline-flex',marginTop:'1.2rem',fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full schedule →</Link>
-            <p style={{ color: '#5b6b80', fontSize: '0.85rem', marginTop: '1rem', maxWidth: '36ch', lineHeight: 1.6 }}>We hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness. Blessed be God!</p>
+            <p style={{color: 'var(--ink-muted)',fontSize: 'var(--text-base)',marginTop:'0.6rem',maxWidth:'32ch'}}>Appointed times to receive the Word and impartation — at Rumuokwuta or online. Come early for prevailing intercession.</p>
+            <Link href="/services" style={{display:'inline-flex',marginTop:'1.2rem',fontSize: 'var(--text-sm)',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full schedule →</Link>
+            <p style={{ color: 'var(--ink-muted)', fontSize: 'var(--text-sm)', marginTop: '1rem', maxWidth: '36ch', lineHeight: 1.6 }}>We hunger for the Word and fellowship of the Spirit — raising an ever-winning, joyous people, established in righteousness. Blessed be God!</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.4rem', marginTop: '1rem', background: '#0E1B33', borderRadius: '14px', padding: '0.8rem 0.4rem', color: '#fff' }}>
               {[{ n: '6', l: 'churches · one group' }, { n: '92', l: 'vibrant cells' }, { n: '3', l: 'weekly services' }].map(st => (
                 <div key={st.l} style={{ textAlign: 'center', padding: '0.2rem', borderRight: '1px solid rgba(255,255,255,0.1)' }}>
@@ -118,8 +118,8 @@ export default function Home() {
               </Link>
             ))}
             <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.9rem' }}>
-              <Link href="/new-here" className="btn btn--navy btn--stamp" style={{ fontSize: '0.82rem' }}>New here? Plan your visit →</Link>
-              <Link href="/online" className="btn" style={{ background: '#fff', border: '1.5px solid #0E1B33', borderRadius: '999px', fontSize: '0.82rem' }}>Can&apos;t come? Join the stream →</Link>
+              <Link href="/new-here" className="btn btn--navy btn--stamp" style={{ fontSize: 'var(--text-sm)' }}>New here? Plan your visit →</Link>
+              <Link href="/online" className="btn" style={{ background: '#fff', border: '1.5px solid #0E1B33', borderRadius: '999px', fontSize: 'var(--text-sm)' }}>Can&apos;t come? Join the stream →</Link>
             </div>
           </div>
         </div>
@@ -135,13 +135,13 @@ export default function Home() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(340px,100%),1fr))', gap: '0.8rem' }}>
             <Link href="/foundation-school" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #C6A04A' }}>
               <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Foundation School — Classes 1–7</h3>
-              <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>The ordained pathway for every new creation — study online at your pace, track your standing, and graduate grounded in the Word.</p>
-              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: '0.82rem' }}>Enroll →</span>
+              <p style={{ fontSize: 'var(--text-base)', color: 'var(--ink-muted)', marginTop: '0.4rem', lineHeight: 1.6 }}>The ordained pathway for every new creation — study online at your pace, track your standing, and graduate grounded in the Word.</p>
+              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: 'var(--text-sm)' }}>Enroll →</span>
             </Link>
             <Link href="/cells" className="kl-feature-card" style={{ textDecoration: 'none', display: 'block', borderLeft: '4px solid #0E1B33' }}>
               <h3 style={{ fontFamily: 'var(--font-display),serif', fontWeight: 800, color: '#0E1B33', letterSpacing: '-0.01em' }}>Join a Cell — no one walks alone</h3>
-              <p style={{ fontSize: '0.9rem', color: '#5b6b80', marginTop: '0.4rem', lineHeight: 1.6 }}>92 vibrant cells in 6 churches — one family in Christ. In a cell near you, the Word becomes personal: study, care and growth.</p>
-              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: '0.82rem' }}>Find a cell →</span>
+              <p style={{ fontSize: 'var(--text-base)', color: 'var(--ink-muted)', marginTop: '0.4rem', lineHeight: 1.6 }}>92 vibrant cells in 6 churches — one family in Christ. In a cell near you, the Word becomes personal: study, care and growth.</p>
+              <span className="btn btn--navy btn--stamp" style={{ display: 'inline-flex', marginTop: '0.8rem', fontSize: 'var(--text-sm)' }}>Find a cell →</span>
             </Link>
           </div>
         </div>
@@ -168,17 +168,17 @@ export default function Home() {
                     <div className='kl-event-split' style={{background:'#0E1B33',border:'1.5px solid #080f1f',borderRadius:'24px',overflow:'hidden',boxShadow:'6px 6px 0 #080f1f'}}>
                       <div style={{padding:'1.6rem'}}>
                         <div style={{display:'inline-flex',gap:'0.5rem',alignItems:'center'}}>
-                          <span style={{background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',padding:'0.25rem 0.6rem',fontSize:'0.7rem',fontWeight:800,letterSpacing:'0.08em',textTransform:'uppercase'}}>Current</span>
-                          <span style={{background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.15)',borderRadius:'999px',padding:'0.25rem 0.6rem',fontSize:'0.7rem',fontWeight:700}}>{current.category}</span>
+                          <span style={{background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',padding:'0.25rem 0.6rem',fontSize: 'var(--text-xs)',fontWeight:800,letterSpacing:'0.08em',textTransform:'uppercase'}}>Current</span>
+                          <span style={{background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.15)',borderRadius:'999px',padding:'0.25rem 0.6rem',fontSize: 'var(--text-xs)',fontWeight:700}}>{current.category}</span>
                         </div>
                         <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#fff',fontSize:'clamp(1.4rem,2.5vw,1.9rem)',lineHeight:1.05,marginTop:'0.8rem'}}>{current.title}</h3>
-                        <p style={{color:'rgba(255,255,255,0.78)',fontSize:'0.88rem',marginTop:'0.5rem',lineHeight:1.6}}>{current.excerpt}</p>
+                        <p style={{color:'rgba(255,255,255,0.78)',fontSize: 'var(--text-base)',marginTop:'0.5rem',lineHeight:1.6}}>{current.excerpt}</p>
                         <div style={{display:'flex',gap:'0.6rem',marginTop:'0.9rem',flexWrap:'wrap',alignItems:'center'}}>
-                          <span style={{background:'#fff',color:'#0E1B33',borderRadius:'999px',padding:'0.4rem 0.7rem',fontSize:'0.72rem',fontWeight:700}}>{current.date} · {current.time}</span>
-                          <span style={{color:'rgba(255,255,255,0.7)',fontSize:'0.72rem'}}>{current.venue}</span>
+                          <span style={{background:'#fff',color:'#0E1B33',borderRadius:'999px',padding:'0.4rem 0.7rem',fontSize: 'var(--text-xs)',fontWeight:700}}>{current.date} · {current.time}</span>
+                          <span style={{color:'rgba(255,255,255,0.7)',fontSize: 'var(--text-xs)'}}>{current.venue}</span>
                         </div>
                         <div style={{marginTop:'1rem'}}>
-                          <span style={{display:'inline-flex',alignItems:'center',gap:'0.4rem',background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',padding:'0.6rem 1rem',fontSize:'0.8rem',fontWeight:800}}>View details →</span>
+                          <span style={{display:'inline-flex',alignItems:'center',gap:'0.4rem',background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',padding:'0.6rem 1rem',fontSize: 'var(--text-sm)',fontWeight:800}}>View details →</span>
                         </div>
                       </div>
                       <div style={{position:'relative',minHeight:'260px',background:'#fff'}}>
@@ -226,7 +226,7 @@ export default function Home() {
               {l:'Foundation School',h:'/foundation-school'},
               {l:'New Life in Christ',h:'/salvation'},
             ].map(a=>(
-              <Link key={a.l} href={a.h} style={{display:'flex',gap:'0.5rem',alignItems:'center',padding:'0.55rem 0.65rem',background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'12px',fontSize:'0.8rem',fontWeight:600,color:'#0E1B33',textDecoration:'none'}}>
+              <Link key={a.l} href={a.h} style={{display:'flex',gap:'0.5rem',alignItems:'center',padding:'0.55rem 0.65rem',background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'12px',fontSize: 'var(--text-sm)',fontWeight:600,color:'#0E1B33',textDecoration:'none'}}>
                 <span style={{width:8,height:8,borderRadius:'50%',background:'#C6A04A',flexShrink:0}}/>{a.l}
               </Link>
             ))}
@@ -237,9 +237,9 @@ export default function Home() {
                 <Link key={m.id} href={m.href} className="kl-class-card" style={{textDecoration:'none'}}>
                   <div className="kl-class-card__media"><Image src={m.image} alt={m.name} width={400} height={300} style={{width:'100%',height:'100%',objectFit:'cover'}} /></div>
                   <div className="kl-class-card__body">
-                    <div style={{fontSize:'0.66rem',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'#5b6b80'}}>{m.group}</div>
+                    <div style={{fontSize: 'var(--text-xs)',fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color: 'var(--ink-muted)'}}>{m.group}</div>
                     <h3>{m.name}</h3>
-                    <p style={{fontSize:'0.78rem',color:'#5b6b80'}}>{m.purpose}</p>
+                    <p style={{fontSize:'0.78rem',color: 'var(--ink-muted)'}}>{m.purpose}</p>
                   </div>
                 </Link>
               ))}
@@ -255,7 +255,7 @@ export default function Home() {
             </div>
           </div>
           <div style={{textAlign:'center',marginTop:'1.2rem'}}>
-            <Link href="/gallery" style={{fontSize:'0.82rem',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full gallery →</Link>
+            <Link href="/gallery" style={{fontSize: 'var(--text-sm)',fontWeight:700,color:'#0E1B33',borderBottom:'1.5px solid #0E1B33',paddingBottom:'2px',textDecoration:'none'}}>View full gallery →</Link>
           </div>
         </div>
       </section>
@@ -280,7 +280,7 @@ export default function Home() {
               <figure key={t.w} style={{background:'#fff',border:'1px solid rgba(14,27,51,0.08)',borderRadius:'20px',padding:'1.4rem',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
                 <div style={{width:32,height:2,background:'#C6A04A',borderRadius:999}} />
                 <blockquote style={{fontFamily:'var(--font-display),serif',fontWeight:700,fontSize:'1.02rem',lineHeight:1.35,color:'#0E1B33',marginTop:'0.4rem'}}>“{t.q}”</blockquote>
-                <figcaption style={{marginTop:'auto',fontSize:'0.76rem',fontWeight:700,color:'#5b6b80'}}>{t.w} · <span style={{color:'#7a5c00'}}>{t.c}</span> · {t.d}</figcaption>
+                <figcaption style={{marginTop:'auto',fontSize: 'var(--text-xs)',fontWeight:700,color: 'var(--ink-muted)'}}>{t.w} · <span style={{color:'#7a5c00'}}>{t.c}</span> · {t.d}</figcaption>
               </figure>
             ))}
           </div>
@@ -305,7 +305,7 @@ export default function Home() {
             <div>
               <span className="eyebrow" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'999px',padding:'0.35rem 0.7rem'}}>Pastors, you&apos;re welcome</span>
               <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.7rem',lineHeight:1,marginTop:'0.6rem'}}>Dear Guest, You Are Most Welcome!</h2>
-              <p style={{color:'#5b6b80',fontSize:'0.9rem',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
+              <p style={{color: 'var(--ink-muted)',fontSize: 'var(--text-base)',marginTop:'0.5rem',maxWidth:'48ch'}}>Whether your first time or returning, come with expectation — vibrant worship, prayer in the Spirit, the Word in demonstration, and a warm fellowship in love. Hallelujah!</p>
               <div style={{display:'flex',gap:'0.6rem',marginTop:'1rem',flexWrap:'wrap'}}>
                 <Link href="/pastors" className="btn btn--navy btn--stamp">Meet our pastors</Link>
                 <Link href="/new-here" className="btn" style={{background:'#fff',border:'1px solid #0E1B33',borderRadius:'999px'}}>Plan your visit</Link>
@@ -315,7 +315,7 @@ export default function Home() {
               <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33'}}>What you&apos;ll find</h3>
               <ul style={{marginTop:'0.5rem',display:'flex',flexDirection:'column',gap:'0.3rem'}}>
                 {['Warm welcome at the entrance — ushers guide you to your seat.','Vibrant worship, prayer and the Word for about 3 hours on Sunday.','Children & Teens churches run during main service.','Parking off NTA Road — Opposite Patcoin, Rumuokwuta.'].map(li=>(
-                  <li key={li} style={{display:'flex',gap:'0.5rem',fontSize:'0.82rem',color:'#4a3a5c',padding:'0.2rem 0'}}><span style={{color:'#C6A04A'}}>✓</span>{li}</li>
+                  <li key={li} style={{display:'flex',gap:'0.5rem',fontSize: 'var(--text-sm)',color:'#4a3a5c',padding:'0.2rem 0'}}><span style={{color:'#C6A04A'}}>✓</span>{li}</li>
                 ))}
               </ul>
             </div>
@@ -328,9 +328,9 @@ export default function Home() {
         <div className="container-cc">
           <div className="kl-final">
             <div style={{position:'relative',zIndex:1}}>
-              <span style={{background:'rgba(255,255,255,0.12)',border:'1px solid rgba(255,255,255,0.25)',color:'#fff',borderRadius:'999px',padding:'0.35rem 0.8rem',fontSize:'0.68rem',fontWeight:700}}>Plan your visit</span>
+              <span style={{background:'rgba(255,255,255,0.12)',border:'1px solid rgba(255,255,255,0.25)',color:'#fff',borderRadius:'999px',padding:'0.35rem 0.8rem',fontSize: 'var(--text-xs)',fontWeight:700}}>Plan your visit</span>
               <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,fontSize:'clamp(1.8rem,3.5vw,2.8rem)',lineHeight:1,marginTop:'0.8rem',maxWidth:'18ch',marginInline:'auto'}}>In Christ, Your Future is Greatness — Shining Ever Brighter.</h2>
-              <p style={{color:'rgba(255,255,255,0.8)',maxWidth:'52ch',margin:'0.6rem auto 0',fontSize:'0.92rem'}}>Come this Sunday — come with expectation, come with family. Grow in grace, increase in glory, and take your world for Jesus! Blessed be God!</p>
+              <p style={{color:'rgba(255,255,255,0.8)',maxWidth:'52ch',margin:'0.6rem auto 0',fontSize: 'var(--text-base)'}}>Come this Sunday — come with expectation, come with family. Grow in grace, increase in glory, and take your world for Jesus! Blessed be God!</p>
               <div style={{display:'flex',gap:'0.6rem',justifyContent:'center',marginTop:'1.2rem',flexWrap:'wrap'}}>
                 <Link href="/new-here" className="btn" style={{background:'#C6A04A',color:'#0E1B33',borderRadius:'999px',fontWeight:800,boxShadow:'4px 4px 0 #080f1f',padding:'0.9rem 1.4rem'}}>Plan Your Visit</Link>
                 <Link href="/contact" className="btn" style={{background:'transparent',color:'#fff',border:'1.5px solid rgba(255,255,255,0.4)',borderRadius:'999px'}}>Contact us</Link>
@@ -343,9 +343,9 @@ export default function Home() {
       <section className="section" style={{background:'#fff'}}>
         <div className="container-cc kl-contact-grid">
           <div>
-            <div style={{fontSize:'0.7rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#7a5c00'}}>Contact & Location</div>
+            <div style={{fontSize: 'var(--text-xs)',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#7a5c00'}}>Contact & Location</div>
             <h2 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33',fontSize:'1.6rem',marginTop:'0.4rem'}}>Find us in Port Harcourt</h2>
-            <p style={{color:'#5b6b80',marginTop:'0.4rem',fontSize:'0.9rem'}}>{site.address}</p>
+            <p style={{color: 'var(--ink-muted)',marginTop:'0.4rem',fontSize: 'var(--text-base)'}}>{site.address}</p>
             <div style={{display:'flex',gap:'0.5rem',marginTop:'0.9rem'}}>
               <Link href="/contact" className="btn btn--navy" style={{borderRadius:'999px'}}>Get directions</Link>
               <a href={`https://maps.google.com/?q=${site.lat},${site.lng}`} target="_blank" rel="noreferrer" className="btn" style={{background:'#fff',border:'1.5px solid #0E1B33',borderRadius:'999px'}}>Open in maps</a>
@@ -361,7 +361,7 @@ export default function Home() {
         <div className="container-cc" style={{background:'#fff',border:'1px solid rgba(14,27,51,0.06)',borderRadius:'16px',padding:'1.5rem',display:'flex',justifyContent:'space-between',gap:'1rem',flexWrap:'wrap',alignItems:'center'}}>
           <div>
             <h3 style={{fontFamily:'var(--font-display),serif',fontWeight:800,color:'#0E1B33'}}>Stay updated — news & events</h3>
-            <p style={{fontSize:'0.8rem',color:'#5b6b80',marginTop:'0.2rem'}}>Reminders for special programmes, not spam.</p>
+            <p style={{fontSize: 'var(--text-sm)',color: 'var(--ink-muted)',marginTop:'0.2rem'}}>Reminders for special programmes, not spam.</p>
           </div>
           <NewsletterForm />
         </div>
