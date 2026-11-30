@@ -6,6 +6,8 @@ import services from '@/data/services.json'
 import events from '@/data/events.json'
 import MemberGivingCard from './_givingCard'
 import SoulReportCard from './_soulReportCard'
+import OnboardingCard from './_onboardingCard'
+import WordTodayCard from './_wordTodayCard'
 import cells from '@/data/cells.json'
 
 export const metadata = { title: 'Member Dashboard', robots: { index: false, follow: false } }
@@ -16,6 +18,8 @@ export default async function MemberDashboard() {
   const sid = raw ? verifySessionCookie(raw) : null
   const user = getUsers().find(u => u.id === sid)
   const cell: any = user?.cellId ? (cells as any[]).find(c=>c.id===user.cellId) : null
+  const { store } = await import('@/lib/store')
+  const foundationStarted = store.foundationProgress.some((p: any) => p.userId === user?.id)
 
   // fetch server-side progress count would need async client; we hydrate via client component below
   // keep server shell, but foundation % will be live via FoundationProgress component
@@ -79,6 +83,8 @@ export default async function MemberDashboard() {
       <div className="card p-5 mt-4">
         <h3 className="font-display font-extrabold">Giving & Partnership — POP</h3>
         <p className="text-sm text-muted">Bank transfer with POP — tracked to verification & receipt.</p>
+        <div className="mt-3"><OnboardingCard user={user} foundationStarted={foundationStarted} /></div>
+        <div className="mt-3"><WordTodayCard /></div>
         <div className="mt-3"><SoulReportCard /></div>
         <div className="mt-3"><MemberGivingCard /></div>
         <Link href="/give" className="mt-3 btn btn--navy w-full justify-center !py-2 text-xs">Give Now · Upload POP</Link>

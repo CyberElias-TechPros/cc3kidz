@@ -42,7 +42,7 @@ export default function SoulReportCard() {
           <form onSubmit={submit} className="mt-3 space-y-2">
             <input name="name" required minLength={2} maxLength={80} placeholder="Soul’s name" className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm" />
             <input name="phone" required minLength={7} maxLength={20} inputMode="tel" placeholder="Their phone / WhatsApp" className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm" />
-            <select name="ageGroup" className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm" defaultValue="adult">
+            <select name="ageGroup" aria-label="Age group of the soul for follow-up" className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm" defaultValue="adult">
               <option value="adult">Adult</option>
               <option value="youth">Youth (20–35)</option>
               <option value="teen">Teen (13–19)</option>

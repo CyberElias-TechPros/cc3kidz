@@ -30,6 +30,11 @@ export default function AdminConverts() {
   const month = new Date().toISOString().slice(0, 7)
   const thisMonth = converts.filter(c => String(c.createdAt).startsWith(month)).length
   const inProgress = converts.filter(c => c.status !== 'grounded').length
+  // pastoral chart: where souls wait, unnoticed — an uncontacted soul past 48 hours is a person, not a leak
+  const hoursSince = (iso: string) => (Date.now() - new Date(iso).getTime()) / 3_600_000
+  const ageing = (c: any) => c.status === 'new' && hoursSince(c.createdAt) > 48
+  const reached = STAGES.map((_, i) => converts.filter(c => STAGES.indexOf(c.status) >= i).length)
+  const funnel = STAGES.slice(0, -1).map((s, i) => ({ from: s, to: STAGES[i + 1], reached: reached[i], advanced: reached[i + 1], rate: reached[i] ? Math.round((reached[i + 1] / reached[i]) * 100) : null }))
 
   return (
     <div>
@@ -51,6 +56,19 @@ export default function AdminConverts() {
 
       {err && <div className="mt-3 rounded-lg border border-red-200 bg-red-50 text-red-800 text-sm p-2">{err}</div>}
 
+      <div className="mt-4 rounded-xl border border-black/10 bg-white p-3">
+        <div className="text-xs font-bold uppercase tracking-wide text-muted">The road — where souls stand</div>
+        <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: `repeat(${funnel.length}, minmax(0, 1fr))` }}>
+          {funnel.map(f => (
+            <div key={f.from} className="rounded-lg bg-black/[0.03] p-2 text-center">
+              <div className="text-[10px] font-bold text-muted uppercase">{LABEL[f.from]}</div>
+              <div className="text-lg font-black">{f.reached}</div>
+              <div className="text-[10px] text-muted">{f.rate === null ? '—' : `${f.rate}% onward`}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="mt-4 flex flex-col gap-2">
         {shown.length === 0 && <div className="rounded-xl border border-dashed border-black/15 p-6 text-center text-sm text-muted">No souls in this stage yet. Every decision recorded on the site lands here.</div>}
         {shown.map(c => (
@@ -60,6 +78,7 @@ export default function AdminConverts() {
               <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-bold">{LABEL[c.status] || c.status}</span>
               <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-bold">{SOURCE_LABEL[c.source] || c.source}</span>
               <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-bold">{c.ageGroup}</span>
+              {ageing(c) && <span className="rounded-full bg-red-100 text-red-800 px-2 py-0.5 text-[11px] font-black">⚠ NOT YET CONTACTED — {Math.floor(hoursSince(c.createdAt) / 24)}d</span>}
               <span className="text-xs text-muted ml-auto">{String(c.createdAt).slice(0, 10)}</span>
             </div>
             <div className="text-xs text-muted mt-1">
