@@ -102,6 +102,31 @@ strong, b { font-weight: 700; }
   box-shadow: 4px 4px 0 var(--navy-ink, #080f1f);
 }
 
+
+/* ===== Roundtable consensus tokens (docs/DESIGN_CRITIQUE_ROUNDTABLE.md) =====
+   One answer per role: muted ink, five type steps, two line-heights.
+   --ease-glory already defined above. */
+:root {
+  --ink-muted: #5b6b80;            /* the muted role — main/kl voice */
+  --text-2xs: 0.62rem;             /* ultra-eyebrow */
+  --text-xs: 0.72rem;              /* captions, chips */
+  --text-sm: 0.82rem;              /* labels, secondary body */
+  --text-base: 0.92rem;            /* body */
+  --text-md: 1rem;                 /* emphasized body */
+  --leading-tight: 1.15;
+  --leading-body: 1.55;
+}
+
+/* One gold focus ring everywhere (Comeau/Soueidan); voices may refine below. */
+:focus-visible { outline: 2px solid #C6A04A; outline-offset: 2px; border-radius: 2px; }
+
+/* Cross-document view transitions between the four scopes (Tompkins/Freiberg) —
+   progressive enhancement; browsers without support just navigate. */
+@view-transition { navigation: auto; }
+
+/* Simmons: display headings break like a designer set them. */
+h1, h2, h3 { text-wrap: balance; }
+
 /* ============================================================
    CANONICAL MINISTRY PALETTE — one foundation, three voices
    Navy  #0E1B33 → ink #080F1F : the depth of the Word (Ps 42:7)

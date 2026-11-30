@@ -50,7 +50,7 @@ export default function TeensPage() {
               For teenagers 13–19: authentic worship, relevant Word, thriving community, mentorship &amp; fun —
               raising a generation who take the Gospel to their world.
             </p>
-            <div style={{ marginTop: '1rem', fontSize: '.78rem', fontWeight: 700, letterSpacing: '.02em', color: 'var(--ce-gold, #C6A04A)' }}>
+            <div style={{ marginTop: '1rem', fontSize: 'var(--text-sm)', fontWeight: 700, letterSpacing: '.02em', color: 'var(--ce-gold, #C6A04A)' }}>
               TODAY&apos;S TEEVO — <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>{todayWord?.title} →</Link>
             </div>
             <div className="lw-cta">
@@ -62,9 +62,9 @@ export default function TeensPage() {
               <span><b>TeeVo</b> by Pastor Chris Oyakhilome DSC DSC DD • President — Loveworld Inc.</span>
             </div>
             <div style={{ marginTop: '0.8rem', display: 'flex', gap: '.4rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.14)', padding: '.32rem .55rem', borderRadius: 999, color: '#fff' }}>{serviceTimes.teens.pill1}</span>
-              <span style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.14)', padding: '.32rem .55rem', borderRadius: 999, color: '#fff' }}>{serviceTimes.teens.pill2}</span>
-              <span style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'var(--ce-gold)', color: 'var(--ce-navy)', padding: '.32rem .55rem', borderRadius: 999 }}>{serviceTimes.teens.pill3}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.14)', padding: '.32rem .55rem', borderRadius: 999, color: '#fff' }}>{serviceTimes.teens.pill1}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.14)', padding: '.32rem .55rem', borderRadius: 999, color: '#fff' }}>{serviceTimes.teens.pill2}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', background: 'var(--ce-gold)', color: 'var(--ce-navy)', padding: '.32rem .55rem', borderRadius: 999 }}>{serviceTimes.teens.pill3}</span>
             </div>
           </div>
 
@@ -78,7 +78,7 @@ export default function TeensPage() {
                 <div className="lw-badge">✦</div>
               </div>
             <div className="lw-trust">
-              <div><b>In Christ <span>—</span> Excellence & Purpose</b><div style={{ fontSize: '.7rem', color: '#64748B' }}>Foundation School • Cell Ministry • Global Youth Leaders&apos; Forum</div></div>
+              <div><b>In Christ <span>—</span> Excellence & Purpose</b><div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>Foundation School • Cell Ministry • Global Youth Leaders&apos; Forum</div></div>
               <span>★ ★ ★</span>
             </div>
           </div>
@@ -89,13 +89,13 @@ export default function TeensPage() {
       <section className="section bg-white" style={{ paddingTop: '1.2rem', paddingBottom: '0.6rem' }}>
         <div className="container-cc">
           <div className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.9rem', padding: '.9rem 1rem', borderLeft: '4px solid var(--ce-gold, #C6A04A)' }}>
-            <span className="lw-card__icon" style={{ background: 'var(--ce-gold, #C6A04A)', color: 'var(--ce-navy)', fontSize: '1rem' }}>✦</span>
+            <span className="lw-card__icon" style={{ background: 'var(--ce-gold, #C6A04A)', color: 'var(--ce-navy)', fontSize: 'var(--text-md)' }} aria-hidden="true">✦</span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — TeeVo {todayWord?.date ?? ''}</div>
-              <div style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--ce-navy)', marginTop: '.15rem' }}>{todayWord?.title}</div>
-              <div style={{ fontSize: '.74rem', color: '#64748B', marginTop: '.15rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 110)}…”</div>
+              <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Today&apos;s Word — TeeVo {todayWord?.date ?? ''}</div>
+              <div style={{ fontSize: 'var(--text-base)', fontWeight: 800, color: 'var(--ce-navy)', marginTop: '.15rem' }}>{todayWord?.title}</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)', marginTop: '.15rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '62ch' }}>{todayWord?.scriptureReference} — “{todayWord?.scripture?.slice(0, 110)}…”</div>
             </div>
-            <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: '.75rem', flexShrink: 0 }}>Read today →</Link>
+            <Link href={todayWord ? `/teens/rhapsody/${todayWord.slug}` : '/teens/rhapsody'} className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: 'var(--text-xs)', flexShrink: 0 }}>Read today →</Link>
           </div>
         </div>
       </section>
@@ -105,11 +105,11 @@ export default function TeensPage() {
         <div className="container-cc">
           <span className="lw-pill">What we offer — Christ Embassy Teens Church</span>
           <h2 className="lw-h2">Authentic. Relevant. <span className="gold">Thriving.</span></h2>
-          <p style={{ color: '#64748B', fontSize: '.88rem', marginTop: '.4rem', maxWidth: '60ch' }}>
+          <p style={{ color: 'var(--ink-muted)', fontSize: 'var(--text-base)', marginTop: '.4rem', maxWidth: '60ch' }}>
             In Teens LoveWorld, every week is contemporary worship, Rhapsody (TeeVo) devotion, offering &amp; the Word — plus mentorship for real life.
           </p>
 
-          <div style={{ marginTop: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(420px,100%),1fr))', gap: '.8rem' }}>
+          <div style={{ marginTop: '1rem', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '.8rem' }} className="lw-pillars">
             {[
               { t: 'Authentic Worship', d: 'Electrifying praise led by our teens choir — faith-building, Spirit-filled, Christ Embassy sound.', icon: '♪', a: 'var(--ce-gold)' },
               { t: 'Relevant Teaching', d: 'Bible truth for today: identity, purpose, divine health & spiritual effectiveness via TeeVo.', icon: '📖', a: 'var(--ce-navy)' },
@@ -117,7 +117,7 @@ export default function TeensPage() {
               { t: 'Mentorship & Fun', d: 'Youth pastors & leaders walk with you — plus events, outreaches & campus influence.', icon: '★', a: 'var(--ce-violet)' },
             ].map(c => (
               <article key={c.t} className="lw-card">
-                <div className="lw-card__icon" style={{ background: c.a }}>{c.icon}</div>
+                <div className="lw-card__icon" style={{ background: c.a }} aria-hidden="true">{c.icon}</div>
                 <h3>{c.t}</h3>
                 <p>{c.d}</p>
                 <Link href="/teens/activities" className="lw-link">Learn more <i>→</i></Link>
@@ -136,10 +136,10 @@ export default function TeensPage() {
               <h3>TeeVo Daily — your Word for today</h3>
               <p>Designed to inspire teenagers with answers from God&apos;s Word. We link to the official TeeVo — we do not republish Pastor Chris&apos;s devotional; visit the source.</p>
               <div style={{ display: 'flex', gap: '.5rem', marginTop: '.7rem', flexWrap: 'wrap' }}>
-                <a href="https://www.teevotogo.org/" target="_blank" rel="noreferrer" className="btn-lw btn-gold" style={{ padding: '.6rem .9rem', fontSize: '.78rem' }}>Read TeeVo →</a>
-                <Link href="/teens/word" className="btn-lw btn-ghost" style={{ borderColor: 'rgba(255,255,255,.2)', padding: '.6rem .9rem', fontSize: '.78rem' }}>TeeVo Centre</Link>
+                <a href="https://www.teevotogo.org/" target="_blank" rel="noreferrer" className="btn-lw btn-gold" style={{ padding: '.6rem .9rem', fontSize: 'var(--text-sm)' }}>Read TeeVo →</a>
+                <Link href="/teens/word" className="btn-lw btn-ghost" style={{ borderColor: 'rgba(255,255,255,.2)', padding: '.6rem .9rem', fontSize: 'var(--text-sm)' }}>TeeVo Centre</Link>
               </div>
-              <div style={{ marginTop: '.6rem', fontSize: '.68rem', opacity: .8 }}>TeeVo Club: teen-led outreach in secondary schools — leader + assistant + executives, guided by your Pastor.</div>
+              <div style={{ marginTop: '.6rem', fontSize: 'var(--text-xs)', opacity: .8 }}>TeeVo Club: teen-led outreach in secondary schools — leader + assistant + executives, guided by your Pastor.</div>
             </div>
             <div className="lw-teevo__art">
               
@@ -152,24 +152,24 @@ export default function TeensPage() {
 
           <div style={{ marginTop: '.8rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '.6rem' }}>
             <Link href="https://www.teevotogo.org/teevo-club/" target="_blank" rel="noreferrer" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.6rem', padding: '.7rem .8rem' }}>
-              <span className="lw-card__icon" style={{ background: 'var(--ce-teal)' }}>◉</span>
-              <div><b style={{ fontSize: '.82rem', color: 'var(--ce-navy)' }}>Start a TeeVo Club</b><div style={{ fontSize: '.72rem', color: '#64748B' }}>In your school — reach every teenager</div></div>
+              <span className="lw-card__icon" style={{ background: 'var(--ce-teal)' }} aria-hidden="true">◉</span>
+              <div><b style={{ fontSize: 'var(--text-sm)', color: 'var(--ce-navy)' }}>Start a TeeVo Club</b><div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>In your school — reach every teenager</div></div>
               <span style={{ marginLeft: 'auto', fontWeight: 900 }}>→</span>
             </Link>
             <Link href="/teens/resources" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.6rem', padding: '.7rem .8rem' }}>
-              <span className="lw-card__icon" style={{ background: 'var(--ce-gold)' }}>♦</span>
-              <div><b style={{ fontSize: '.82rem', color: 'var(--ce-navy)' }}>Teens Bible (TeeVo Bible)</b><div style={{ fontSize: '.72rem', color: '#64748B' }}>Study help, engaging design for young minds</div></div>
+              <span className="lw-card__icon" style={{ background: 'var(--ce-gold)' }} aria-hidden="true">♦</span>
+              <div><b style={{ fontSize: 'var(--text-sm)', color: 'var(--ce-navy)' }}>Teens Bible (TeeVo Bible)</b><div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>Study help, engaging design for young minds</div></div>
               <span style={{ marginLeft: 'auto', fontWeight: 900 }}>→</span>
             </Link>
             <Link href="/teens/gifts" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.6rem', padding: '.7rem .8rem' }}>
-              <span className="lw-card__icon" style={{ background: 'var(--ce-violet)' }}>✦</span>
-              <div><b style={{ fontSize: '.82rem', color: 'var(--ce-navy)' }}>Foundation School (6 weeks)</b><div style={{ fontSize: '.72rem', color: '#64748B' }}>New Creation • Holy Spirit • Cell Ministry • Graduation</div></div>
+              <span className="lw-card__icon" style={{ background: 'var(--ce-violet)' }} aria-hidden="true">✦</span>
+              <div><b style={{ fontSize: 'var(--text-sm)', color: 'var(--ce-navy)' }}>Foundation School (6 weeks)</b><div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>New Creation • Holy Spirit • Cell Ministry • Graduation</div></div>
               <span style={{ marginLeft: 'auto', fontWeight: 900 }}>→</span>
             </Link>
             <a href="https://affirmation-train.org" target="_blank" rel="noreferrer" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.6rem', padding: '.7rem .8rem' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/images/platforms/affirmation-train.jpg" alt="Affirmation Train" width={36} height={36} loading="lazy" style={{ width: 36, height: 36, borderRadius: 10, objectFit: 'cover', border: '1px solid rgba(14,27,51,.08)', flexShrink: 0 }} />
-              <div><b style={{ fontSize: '.82rem', color: 'var(--ce-navy)' }}>Affirmation Train</b><div style={{ fontSize: '.72rem', color: '#64748B' }}>Daily affirmations — say what God says about you</div></div>
+              <div><b style={{ fontSize: 'var(--text-sm)', color: 'var(--ce-navy)' }}>Affirmation Train</b><div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>Daily affirmations — say what God says about you</div></div>
               <span style={{ marginLeft: 'auto', fontWeight: 900 }}>↗</span>
             </a>
           </div>
@@ -188,7 +188,7 @@ export default function TeensPage() {
               <h2 className="lw-h2" style={{ fontSize: 'clamp(1.4rem,3vw,1.9rem)' }}>Gather. Grow. <span className="gold">Go.</span></h2>
               <VerseLine quote="Behold, how good and how pleasant it is for brethren to dwell together in unity!" reference="Psalm 133:1" />
             </div>
-            <Link href="/teens/events" className="btn-lw" style={{ background: '#fff', border: '1px solid rgba(14,27,51,.08)', color: 'var(--ce-navy)', fontSize: '.74rem' }}>All events →</Link>
+            <Link href="/teens/events" className="btn-lw" style={{ background: '#fff', border: '1px solid rgba(14,27,51,.08)', color: 'var(--ce-navy)', fontSize: 'var(--text-xs)' }}>All events →</Link>
           </div>
 
           <div style={{ marginTop: '.8rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '.7rem' }}>
@@ -208,7 +208,7 @@ export default function TeensPage() {
               </article>
             ))}
           </div>
-          <div style={{ marginTop: '.6rem', fontSize: '.68rem', color: '#64748B', textAlign: 'center' }}>Services: {serviceTimes.teens.line} • Teens Church meets in its dedicated hall during both services.</div>
+          <div style={{ marginTop: '.6rem', fontSize: 'var(--text-xs)', color: 'var(--ink-muted)', textAlign: 'center' }}>Services: {serviceTimes.teens.line} • Teens Church meets in its dedicated hall during both services.</div>
 
           {/* in pictures — one visual story inside the gather section */}
           <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', gap: '.8rem', flexWrap: 'wrap', alignItems: 'end' }}>
@@ -216,7 +216,7 @@ export default function TeensPage() {
               <span className="lw-pill">In pictures • Christ Embassy Teens</span>
               <h2 className="lw-h2" style={{ fontSize: 'clamp(1.4rem,3vw,1.9rem)' }}>Teens Church — <span className="gold">in pictures.</span></h2>
             </div>
-            <span style={{ fontSize: '.68rem', color: '#64748B' }}>Real teens. Real fire. Real Word — LoveWorld Teens Ministry.</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)' }}>Real teens. Real fire. Real Word — LoveWorld Teens Ministry.</span>
           </div>
           <div className="lw-moments" style={{ marginTop: '.8rem' }}>
             <ChurchSlider slides={teensMomentSlides} eagerFirst interval={4800} />
@@ -228,12 +228,12 @@ export default function TeensPage() {
       <section className="section bg-white" style={{ paddingTop: '1.2rem', paddingBottom: '1.2rem' }}>
         <div className="container-cc">
           <Link href="/foundation-school" className="lw-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '.9rem', padding: '.9rem 1rem', borderLeft: '4px solid var(--ce-violet)', textDecoration: 'none' }}>
-            <span className="lw-card__icon" style={{ background: 'var(--ce-violet)', color: '#fff', fontSize: '1rem' }}>✦</span>
+            <span className="lw-card__icon" style={{ background: 'var(--ce-violet)', color: '#fff', fontSize: 'var(--text-md)' }} aria-hidden="true">✦</span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '.62rem', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Grow — Foundation School · Classes 1–7</div>
-              <div style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--ce-navy, #0E1B33)', marginTop: '.15rem' }}>The ordained pathway for every new creation — study online, track your standing, graduate.</div>
+              <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7a5c00' }}>Grow — Foundation School · Classes 1–7</div>
+              <div style={{ fontSize: 'var(--text-base)', fontWeight: 800, color: 'var(--ce-navy, #0E1B33)', marginTop: '.15rem' }}>The ordained pathway for every new creation — study online, track your standing, graduate.</div>
             </div>
-            <span className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: '.75rem', flexShrink: 0 }}>Enroll →</span>
+            <span className="btn-lw btn-gold" style={{ marginLeft: 'auto', padding: '.55rem .9rem', fontSize: 'var(--text-xs)', flexShrink: 0 }}>Enroll →</span>
           </Link>
         </div>
       </section>
@@ -257,18 +257,18 @@ export default function TeensPage() {
             <div>
               <span className="lw-pill">Cell Ministry • Groups Engine</span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, color: 'var(--ce-navy)', fontSize: '1.15rem', marginTop: '.4rem' }}>No junior Holy Ghost — real cells, real impact.</h3>
-              <p style={{ fontSize: '.82rem', color: '#64748B', marginTop: '.3rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-muted)', marginTop: '.3rem', lineHeight: 1.6 }}>
                 Christ Embassy cell ministry drives everything: 3+ months committed members are trained as cell leaders, fostering evangelism &amp; discipleship under pastoral supervision. Teens: your cell is your family.
               </p>
               <div className="lw-clubs__list">
                 {['Rumuokwuta Cell', 'TeeVo Club — CSS Port Harcourt', 'Girls Cell', 'Music/Drama', 'Prayer Team'].map(x => <span key={x} className="lw-chip">{x}</span>)}
               </div>
-              <Link href="/cells" className="btn-lw" style={{ marginTop: '.7rem', fontSize: '.76rem', background: 'var(--ce-teal)', color: 'var(--ce-navy)' }}>Find a cell →</Link>
+              <Link href="/cells" className="btn-lw" style={{ marginTop: '.7rem', fontSize: 'var(--text-xs)', background: 'var(--ce-teal)', color: 'var(--ce-navy)' }}>Find a cell →</Link>
             </div>
             <div style={{ borderRadius: 16, overflow: 'hidden', background: '#fff', border: '1px solid rgba(14,27,51,.06)', padding: '.6rem' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/images/cc3/teens/teens-group.jpg" alt="Teens small group — Christ Embassy Teens" style={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 12 }} />
-              <div style={{ fontSize: '.72rem', color: '#64748B', marginTop: '.4rem', textAlign: 'center' }}>Ask Guest Services on Sunday — host will walk you to Teens Church (Dallas model, adapted for CC3).</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)', marginTop: '.4rem', textAlign: 'center' }}>Ask Guest Services on Sunday — host will walk you to Teens Church (Dallas model, adapted for CC3).</div>
             </div>
           </div>
         </div>
@@ -287,12 +287,12 @@ export default function TeensPage() {
               <Link href="/salvation" className="btn-lw" style={{ background: 'transparent', border: '1.5px solid var(--ce-gold)', color: 'var(--ce-gold)' }}>New Life in Christ</Link>
               <Link href="/teens/parents" className="btn-lw" style={{ background: '#fff', color: 'var(--ce-navy)' }}>Parents &amp; safeguarding →</Link>
             </div>
-            <div style={{ marginTop: '.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '.72rem' }}>
+            <div style={{ marginTop: '.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: 'var(--text-xs)' }}>
               <Link href="/teens/connect" style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Talk to youth pastor</Link>
               <Link href="/teens/about" style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>About Teens Ministry</Link>
             </div>
           </div>
-          <div style={{ marginTop: '.6rem', fontSize: '.68rem', color: '#64748B', textAlign: 'center' }}>
+          <div style={{ marginTop: '.6rem', fontSize: 'var(--text-xs)', color: 'var(--ink-muted)', textAlign: 'center' }}>
             Christ Embassy is Believers&apos; LoveWorld Incorporated — Pastor Chris Oyakhilome, President. CC3 Group is PH Zone 3 under Zonal Pastor Linda Okocha. Source: Christ Embassy “Our Church” &amp; LoveWorld Networks ministry arms.
           </div>
         </div>

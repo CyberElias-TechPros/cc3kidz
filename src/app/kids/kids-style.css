@@ -3,6 +3,7 @@
    ========================================================================== */
 
 .kids-scope {
+  --ink-muted: var(--ink-soft);
   /* Brand palette */
   --yellow: #ffb703;
   --yellow-deep: #f59e0b;

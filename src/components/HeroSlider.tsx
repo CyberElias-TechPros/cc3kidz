@@ -55,7 +55,7 @@ export default function HeroSlider() {
     const onVis = () => { if (!document.hidden) setIdx(i => (i + 1) % SLIDES.length) }
     document.addEventListener('visibilitychange', onVis)
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVis) }
-  }, [paused, reduced])
+  }, [paused, reduced, idx])
 
   return (
     <div

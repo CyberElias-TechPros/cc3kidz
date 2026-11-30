@@ -1,11 +1,14 @@
 /* Youth Swiss — Midnight Navy editorial, restrained gold, Swiss grid */
 .youth-scope {
+  --ink-muted: #64748B;
   --youth-navy: #0E1B33;
   --youth-gold: #C6A04A;
   --youth-ivory: #F7F6F2;
   font-family: var(--font-text), system-ui, sans-serif;
   background: var(--youth-ivory);
 }
+/* Poster focus: a gold rule that answers the keyboard */
+.youth-scope :focus-visible { outline: 2px solid #C6A04A; outline-offset: 3px; border-radius: 1px; }
 
 /* Swiss Hero */
 .youth-swiss-hero {
@@ -65,6 +68,8 @@
 .youth-swiss-eyebrow::after { content: ''; display: block; width: 30px; height: 2px; background: #C6A04A; margin-top: 5px; } /* the gold rule — one motif through the page */
 .youth-swiss-h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: 2rem; line-height: 0.95; color: #0E1B33; margin-top: 6px; }
 .youth-swiss-h2 .gold { color: var(--gold-ink, #8F6E2A); font-style: italic; } /* on light — AA */
+.youth-swiss-event-grid { grid-template-columns: 1.5fr 1fr 1fr; } /* the Poster: the lead event owns the room */
+@media (max-width: 900px){ .youth-swiss-event-grid { grid-template-columns: 1fr; } }
 .youth-swiss-event { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 4px; overflow: hidden; transition: transform .25s var(--ease-glory), border-color .25s var(--ease-glory); }
 .youth-swiss-event:hover { transform: translateY(-2px); border-color: rgba(198,160,74,0.55); }
 .youth-swiss-event__img { aspect-ratio: 16 / 9; background: #E9E4DA; overflow: hidden; }
