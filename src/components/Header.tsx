@@ -167,37 +167,13 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Intergenerational switcher — contextual navbars only; the main navbar stays clean
-            (the footer strip + mobile drawer quick actions still carry the group doors) */}
+        {/* Site-switcher pills removed from the desktop bar per request — the group doors stay
+            in the footer strip and the mobile drawer quick actions */}
         <div className="hidden lg:flex items-center gap-2">
-          {isContextual && (
-          <div className="hidden xl:flex items-center gap-1 rounded-lg border border-black/10 bg-haze px-1 py-1">
-            {otherChurches.map((c, i) => (
-              <span key={c.href} className="flex items-center">
-                <Link href={c.href} className="px-3 py-1 text-xs font-bold rounded-md hover:bg-white transition">
-                  {c.short}
-                </Link>
-                {i < otherChurches.length - 1 && <span className="text-black/10">|</span>}
-              </span>
-            ))}
-          </div>
-          )}
           {isTeens ? (
-            <>
-              <Link href="/teens/connect" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Contact
-              </Link>
-              <Link href="/teens/church" className="btn btn--navy !py-2">Join Teens</Link>
-            </>
+            <Link href="/teens/church" className="btn btn--navy !py-2">Join Teens</Link>
           ) : isYouth ? (
-            <>
-              <Link href="/youth/connect" className="hidden xl:inline-flex btn btn--ghost !py-2 !px-4 text-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Contact
-              </Link>
-              <Link href="/youth/community" className="btn btn--navy !py-2">Join Youth</Link>
-            </>
+            <Link href="/youth/community" className="btn btn--navy !py-2">Join Youth</Link>
           ) : (
             <Link href="/new-here" className="btn btn--navy !py-2">Plan Your Visit</Link>
           )}
