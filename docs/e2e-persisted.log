@@ -1,0 +1,10 @@
+PASS — admin login after restart
+PASS — hydrate: visits board restored from Postgres
+PASS — hydrate: convert pipeline state restored
+PASS — hydrate: 48h timestamp + history restored
+PASS — hydrate: shepherd assignment restored
+FAIL — hydrate: giving + receipt restored
+PASS — hydrate: Daily Word opt-in restored
+PASS — hydrate: KR1 measures the contacted soul
+
+persisted phase: 1 FAILURES
