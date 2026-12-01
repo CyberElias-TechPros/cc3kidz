@@ -1,0 +1,24 @@
+name: DB provision
+on:
+  workflow_dispatch: {}
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Migrations + seed against the production database
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "PROD_DATABASE_URL secret is not set on this repo — nothing to provision."
+            exit 1
+          fi
+          npx prisma migrate deploy
+          npm run db:seed
+          echo "provisioned: migrations applied, demo accounts + giving funds seeded"
