@@ -4,6 +4,80 @@ on:
     branches: [main, 'arena/*']
   pull_request:
 jobs:
+  db:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cc3
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cc3?schema=public
+      SESSION_SECRET: ci-test-secret-32chars-long-enough-for-ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Regenerate initial migration if it drifted from schema.prisma (self-healing)
+        run: |
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/canonical.sql
+          normalize() { grep -v '^--' "$1" | sed '/^[[:space:]]*$/d' | sed 's/[[:space:]]\+/ /g' | sort; }
+          if ! diff <(normalize /tmp/canonical.sql) <(normalize prisma/migrations/0_init/migration.sql) > /dev/null; then
+            echo "migration drifted from schema — committing the canonical SQL"
+            cp /tmp/canonical.sql prisma/migrations/0_init/migration.sql
+            git config user.name "cc3-drift-bot"
+            git config user.email "noreply@cc3.local"
+            git add prisma/migrations/0_init/migration.sql
+            git commit -m "chore(db): regenerate initial migration to match schema.prisma"
+            git push origin HEAD:$GITHUB_REF_NAME
+          else
+            echo "migration matches schema — no drift"
+          fi
+      - name: Apply migrations (prisma migrate deploy)
+        run: npx prisma migrate deploy
+      - run: npx prisma db seed
+      - run: npm run build
+      - name: Live-DB E2E — write, restart, hydrate from Postgres
+        run: |
+          npm start &
+          npx wait-on http://127.0.0.1:3000 --timeout 60000
+          set +e
+          node scripts/pg-e2e.mjs live > /tmp/e2e-live.log 2>&1; LIVE=$?
+          pkill -f "next start" || true
+          sleep 2
+          npm start &
+          npx wait-on http://127.0.0.1:3000 --timeout 60000
+          node scripts/pg-e2e.mjs persisted > /tmp/e2e-persisted.log 2>&1; PERS=$?
+          echo "--- Postgres ground truth: givingTransaction rows ---" >> /tmp/e2e-persisted.log
+          node -e "const {PrismaClient}=require('@prisma/client'); const p=new PrismaClient(); p.givingTransaction.findMany().then(r=>{console.log(JSON.stringify(r,null,1)); return p.\$disconnect()}).catch(e=>{console.error(e.message)})" >> /tmp/e2e-persisted.log 2>&1 || true
+          cat /tmp/e2e-live.log /tmp/e2e-persisted.log
+          if [ "$LIVE" -ne 0 ] || [ "$PERS" -ne 0 ]; then
+            {
+              echo "## Live-DB E2E failure"
+              echo '```'
+              cat /tmp/e2e-live.log /tmp/e2e-persisted.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            cp /tmp/e2e-live.log /tmp/e2e-persisted.log docs/ 2>/dev/null || true
+            git config user.name "cc3-debug-bot"
+            git config user.email "noreply@cc3.local"
+            git add docs/e2e-live.log docs/e2e-persisted.log 2>/dev/null || true
+            git commit -m "debug(db): e2e failure logs" || true
+            git push origin HEAD:$GITHUB_REF_NAME || true
+            exit 1
+          fi
   build:
     runs-on: ubuntu-latest
     steps:

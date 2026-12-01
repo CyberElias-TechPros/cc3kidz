@@ -2,7 +2,7 @@ import { store } from '@/lib/store'
 import { volunteerSchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
-import { createVolunteer } from '@/lib/dal'
+import { createVolunteer, updateMirror } from '@/lib/dal'
 
 export async function POST(req: Request) {
   const csrf=enforceCsrf(req); if(csrf) return csrf
@@ -29,6 +29,7 @@ export async function PATCH(req: Request){
   if (b.status && !allowed.includes(b.status)) return jsonError('Invalid status',400)
   if (b.status) (t as any).status=b.status
   try{require('@/lib/persist').scheduleFlush('volunteers')}catch{}
+  updateMirror('volunteer', t.id, { status: (t as any).status })
   await logAudit(req,'volunteer.update','Volunteer',t.id, { status:b.status })
   return jsonOk({ volunteer:t })
 }

@@ -2,7 +2,7 @@ import { store } from '@/lib/store'
 import { testimonySchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
-import { createTestimony } from '@/lib/dal'
+import { createTestimony, updateMirror } from '@/lib/dal'
 
 export async function POST(req: Request) {
   const csrf=enforceCsrf(req); if(csrf) return csrf
@@ -36,6 +36,7 @@ export async function PATCH(req: Request){
   if (b.status && !allowed.includes(b.status)) return jsonError('Invalid status',400)
   if (b.status) t.status=b.status
   try{require('@/lib/persist').scheduleFlush('testimonies')}catch{}
+  updateMirror('testimony', t.id, { status: t.status })
   await logAudit(req,'testimony.moderate','Testimony',t.id, { status:b.status })
   return jsonOk({ testimony:t })
 }

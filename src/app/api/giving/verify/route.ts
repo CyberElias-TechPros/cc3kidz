@@ -3,6 +3,7 @@ import { verifySessionCookie } from '@/lib/session'
 import { getUsers } from '@/lib/auth'
 import { jsonError, jsonOk, logAudit, enforceCsrf } from '@/lib/api-helpers'
 import { givingVerifySchema } from '@/lib/validation'
+import { updateMirror } from '@/lib/dal'
 
 export async function POST(req: Request){
   const csrf=enforceCsrf(req); if(csrf) return csrf
@@ -40,6 +41,7 @@ export async function POST(req: Request){
     }
   } else return jsonError('action must be verify|reject',400)
   try{ require('@/lib/persist').scheduleFlush('giving'); require('@/lib/persist').scheduleFlush('notifications') }catch{}
+  updateMirror('givingTransaction', tx.id, { status: tx.status, receiptNo: tx.receiptNo || undefined, verifiedBy: tx.verifiedBy || undefined, verifiedAt: tx.verifiedAt ? new Date(tx.verifiedAt) : undefined })
   await logAudit(req,'giving.verify','Giving',tx.id,{ action, receiptNo: tx.receiptNo })
   return jsonOk({ giving: tx })
 }

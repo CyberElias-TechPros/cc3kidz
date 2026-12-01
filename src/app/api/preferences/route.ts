@@ -1,3 +1,4 @@
+import { upsertByKey } from '@/lib/dal'
 import { store } from '@/lib/store'
 import { jsonError, jsonOk, parseJson, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
     pref.updatedAt = new Date().toISOString()
   }
   try { require('@/lib/persist').scheduleFlush('preferences') } catch {}
+  upsertByKey('preference', 'userId', uid, { userId: uid, dailyWord: data.dailyWord }, { dailyWord: data.dailyWord })
   await logAudit(req, 'preferences.dailyWord', 'Preference', uid, { enabled: data.dailyWord })
   return jsonOk({ dailyWord: pref.dailyWord })
 }

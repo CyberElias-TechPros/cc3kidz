@@ -1,3 +1,4 @@
+import { mirrorGivingTx } from '@/lib/dal'
 import { store, uid } from '@/lib/store'
 import { givingSchema } from '@/lib/validation'
 import { jsonError, jsonOk, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
@@ -64,6 +65,7 @@ export async function POST(req: Request){
   store.giving.push(tx)
   try{ require('@/lib/persist').scheduleFlush('giving') }catch{}
   await logAudit(req,'giving.submit','Giving',tx.id,{ fund: tx.fundSlug, amount: tx.amount })
+  mirrorGivingTx(tx)
 
   // fire notification for admin
   store.notifications.push({ id: uid(), title: `New giving: ${fund.name} ₦${tx.amount.toLocaleString()}`, body: `${user?.name||'Guest'} — ${fund.name} — ref ${tx.reference||'—'}`, href: '/admin/giving', read: false, createdAt: new Date().toISOString() })

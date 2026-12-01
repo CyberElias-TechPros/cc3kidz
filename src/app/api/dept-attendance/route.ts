@@ -3,6 +3,7 @@ import { getUsers } from '@/lib/auth'
 import { verifySessionCookie } from '@/lib/session'
 import { jsonError, jsonOk, enforceRate, enforceCsrf } from '@/lib/api-helpers'
 import { deptAttendanceSchema } from '@/lib/validation'
+import { createMirror } from '@/lib/dal'
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
@@ -26,5 +27,6 @@ export async function POST(req: Request){
   const r = { id: uid(), departmentId: p.data.departmentId, date: p.data.date, present: Math.floor(p.data.present), late: p.data.late?Math.floor(p.data.late):0, absent: p.data.absent?Math.floor(p.data.absent):0, activity: p.data.activity||'', note: p.data.note||'', leaderId: user?.id||'anonymous', createdAt: new Date().toISOString() }
   store.deptAttendance.push(r)
   try{ require('@/lib/persist').scheduleFlush('deptAttendance') }catch{}
+  createMirror('deptAttendance', { id: r.id, departmentId: r.departmentId, date: r.date, present: r.present, late: r.late, absent: r.absent, activity: r.activity || null, note: r.note || null, leaderId: r.leaderId || null })
   return jsonOk({ report:r })
 }

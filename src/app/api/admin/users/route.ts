@@ -1,3 +1,4 @@
+import { updateMirror } from '@/lib/dal'
 import { requireRole } from '@/lib/rbac'
 import { getUsers } from '@/lib/auth'
 
@@ -17,6 +18,7 @@ export async function PATCH(req: Request){
   if (typeof b.emailVerified === 'boolean'){
     target.emailVerified = b.emailVerified
     try { require('@/lib/persist').scheduleFlush('users') } catch {}
+    updateMirror('user', target.id, { emailVerified: target.emailVerified })
     return Response.json({ok:true,user:{id:target.id, emailVerified:target.emailVerified}})
   }
   if (b.role){
@@ -29,5 +31,6 @@ export async function PATCH(req: Request){
   if (b.department!==undefined) target.department=b.department
   if (b.cellId!==undefined) target.cellId=b.cellId
   try{ require('@/lib/persist').scheduleFlush('users')}catch{}
+  updateMirror('user', target.id, { role: target.role, department: target.department ?? null, cellId: target.cellId ?? null })
   return Response.json({ok:true,user:{id:target.id, role:target.role}})
 }

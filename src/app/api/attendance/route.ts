@@ -4,6 +4,7 @@ import { getUsers } from '@/lib/auth'
 import { verifySessionCookie } from '@/lib/session'
 import { jsonError, jsonOk, enforceRate, enforceCsrf } from '@/lib/api-helpers'
 import { attendanceSchema } from '@/lib/validation'
+import { createMirror } from '@/lib/dal'
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
@@ -50,5 +51,6 @@ export async function POST(req: Request) {
   }
   store.attendance.push(r)
   try{ require('@/lib/persist').scheduleFlush('attendance') }catch{}
+  createMirror('attendanceReport', { id: r.id, cellId: r.cellId, churchId: r.churchId || null, date: r.date, present: r.present, visitors: r.visitors, souls: r.souls, outreach: r.outreach || null, topic: r.topic || null, note: r.note || null, leaderId: r.leaderId || null })
   return jsonOk({ report: r })
 }

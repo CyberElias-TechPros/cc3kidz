@@ -2,7 +2,7 @@ import { store } from '@/lib/store'
 import { foundationSchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
-import { createFoundationReg } from '@/lib/dal'
+import { createFoundationReg, updateMirror } from '@/lib/dal'
 export async function POST(req: Request){
   const csrf=enforceCsrf(req); if(csrf) return csrf
   const rl=enforceRate(req,'foundation'); if(rl) return rl
@@ -46,6 +46,7 @@ export async function PATCH(req: Request){
   }
   t.statusUpdatedAt = new Date().toISOString()
   try{require('@/lib/persist').scheduleFlush('foundationRegs')}catch{}
+  updateMirror('foundationReg', t.id, { status: t.status || 'pending', cohort: t.cohort || null })
 
   // follow-up: notify the student in-app when the registration belongs to a member
   // account (matched by phone), plus best-effort email when an address exists.

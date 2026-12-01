@@ -2,6 +2,7 @@ import { store } from '@/lib/store'
 import { convertPatchSchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
+import { updateMirror } from '@/lib/dal'
 
 import { CONVERT_STAGES, isForwardMove } from '@/lib/converts'
 
@@ -49,6 +50,7 @@ export async function PATCH(req: Request) {
     } catch {}
   }
   try { require('@/lib/persist').scheduleFlush('converts') } catch {}
+  updateMirror('convert', t.id, { status: t.status, assignedTo: t.assignedTo || null, firstContactAt: t.firstContactAt ? new Date(t.firstContactAt) : null, history: (t.history || []) as any })
   await logAudit(req, `convert.${data.status ?? 'assign'}`, 'Convert', t.id, { status: t.status, assignedTo: t.assignedTo })
   return jsonOk({ convert: t })
 }

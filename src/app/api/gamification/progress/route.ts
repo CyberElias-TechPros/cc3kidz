@@ -1,3 +1,4 @@
+import { upsertByKey } from '@/lib/dal'
 import type { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { store } from '@/lib/store'
@@ -76,6 +77,7 @@ export async function POST(req: NextRequest) {
       store.gamification.push({ key, progress: parsed.data, updatedAt: now })
     }
     scheduleFlush('gamification')
+    upsertByKey('gamificationProgress', 'key', key, { key, progress: parsed.data as any }, { progress: parsed.data as any })
     return withDeviceCookie(jsonOk({ key, savedAt: now }), newDeviceId)
   } catch (e: any) {
     return jsonError(e?.message ?? 'Bad request', 400)
