@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npm run build",
+  "buildCommand": "if [ -n \"$DATABASE_URL\" ]; then npx prisma migrate deploy || exit 1; fi; npm run build",
   "outputDirectory": ".next",
   "installCommand": "npm install",
   "crons": [
