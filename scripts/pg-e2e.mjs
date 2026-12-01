@@ -67,7 +67,7 @@ if (phase === 'live') {
   ok(!!soul?.firstContactAt && soul?.history?.length >= 1, 'hydrate: 48h timestamp + history restored')
   ok(convs.json?.converts?.some(x => x.assignedTo === 'PG E2E Shepherd'), 'hydrate: shepherd assignment restored')
 
-  const giving = await api('/api/giving', {}, 'admin')
+  const giving = await api('/api/giving/submit', {}, 'admin')
   const tx = giving.json?.giving?.find(x => x.reference === 'PG-E2E-REF-1')
   if (!tx) console.log('DEBUG hydrated giving rows:', JSON.stringify(giving.json?.giving?.map(g => ({ id: g.id, ref: g.reference, slug: g.fundSlug, status: g.status })), null, 1))
   ok(!!tx && tx.status === 'verified' && !!tx.receiptNo, 'hydrate: giving + receipt restored')
