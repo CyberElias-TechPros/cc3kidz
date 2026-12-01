@@ -69,7 +69,7 @@ export default function KidsNav() {
         <div className="container">
           <div className="nav-shell">
             <Link className="brand" href="/kids" aria-label="CE Central Church 3 Ministry of Children's Affairs — home">
-              <img className="brand__mark" src="/kids/assets/images/logo.png" alt="Ministry of Children's Affairs" width={80} height={62} style={{ height: 54, width: 'auto', objectFit: 'contain' }} />
+              <img className="brand__mark" src="/kids/assets/images/logo.webp" alt="Ministry of Children's Affairs" width={80} height={62} style={{ height: 54, width: 'auto', objectFit: 'contain' }} />
               <span className="brand__text">
                 <span className="brand__name">CE Central Church 3 Children&apos;s Church</span>
                 <span className="brand__sub">Ministry of Children&apos;s Affairs · PH Zone 3</span>

@@ -100,7 +100,7 @@ export default function YouthPage() {
         <div className="container-cc youth-swiss-heart">
           <div className="youth-swiss-heart__img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/images/cc3/youth/youth-convention.jpg" alt="Youth convention crowd — Christ Embassy Nigeria" />
+            <img src="/assets/images/cc3/youth/youth-convention.jpg" alt="Youth convention crowd — Christ Embassy Nigeria" loading="lazy" decoding="async" />
             <div className="caption">
               <div className="text-xs font-black">SAME<br />PEOPLE<br />A BRIGHTER<br />TOMORROW<br /><span style={{ color: 'var(--gold)' }}>CC3</span></div>
             </div>

@@ -26,7 +26,7 @@ export default function GiveForm(){
   return (
     <form onSubmit={submit} className="card p-6 space-y-4">
       <h2 className="font-display font-extrabold text-xl">Make a giving</h2>
-      {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+      {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <div className="grid sm:grid-cols-2 gap-3">
         <select aria-label="What is your giving for?" value={s.category} onChange={e=>setS({...s,category:e.target.value})} className="rounded-xl border border-black/10 px-4 py-3 text-sm">
           <option>Offerings</option><option>Tithes</option><option>Missions</option><option>Welfare</option><option>Building Project</option><option>ReachOut Partnership</option>

@@ -143,7 +143,7 @@ export default function TeensPage() {
             </div>
             <div className="lw-teevo__art">
               
-              <img src="/assets/images/cc3/teens/teens-tap.jpg" alt="LoveWorld Teens Ministry — Teens Advance Partners" />
+              <img src="/assets/images/cc3/teens/teens-tap.jpg" alt="LoveWorld Teens Ministry — Teens Advance Partners" loading="lazy" decoding="async" />
               <div className="lw-teevo__caption">
                 <b>Wonders Conference</b> — annual Teens Rhapsody Wonders: miracles, Word &amp; joy. <a href="https://www.teevotogo.org/trwc/" target="_blank" rel="noreferrer" style={{ color: 'var(--ce-navy)', fontWeight: 800, textDecoration: 'underline' }}>teevotogo.org</a>
               </div>
@@ -198,7 +198,7 @@ export default function TeensPage() {
               { cat: 'Youth • Zonal', t: 'Teens Fire Conference', d: 'Youth Fellowship, campus invasion & GYLF — equipping global leaders.', img: '/assets/images/cc3/teens/teens-fire-conference.jpg', href: '/teens/events' },
             ].map(e => (
               <article key={e.t} className="lw-event">
-                <div className="lw-event__img">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={e.img} alt={e.t} /></div>
+                <div className="lw-event__img">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={e.img} alt={e.t} loading="lazy" decoding="async" /></div>
                 <div className="lw-event__body">
                   <div className="lw-event__meta">{e.cat}</div>
                   <div className="lw-event__title">{e.t}</div>
@@ -267,7 +267,7 @@ export default function TeensPage() {
             </div>
             <div style={{ borderRadius: 16, overflow: 'hidden', background: '#fff', border: '1px solid rgba(14,27,51,.06)', padding: '.6rem' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/images/cc3/teens/teens-group.jpg" alt="Teens small group — Christ Embassy Teens" style={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 12 }} />
+              <img src="/assets/images/cc3/teens/teens-group.jpg" alt="Teens small group — Christ Embassy Teens" loading="lazy" decoding="async" style={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 12 }} />
               <div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-muted)', marginTop: '.4rem', textAlign: 'center' }}>Ask Guest Services on Sunday — host will walk you to Teens Church (Dallas model, adapted for CC3).</div>
             </div>
           </div>

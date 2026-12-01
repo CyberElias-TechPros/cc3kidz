@@ -54,7 +54,7 @@ export default function AdminConverts() {
         ))}
       </div>
 
-      {err && <div className="mt-3 rounded-lg border border-red-200 bg-red-50 text-red-800 text-sm p-2">{err}</div>}
+      {err && <div role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 text-red-800 text-sm p-2">{err}</div>}
 
       <div className="mt-4 rounded-xl border border-black/10 bg-white p-3">
         <div className="text-xs font-bold uppercase tracking-wide text-muted">The road — where souls stand</div>

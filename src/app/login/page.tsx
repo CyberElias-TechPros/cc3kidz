@@ -32,7 +32,7 @@ function LoginForm() {
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-3">
-      {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+      {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <input placeholder="Email" value={s.email} autoComplete="email" onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input placeholder="Password" type="password" value={s.password} autoComplete="current-password" onChange={e => setS({ ...s, password: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <button disabled={loading} className="btn btn--navy w-full justify-center">

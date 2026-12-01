@@ -52,7 +52,7 @@ export default function GivingFlow(){
       <form onSubmit={submit} className="card p-6 space-y-4">
         <div className="eyebrow">1. Choose arm · 2. Transfer · 3. Upload POP</div>
         <h3 className="font-display font-extrabold text-xl">Bank Transfer — Upload Proof</h3>
-        {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+        {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
         <div>
           <div className="text-xs font-bold tracking-widest uppercase text-gold">Arm / Fund</div>
           <div className="mt-2 grid sm:grid-cols-2 gap-2">

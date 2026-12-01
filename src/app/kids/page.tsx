@@ -196,9 +196,9 @@ export default function KidsHome() {
             <Link className="btn btn--secondary" href="/kids/gallery">View gallery</Link>
           </div>
           <div className="gallery-preview">
-            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/worship.webp" alt="Worship" /><span className="gallery-preview__cap">Worship &amp; Praise</span></Link>
-            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/celebration.webp" alt="Celebration" /><span className="gallery-preview__cap">Children&apos;s Day</span></Link>
-            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/drama.webp" alt="Drama" /><span className="gallery-preview__cap">Drama</span></Link>
+            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/worship.webp" alt="Worship" loading="lazy" decoding="async" /><span className="gallery-preview__cap">Worship &amp; Praise</span></Link>
+            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/celebration.webp" alt="Celebration" loading="lazy" decoding="async" /><span className="gallery-preview__cap">Children&apos;s Day</span></Link>
+            <Link className="gallery-preview__item" href="/kids/gallery"><img src="/kids/assets/images/gallery/drama.webp" alt="Drama" loading="lazy" decoding="async" /><span className="gallery-preview__cap">Drama</span></Link>
           </div>
         </div>
       </section>

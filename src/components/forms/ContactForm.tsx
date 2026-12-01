@@ -21,7 +21,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={submit} className="card p-6 space-y-3">
       <h2 className="font-display font-extrabold text-xl">Send a message</h2>
-      {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+      {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <div className="grid sm:grid-cols-2 gap-3">
         <input required placeholder="Name" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
         <input placeholder="Phone" value={s.phone} onChange={e => setS({ ...s, phone: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     images: [{ url: '/assets/images/cc3/service-congregation.webp', width: 1200, height: 630, alt: site.name }]
   },
   twitter: { card: 'summary_large_image', title: site.name, description: site.description, images: ['/assets/images/cc3/service-congregation.webp'] },
-  icons: { icon: '/assets/images/loveworld-logo.png?v=2', apple: '/assets/images/loveworld-logo.png?v=2' },
+  icons: { icon: '/assets/images/favicon-64.png', apple: '/assets/images/favicon-64.png' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
