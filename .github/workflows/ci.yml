@@ -53,12 +53,29 @@ jobs:
         run: |
           npm start &
           npx wait-on http://127.0.0.1:3000 --timeout 60000
-          node scripts/pg-e2e.mjs live
+          set +e
+          node scripts/pg-e2e.mjs live > /tmp/e2e-live.log 2>&1; LIVE=$?
           pkill -f "next start" || true
           sleep 2
           npm start &
           npx wait-on http://127.0.0.1:3000 --timeout 60000
-          node scripts/pg-e2e.mjs persisted
+          node scripts/pg-e2e.mjs persisted > /tmp/e2e-persisted.log 2>&1; PERS=$?
+          cat /tmp/e2e-live.log /tmp/e2e-persisted.log
+          if [ "$LIVE" -ne 0 ] || [ "$PERS" -ne 0 ]; then
+            {
+              echo "## Live-DB E2E failure"
+              echo '```'
+              cat /tmp/e2e-live.log /tmp/e2e-persisted.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            cp /tmp/e2e-live.log /tmp/e2e-persisted.log docs/ 2>/dev/null || true
+            git config user.name "cc3-debug-bot"
+            git config user.email "noreply@cc3.local"
+            git add docs/e2e-live.log docs/e2e-persisted.log 2>/dev/null || true
+            git commit -m "debug(db): e2e failure logs" || true
+            git push origin HEAD:$GITHUB_REF_NAME || true
+            exit 1
+          fi
   build:
     runs-on: ubuntu-latest
     steps:
