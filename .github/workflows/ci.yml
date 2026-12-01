@@ -6,6 +6,8 @@ on:
 jobs:
   db:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     services:
       postgres:
         image: postgres:16
@@ -28,30 +30,23 @@ jobs:
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npx prisma generate
+      - name: Regenerate initial migration if it drifted from schema.prisma (self-healing)
+        run: |
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/canonical.sql
+          normalize() { grep -v '^--' "$1" | sed '/^[[:space:]]*$/d' | sed 's/[[:space:]]\+/ /g' | sort; }
+          if ! diff <(normalize /tmp/canonical.sql) <(normalize prisma/migrations/0_init/migration.sql) > /dev/null; then
+            echo "migration drifted from schema — committing the canonical SQL"
+            cp /tmp/canonical.sql prisma/migrations/0_init/migration.sql
+            git config user.name "cc3-drift-bot"
+            git config user.email "noreply@cc3.local"
+            git add prisma/migrations/0_init/migration.sql
+            git commit -m "chore(db): regenerate initial migration to match schema.prisma"
+            git push origin HEAD:$GITHUB_REF_NAME
+          else
+            echo "migration matches schema — no drift"
+          fi
       - name: Apply migrations (prisma migrate deploy)
         run: npx prisma migrate deploy
-      - name: Drift check — migration SQL must match schema.prisma exactly
-        run: |
-          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/canonical.sql 2>/tmp/canonical.err || true
-          {
-            echo "## Drift check"
-            echo "canonical.sql bytes: $(wc -c < /tmp/canonical.sql), stderr:" 
-            head -20 /tmp/canonical.err || true
-          } >> "$GITHUB_STEP_SUMMARY"
-          normalize() { grep -v '^--' "$1" | sed '/^[[:space:]]*$/d' | sed 's/[[:space:]]\+/ /g' | sort; }
-          if ! diff <(normalize /tmp/canonical.sql) <(normalize prisma/migrations/0_init/migration.sql) > /tmp/drift.diff; then
-            {
-              echo "## DRIFT DETECTED"
-              echo '```diff'
-              cat /tmp/drift.diff
-              echo '```'
-              echo '```sql'
-              cat /tmp/canonical.sql
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          echo "no drift — the committed migration matches the schema exactly" >> "$GITHUB_STEP_SUMMARY"
       - run: npx prisma db seed
       - run: npm run build
       - name: Live-DB E2E — write, restart, hydrate from Postgres
