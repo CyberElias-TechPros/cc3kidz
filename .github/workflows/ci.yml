@@ -62,6 +62,8 @@ jobs:
           node scripts/pg-e2e.mjs persisted > /tmp/e2e-persisted.log 2>&1; PERS=$?
           cat /tmp/e2e-live.log /tmp/e2e-persisted.log
           if [ "$LIVE" -ne 0 ] || [ "$PERS" -ne 0 ]; then
+            echo "--- Postgres ground truth: givingTransaction rows ---"
+            node -e "const {PrismaClient}=require('@prisma/client'); const p=new PrismaClient(); p.givingTransaction.findMany().then(r=>{console.log(JSON.stringify(r,null,1)); return p.\$disconnect()}).catch(e=>{console.error(e.message); process.exit(0)})"
             {
               echo "## Live-DB E2E failure"
               echo '```'
