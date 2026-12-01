@@ -2,7 +2,7 @@ import { store } from '@/lib/store'
 import { visitSchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
-import { createVisit, notifyUsers } from '@/lib/dal'
+import { createVisit, notifyUsers, updateMirror } from '@/lib/dal'
 
 export async function POST(req: Request) {
   const csrf = enforceCsrf(req); if (csrf) return csrf
@@ -37,6 +37,7 @@ export async function PATCH(req: Request){
   if (b.status) t.status=b.status // new|contacted|connected|assigned-cell|foundation|archived
   if (b.note) t.adminNote=b.note
   try{require('@/lib/persist').scheduleFlush('visits')}catch{}
+  updateMirror('visit', t.id, { status: t.status || 'new', adminNote: t.adminNote || null })
   await logAudit(req,'visit.update','Visit',t.id, { status:b.status })
   return jsonOk({ visit:t })
 }

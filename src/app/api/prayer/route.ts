@@ -2,7 +2,7 @@ import { store } from '@/lib/store'
 import { prayerSchema } from '@/lib/validation'
 import { jsonError, jsonOk, parseJson, enforceRate, enforceCsrf, logAudit } from '@/lib/api-helpers'
 import { requireRole } from '@/lib/rbac'
-import { createPrayer, notifyUsers } from '@/lib/dal'
+import { createPrayer, notifyUsers, updateMirror } from '@/lib/dal'
 
 export async function POST(req: Request) {
   const csrf = enforceCsrf(req); if (csrf) return csrf
@@ -33,6 +33,7 @@ export async function PATCH(req: Request){
   if (b.status) (t as any).status = b.status // open|assigned|closed
   if (b.assignedTo) (t as any).assignedTo = b.assignedTo
   try{ require('@/lib/persist').scheduleFlush('prayers')}catch{}
+  updateMirror('prayer', t.id, { status: (t as any).status || 'open', assignedTo: (t as any).assignedTo || null })
   await logAudit(req,'prayer.update','Prayer',t.id, { status: b.status })
   return jsonOk({ prayer: t })
 }

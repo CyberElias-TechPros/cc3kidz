@@ -1,4 +1,5 @@
 import { store } from './store'
+import { upsertByKey } from './dal'
 import { getTodayDevotional } from './rhapsody/store'
 
 // The daily-Word trigger — consensus item 1 (docs/PRODUCT_ROUNDTABLE.md).
@@ -35,6 +36,7 @@ export async function maybeRunDailyWord() {
       })
       pref.lastDelivered = today
       pref.updatedAt = new Date().toISOString()
+      upsertByKey('preference', 'userId', pref.userId, { userId: pref.userId, dailyWord: true, lastDelivered: today }, { lastDelivered: today })
       if (user.email) {
         try {
           const { sendEmail } = await import('./email')

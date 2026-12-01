@@ -4,6 +4,49 @@ on:
     branches: [main, 'arena/*']
   pull_request:
 jobs:
+  db:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cc3
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cc3?schema=public
+      SESSION_SECRET: ci-test-secret-32chars-long-enough-for-ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Apply migrations (prisma migrate deploy)
+        run: npx prisma migrate deploy
+      - name: Drift check — migration SQL must match schema.prisma exactly
+        run: |
+          npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script > /tmp/drift.sql
+          if [ -s /tmp/drift.sql ]; then echo "DRIFT between migrations and schema:"; cat /tmp/drift.sql; exit 1; fi
+          echo "no drift — migrations are in sync with the schema"
+      - run: npx prisma db seed
+      - run: npm run build
+      - name: Live-DB E2E — write, restart, hydrate from Postgres
+        run: |
+          npm start &
+          npx wait-on http://127.0.0.1:3000 --timeout 60000
+          node scripts/pg-e2e.mjs live
+          pkill -f "next start" || true
+          sleep 2
+          npm start &
+          npx wait-on http://127.0.0.1:3000 --timeout 60000
+          node scripts/pg-e2e.mjs persisted
   build:
     runs-on: ubuntu-latest
     steps:

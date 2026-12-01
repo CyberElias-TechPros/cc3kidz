@@ -51,6 +51,10 @@ model Convert {
   status      String   @default("new") // new | contacted | visited | placed | enrolled | grounded
   assignedTo  String?
   reporterId  String?
+  // 48h courtesy: when the soul was first contacted (moves the KR1 needle)
+  firstContactAt DateTime?
+  // pipeline trail appended on each stage change: [{ status, at }]
+  history     Json?
   decisionDate DateTime @default(now())
   createdAt   DateTime @default(now())
   @@index([status])
@@ -67,6 +71,9 @@ model Visit {
   firstTime String?
   children  Boolean  @default(false)
   note      String?
+  // follow-up funnel: new | contacted | connected | assigned-cell | foundation | archived
+  status    String   @default("new")
+  adminNote String?
   createdAt DateTime @default(now())
 }
 
@@ -79,6 +86,7 @@ model Prayer {
   confidential Boolean  @default(true)
   followUp     Boolean  @default(false)
   status       String   @default("open") // open, assigned, closed
+  assignedTo   String?
   createdAt    DateTime @default(now())
 }
 
@@ -142,7 +150,19 @@ model FoundationReg {
   phone        String
   pref         String   @default("Weekday Evening")
   availability String?
+  // office workflow: pending | active | graduated
+  status       String   @default("pending")
+  cohort       String?
   createdAt    DateTime @default(now())
+}
+
+/// Daily-Word opt-in per user (drives the lazy cron delivery)
+model Preference {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  dailyWord     Boolean  @default(false)
+  lastDelivered String?  // ISO date of last delivery — per-user dedupe
+  updatedAt     DateTime @updatedAt
 }
 
 model AttendanceReport {
