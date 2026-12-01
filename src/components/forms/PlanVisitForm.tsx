@@ -38,7 +38,7 @@ export default function PlanVisitForm() {
   return (
     <form onSubmit={submit} className="card p-6 space-y-3 h-fit">
       <h3 className="font-display font-extrabold">Plan your visit</h3>
-      {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+      {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <input required placeholder="Your name" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input required placeholder="Phone" value={s.phone} onChange={e => setS({ ...s, phone: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input placeholder="Email (optional)" type="email" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />

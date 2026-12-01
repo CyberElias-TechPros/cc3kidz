@@ -36,7 +36,7 @@ export default function PrayerForm() {
   return (
     <form onSubmit={submit} className="card p-6 space-y-3">
       <h2 className="font-display font-extrabold text-xl">Submit a prayer request</h2>
-      {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+      {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
       <input placeholder="Name (optional)" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <input placeholder="Phone or email (optional, for follow-up)" value={s.contact} onChange={e => setS({ ...s, contact: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
       <select aria-label="Prayer category" value={s.category} onChange={e => setS({ ...s, category: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm">

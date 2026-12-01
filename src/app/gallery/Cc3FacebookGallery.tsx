@@ -11,7 +11,7 @@ export default function Cc3FacebookGallery() {
           {covers.map((p: any) => (
             <a key={p.id} href={p.source} target="_blank" rel="noreferrer" className="card overflow-hidden block group">
               <div className="relative h-48 sm:h-56 bg-sand overflow-hidden">
-                <img src={p.url} alt={p.title} className="h-full w-full object-cover group-hover:scale-[1.02] transition" referrerPolicy="no-referrer" />
+                <img src={p.url} alt={p.title} className="h-full w-full object-cover group-hover:scale-[1.02] transition" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
               </div>
               <div className="p-4">
                 <div className="text-xs font-bold tracking-widest uppercase text-gold">{p.category}</div>
@@ -26,7 +26,7 @@ export default function Cc3FacebookGallery() {
         {gallery.map((p: any) => (
           <a key={p.id} href={p.source} target="_blank" rel="noreferrer" className="card overflow-hidden block group">
             <div className="relative h-56 bg-sand overflow-hidden">
-              <img src={p.url} alt={p.title} className="h-full w-full object-cover group-hover:scale-[1.02] transition" referrerPolicy="no-referrer" />
+              <img src={p.url} alt={p.title} className="h-full w-full object-cover group-hover:scale-[1.02] transition" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
             </div>
             <div className="p-5">
               <div className="text-xs font-bold tracking-widest uppercase text-gold">{p.category}</div>

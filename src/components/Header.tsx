@@ -108,7 +108,7 @@ export default function Header() {
   // branding — per user: CE Central Church 3 Youth / Teens (no ages)
   const brand = isTeens
     ? {
-        logo: '/assets/images/loveworld-teens-youth.png',
+        logo: '/assets/images/loveworld-teens-youth.webp',
         title: 'CE Central Church 3 Teens',
         sub: 'Teens & Youth Ministry · PH Zone 3',
         sub2: 'Giving your life a meaning',
@@ -117,7 +117,7 @@ export default function Header() {
       }
     : isYouth
     ? {
-        logo: '/assets/images/loveworld-teens-youth.png',
+        logo: '/assets/images/loveworld-teens-youth.webp',
         title: 'CE Central Church 3 Youth',
         sub: 'Teens & Youth Ministry · PH Zone 3',
         sub2: 'Giving your life a meaning',
@@ -125,7 +125,7 @@ export default function Header() {
         alt: 'LoveWorld Teens & Youth Ministry',
       }
     : {
-        logo: '/assets/images/loveworld-logo.png?v=2',
+        logo: '/assets/images/loveworld-logo.webp?v=3',
         title: 'Central Church 3',
         sub: 'Port Harcourt · Zone 3',
         sub2: 'Giving your life a meaning',

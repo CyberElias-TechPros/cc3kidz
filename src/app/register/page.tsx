@@ -54,7 +54,7 @@ export default function RegisterPage() {
             <h1 className="font-display font-black text-2xl mt-2">Create account</h1>
             <p className="text-sm text-muted mt-2">New accounts are activated after a quick verification by the church office — you&apos;ll be able to sign in once that&apos;s done.</p>
             <form onSubmit={submit} className="mt-6 space-y-3">
-              {err && <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
+              {err && <div role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2 text-sm">{err}</div>}
               <input required placeholder="Full name" autoComplete="name" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
               <input required placeholder="Email" type="email" autoComplete="email" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />
               <input placeholder="Phone / WhatsApp" inputMode="tel" autoComplete="tel" value={s.phone} onChange={e => setS({ ...s, phone: e.target.value })} className="w-full rounded-xl border border-black/10 px-4 py-3 text-sm" />

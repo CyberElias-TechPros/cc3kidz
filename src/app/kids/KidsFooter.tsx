@@ -7,7 +7,7 @@ export default function KidsFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" href="/kids">
-              <img className="brand__mark" src="/kids/assets/images/logo.png" alt="Ministry of Children's Affairs" width={80} height={62} style={{ height: 58, width: 'auto', objectFit: 'contain' }} />
+              <img className="brand__mark" src="/kids/assets/images/logo.webp" alt="Ministry of Children's Affairs" width={80} height={62} style={{ height: 58, width: 'auto', objectFit: 'contain' }} />
               <span className="brand__text">
                 <span className="brand__name">CE Central Church 3 Children&apos;s Church</span>
                 <span className="brand__sub">Ministry of Children&apos;s Affairs · PH Zone 3</span>

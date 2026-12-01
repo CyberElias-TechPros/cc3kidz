@@ -103,7 +103,7 @@ export default function Home() {
             </div>
             <div className="kl-services__image">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={sundayServiceUrl} alt="CC3 Sunday Service — Port Harcourt Zone 3" referrerPolicy="no-referrer" />
+              <img src={sundayServiceUrl} alt="CC3 Sunday Service — Port Harcourt Zone 3" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="kl-services__list">
@@ -183,7 +183,7 @@ export default function Home() {
                       </div>
                       <div style={{position:'relative',minHeight:'260px',background:'#fff'}}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={current.image} alt={current.title} referrerPolicy="no-referrer" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}} />
+                        <img src={current.image} alt={current.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}} />
                       </div>
                     </div>
                   </Link>
@@ -194,7 +194,7 @@ export default function Home() {
                       <div className="kl-event-row__date"><div className="kl-event-row__day">{e.date.slice(8,10)}</div><div className="kl-event-row__month">{e.date.slice(5,7)}/26</div></div>
                       <div className="kl-event-row__thumb">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={e.image} alt={e.title} referrerPolicy="no-referrer" />
+                        <img src={e.image} alt={e.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                       </div>
                       <div>
                         <div className="kl-event-row__cat">{e.category}</div>
@@ -248,7 +248,7 @@ export default function Home() {
               {galleryItems.map((g,i)=>(
                 <Link key={i} href={g.href} className="kl-bento__gallery-item">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={g.src} alt={g.cap} referrerPolicy="no-referrer" />
+                  <img src={g.src} alt={g.cap} referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   <span className="kl-bento__gallery-cap">{g.cap}</span>
                 </Link>
               ))}

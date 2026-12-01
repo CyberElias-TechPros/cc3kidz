@@ -74,7 +74,7 @@ export default function Footer() {
 
   const brand = isTeens
     ? {
-        logo: '/assets/images/loveworld-teens-youth-light.png',
+        logo: '/assets/images/loveworld-teens-youth-light.webp',
         title: 'CE Central Church 3 Teens',
         sub: 'Teens & Youth Ministry',
         zone: 'Port Harcourt Zone 3 · Ages 13–19',
@@ -83,7 +83,7 @@ export default function Footer() {
       }
     : isYouth
     ? {
-        logo: '/assets/images/loveworld-teens-youth-light.png',
+        logo: '/assets/images/loveworld-teens-youth-light.webp',
         title: 'CE Central Church 3 Youth',
         sub: 'Teens & Youth Ministry',
         zone: 'Port Harcourt Zone 3 · Ages 20–35',
@@ -91,7 +91,7 @@ export default function Footer() {
         service: serviceTimes.youth.footer,
       }
     : {
-        logo: '/assets/images/loveworld-logo.png?v=2',
+        logo: '/assets/images/loveworld-logo.webp?v=3',
         title: 'Central Church 3',
         sub: 'Christ Embassy Central Church 3',
         zone: 'Port Harcourt Zone 3',
@@ -116,7 +116,7 @@ export default function Footer() {
         <div className="grid lg:grid-cols-[1.2fr_1fr_1fr_1fr] gap-10">
           <div>
             <div className="flex items-center gap-3">
-              <img src={brand.logo} alt={isContextual ? 'LoveWorld Teens & Youth Ministry' : 'Christ Embassy LoveWorld'} width={56} height={56} className="h-12 w-12 md:h-14 md:w-14 object-contain flex-shrink-0" />
+              <img src={brand.logo} alt={isContextual ? 'LoveWorld Teens & Youth Ministry' : 'Christ Embassy LoveWorld'} width={56} height={56} loading="lazy" className="h-12 w-12 md:h-14 md:w-14 object-contain flex-shrink-0" />
               <div>
                 <div className="font-display font-extrabold leading-none">{brand.title}</div>
                 <div className="text-xs tracking-widest uppercase text-gold">{isContextual ? brand.sub : 'Port Harcourt Zone 3'}</div>
