@@ -1,6 +1,7 @@
--- Initial migration — full schema (generated to match prisma/schema.prisma; CI drift-checks it)
 -- CreateEnum
 CREATE TYPE "Role" AS ENUM ('member', 'leader', 'admin', 'superadmin');
+
+-- CreateEnum
 CREATE TYPE "GivingStatus" AS ENUM ('pending', 'verified', 'rejected');
 
 -- CreateTable
@@ -98,7 +99,7 @@ CREATE TABLE "Volunteer" (
     "email" TEXT,
     "memberStatus" TEXT NOT NULL DEFAULT 'Member',
     "department" TEXT NOT NULL,
-    "skills" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+    "skills" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "availability" TEXT,
     "note" TEXT,
     "status" TEXT NOT NULL DEFAULT 'pending',
@@ -160,6 +161,17 @@ CREATE TABLE "FoundationReg" (
 );
 
 -- CreateTable
+CREATE TABLE "Preference" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "dailyWord" BOOLEAN NOT NULL DEFAULT false,
+    "lastDelivered" TEXT,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Preference_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "AttendanceReport" (
     "id" TEXT NOT NULL,
     "cellId" TEXT NOT NULL,
@@ -214,17 +226,6 @@ CREATE TABLE "GamificationProgress" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "GamificationProgress_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Preference" (
-    "id" TEXT NOT NULL,
-    "userId" TEXT NOT NULL,
-    "dailyWord" BOOLEAN NOT NULL DEFAULT false,
-    "lastDelivered" TEXT,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Preference_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -321,6 +322,9 @@ CREATE UNIQUE INDEX "EventReg_ticket_key" ON "EventReg"("ticket");
 CREATE UNIQUE INDEX "NewsletterSub_email_key" ON "NewsletterSub"("email");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Preference_userId_key" ON "Preference"("userId");
+
+-- CreateIndex
 CREATE INDEX "AttendanceReport_cellId_idx" ON "AttendanceReport"("cellId");
 
 -- CreateIndex
@@ -342,13 +346,13 @@ CREATE UNIQUE INDEX "FoundationProgress_userId_moduleSlug_kind_key" ON "Foundati
 CREATE UNIQUE INDEX "GamificationProgress_key_key" ON "GamificationProgress"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Preference_userId_key" ON "Preference"("userId");
-
--- CreateIndex
 CREATE UNIQUE INDEX "GivingFund_name_key" ON "GivingFund"("name");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "GivingFund_slug_key" ON "GivingFund"("slug");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "GivingTransaction_receiptNo_key" ON "GivingTransaction"("receiptNo");
 
 -- CreateIndex
 CREATE INDEX "GivingTransaction_fundId_idx" ON "GivingTransaction"("fundId");
@@ -358,9 +362,6 @@ CREATE INDEX "GivingTransaction_userId_idx" ON "GivingTransaction"("userId");
 
 -- CreateIndex
 CREATE INDEX "GivingTransaction_status_idx" ON "GivingTransaction"("status");
-
--- CreateIndex
-CREATE UNIQUE INDEX "GivingTransaction_receiptNo_key" ON "GivingTransaction"("receiptNo");
 
 -- CreateIndex
 CREATE INDEX "AuditLog_action_idx" ON "AuditLog"("action");
@@ -382,3 +383,4 @@ ALTER TABLE "GivingTransaction" ADD CONSTRAINT "GivingTransaction_fundId_fkey" F
 
 -- AddForeignKey
 ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
