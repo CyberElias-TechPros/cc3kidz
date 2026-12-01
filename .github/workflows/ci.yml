@@ -32,9 +32,16 @@ jobs:
         run: npx prisma migrate deploy
       - name: Drift check — migration SQL must match schema.prisma exactly
         run: |
-          npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script > /tmp/drift.sql
-          if [ -s /tmp/drift.sql ]; then echo "DRIFT between migrations and schema:"; cat /tmp/drift.sql; exit 1; fi
-          echo "no drift — migrations are in sync with the schema"
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/canonical.sql
+          normalize() { grep -v '^--' "$1" | sed '/^[[:space:]]*$/d' | sed 's/[[:space:]]\+/ /g' | sort; }
+          if ! diff <(normalize /tmp/canonical.sql) <(normalize prisma/migrations/0_init/migration.sql) > /tmp/drift.diff; then
+            echo "DRIFT — the committed migration does not match what Prisma generates from schema.prisma:" || true
+            cat /tmp/drift.diff
+            echo "--- canonical (prisma-generated) ---"
+            head -100 /tmp/canonical.sql
+            exit 1
+          fi
+          echo "no drift — the committed migration matches the schema exactly"
       - run: npx prisma db seed
       - run: npm run build
       - name: Live-DB E2E — write, restart, hydrate from Postgres
